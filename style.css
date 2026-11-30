@@ -601,6 +601,36 @@ img[src*=".svg"] {
     max-width: 100%;
 }
 
+/* =========================================================
+   TEXT GRADIENT UTILITY CLASS
+   ========================================================= */
+
+.text-gradient {
+    background: linear-gradient(89.28deg, #3A7DFF 57.39%, #00E7B0 83.03%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: transparent !important;
+    display: inline-block;
+}
+
+/* Elementor Widget compatibility */
+.elementor-widget.text-gradient,
+.elementor-widget-heading.text-gradient {
+    display: block;
+}
+
+.text-gradient .elementor-heading-title,
+.text-gradient .elementor-heading-title a {
+    background: linear-gradient(89.28deg, #3A7DFF 57.39%, #00E7B0 83.03%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    color: transparent !important;
+    display: inline-block;
+}
+
+
 
 
 
