@@ -311,7 +311,23 @@ function cmg_ih_get_preset_svg( $preset ) {
             return '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#95BF47" d="M38.2 11.4c-.1-.6-.6-1-1.2-1h-4.3c-.4-3-2.9-5.4-6-5.4-.5 0-1 .1-1.5.2-.9-1.1-2.2-1.7-3.6-1.7-3.2 0-5.9 2.9-6.3 6.9h-3.4c-.6 0-1.1.4-1.2 1L7.3 40.3c-.1.7.4 1.3 1.2 1.3h31c.7 0 1.3-.6 1.2-1.3l-2.5-28.9z"/><path fill="#5E8E3E" d="M37 10.4h-4.3c-.1 0-.2 0-.3.1v31.1h7.1c.7 0 1.3-.6 1.2-1.3l-2.5-28.9c-.1-.6-.6-1-1.2-1z"/><path fill="#FFFFFF" d="M25.6 20.6c-.9-.4-2.1-.7-3-.4-1.1.3-1.4 1.1-1.2 1.8.3 1 1.7 1.4 2.8 1.9 2.2 1 3.3 2.5 2.8 4.8-.6 2.6-3.1 4.2-6 3.9-1.6-.2-3.1-.8-4-1.6l1.1-2.6c.9.7 2.1 1.2 3.2 1.3 1.2.1 2.2-.4 2.4-1.3.2-.8-.4-1.4-1.8-2-2.2-.9-3.6-2.2-3.2-4.6.4-2.5 2.8-4.1 5.6-3.8 1.3.1 2.5.6 3.3 1.1l-2 1.5z"/></svg>';
 
         case 'pinterest':
-            return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#E60023"/><path fill="#FFFFFF" d="M24.8 12.2c-6.8 0-10.3 4.9-10.3 9 0 2.5.9 4.7 3 5.5.3.1.6 0 .7-.4l.3-1.4c.1-.3 0-.5-.2-.8-.6-.7-1-1.7-1-3 0-3.9 2.9-7.4 7.6-7.4 4.1 0 6.4 2.5 6.4 5.9 0 4.5-2 8.2-4.9 8.2-1.6 0-2.8-1.3-2.4-3 .5-2 1.3-4.1 1.3-5.5 0-1.3-.7-2.3-2.1-2.3-1.7 0-3 1.7-3 4 0 1.5.5 2.5.5 2.5l-2 8.5c-.6 2.5-.1 5.6 0 5.9.1.2.3.2.4.1.2-.2 2.4-3 3.2-5.7.2-.8 1.3-5 1.3-5 .6 1.2 2.5 2.2 4.5 2.2 5.9 0 9.9-5.4 9.9-12.6 0-5.4-4.6-10.5-11.2-10.5z"/></svg>';
+            return '<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_35479_7008)">
+<mask id="mask0_35479_7008" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+<path d="M36 0H0V36H36V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_35479_7008)">
+<path d="M35.4701 17.9509C35.4701 27.6309 27.6202 35.4809 17.9402 35.4809C8.26013 35.4809 0.410156 27.6309 0.410156 17.9509C0.410156 8.27089 8.26013 0.420898 17.9402 0.420898C27.6202 0.420898 35.4701 8.27089 35.4701 17.9509Z" fill="#CA2127"/>
+<path d="M16.4697 6.28968C11.5297 6.81968 6.60968 10.6197 6.40967 16.0597C6.27968 19.3797 7.66965 21.8697 10.9897 22.5697C11.3697 20.9997 11.4397 20.1496 11.4397 20.1496C11.4397 20.1496 9.97965 18.7497 9.82965 17.8597C8.6097 10.6996 18.4997 5.80968 23.6897 10.8097C27.2697 14.2797 24.9097 24.9496 19.1297 23.8396C13.5897 22.7797 21.8397 14.2897 17.4197 12.6196C13.8297 11.2597 11.9197 16.7697 13.6197 19.4997C12.6197 24.1996 10.4697 28.6297 11.3397 34.5196C14.1697 32.5696 15.1197 28.8297 15.8997 24.9297C17.3197 25.7497 18.0797 26.6097 19.8897 26.7397C26.5697 27.2297 30.2997 20.3896 29.3897 14.0697C28.5697 8.46967 22.7097 5.61968 16.4697 6.28968Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_35479_7008">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+';
 
         case 'instagram':
             $grad_id = 'cmg-ih-ig-' . $uid;
@@ -531,6 +547,41 @@ function cmg_render_integrations_hero_shortcode( $atts, $content = null ) {
             </div>
 
             <?php if ( ! empty( $logos ) && is_array( $logos ) ) : ?>
+                <?php
+                // Compute left-to-right zig-zag order from top to bottom for cascading animation.
+                $left_indices  = array();
+                $right_indices = array();
+                foreach ( $logos as $i => $logo_item ) {
+                    $l_val = isset( $logo_item['left'] ) ? floatval( $logo_item['left'] ) : 50;
+                    if ( $l_val < 50 ) {
+                        $left_indices[] = $i;
+                    } else {
+                        $right_indices[] = $i;
+                    }
+                }
+                $sort_by_top = function( $a, $b ) use ( $logos ) {
+                    $ta = isset( $logos[ $a ]['top'] ) ? floatval( $logos[ $a ]['top'] ) : 50;
+                    $tb = isset( $logos[ $b ]['top'] ) ? floatval( $logos[ $b ]['top'] ) : 50;
+                    if ( $ta === $tb ) {
+                        return $a - $b;
+                    }
+                    return ( $ta < $tb ) ? -1 : 1;
+                };
+                usort( $left_indices, $sort_by_top );
+                usort( $right_indices, $sort_by_top );
+
+                $zig_map  = array();
+                $zig_step = 0;
+                $max_side = max( count( $left_indices ), count( $right_indices ) );
+                for ( $s = 0; $s < $max_side; $s++ ) {
+                    if ( isset( $left_indices[ $s ] ) ) {
+                        $zig_map[ $left_indices[ $s ] ] = $zig_step++;
+                    }
+                    if ( isset( $right_indices[ $s ] ) ) {
+                        $zig_map[ $right_indices[ $s ] ] = $zig_step++;
+                    }
+                }
+                ?>
                 <div class="cmg-ih-logos" aria-label="Integrated platforms">
                     <?php
                     foreach ( $logos as $index => $logo ) :
@@ -543,6 +594,7 @@ function cmg_render_integrations_hero_shortcode( $atts, $content = null ) {
                         $group     = isset( $logo['group'] ) && in_array( (string) $logo['group'], array( '1', '2' ), true )
                             ? (string) $logo['group']
                             : ( ( 0 === $index % 2 ) ? '1' : '2' );
+                        $zig_index = isset( $zig_map[ $index ] ) ? (int) $zig_map[ $index ] : (int) $index;
 
                         $svg_markup = ( '' === $image && '' !== $preset ) ? cmg_ih_get_preset_svg( $preset ) : '';
                         if ( '' === $image && '' === $svg_markup ) {
@@ -550,8 +602,8 @@ function cmg_render_integrations_hero_shortcode( $atts, $content = null ) {
                         }
 
                         $item_class = 'cmg-ih-logo cmg-ih-logo--group-' . $group;
-                        $item_style = 'top: ' . $top . '; left: ' . $left . ';';
-                        $inner_html = '<span class="cmg-ih-logo-inner">';
+                        $item_style = 'top: ' . $top . '; left: ' . $left . '; --cmg-ih-zig: ' . $zig_index . ';';
+                        $inner_html = '<span class="cmg-ih-logo-float"><span class="cmg-ih-logo-inner">';
 
                         if ( '' !== $image ) {
                             $inner_html .= '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $name ) . '" loading="lazy" decoding="async" />';
@@ -559,7 +611,7 @@ function cmg_render_integrations_hero_shortcode( $atts, $content = null ) {
                             $inner_html .= $svg_markup;
                         }
 
-                        $inner_html .= '</span>';
+                        $inner_html .= '</span></span>';
 
                         if ( '' !== $logo_url ) :
                             ?>

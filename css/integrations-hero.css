@@ -115,6 +115,21 @@
     will-change: opacity, filter, transform;
 }
 
+.cmg-ih-logo-float {
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: cmg-ih-zigzag-a calc(var(--cmg-ih-duration, 4s) * 1.5) ease-in-out infinite;
+    animation-delay: calc(var(--cmg-ih-zig, 0) * -0.25s);
+    will-change: transform;
+}
+
+.cmg-ih-logo--group-2 .cmg-ih-logo-float {
+    animation-name: cmg-ih-zigzag-b;
+}
+
 .cmg-ih-logo-inner {
     width: 100%;
     height: 100%;
@@ -123,23 +138,28 @@
     justify-content: center;
     animation: cmg-ih-blur-blink var(--cmg-ih-duration, 4s) ease-in-out infinite;
     will-change: opacity, filter, transform;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
 }
 
-/* Group 1 starts visible/sharp; Group 2 starts in blur-blink phase */
+/* Group 1 starts visible/sharp; Group 2 starts in blur-blink phase,
+   with zig-zag stagger rippling left <-> right from top to bottom */
 .cmg-ih-logo--group-1 .cmg-ih-logo-inner {
-    animation-delay: 0s;
+    animation-delay: calc(var(--cmg-ih-zig, 0) * -0.18s);
 }
 
 .cmg-ih-logo--group-2 .cmg-ih-logo-inner {
-    animation-delay: calc(var(--cmg-ih-duration, 4s) * -0.5);
+    animation-delay: calc((var(--cmg-ih-duration, 4s) * -0.5) + (var(--cmg-ih-zig, 0) * -0.18s));
+}
+
+.cmg-ih-logo:hover .cmg-ih-logo-float {
+    animation-play-state: paused;
 }
 
 .cmg-ih-logo:hover .cmg-ih-logo-inner {
     animation-play-state: paused;
     opacity: 1 !important;
     filter: blur(0px) !important;
-    transform: scale(1.14) !important;
+    transform: scale(1.16) !important;
 }
 
 .cmg-ih-logo img,
@@ -152,23 +172,56 @@
     display: block;
 }
 
+/* Smooth zig-zag floating motion (A & mirrored B) */
+@keyframes cmg-ih-zigzag-a {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0);
+    }
+    25% {
+        transform: translate3d(7px, -7px, 0);
+    }
+    50% {
+        transform: translate3d(-6px, -12px, 0);
+    }
+    75% {
+        transform: translate3d(6px, -4px, 0);
+    }
+}
+
+@keyframes cmg-ih-zigzag-b {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0);
+    }
+    25% {
+        transform: translate3d(-7px, 6px, 0);
+    }
+    50% {
+        transform: translate3d(6px, 11px, 0);
+    }
+    75% {
+        transform: translate3d(-6px, 4px, 0);
+    }
+}
+
 @keyframes cmg-ih-blur-blink {
     0%,
-    32% {
+    30% {
         opacity: 1;
         filter: blur(0px);
         transform: scale(1);
     }
-    50%,
+    48%,
     78% {
-        opacity: 0.28;
+        opacity: 0.26;
         filter: blur(3.5px);
         transform: scale(0.9);
     }
-    64% {
-        opacity: 0.16;
-        filter: blur(4.2px);
-        transform: scale(0.88);
+    63% {
+        opacity: 0.14;
+        filter: blur(4.4px);
+        transform: scale(0.87);
     }
     100% {
         opacity: 1;
@@ -261,9 +314,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .cmg-ih-logo-float,
     .cmg-ih-logo-inner {
         animation: none;
         opacity: 1;
         filter: none;
+        transform: none;
     }
 }
