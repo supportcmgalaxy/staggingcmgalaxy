@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .cmg-ih-section {
-    --cmg-ih-duration: 4s;
+    --cmg-ih-duration: 2s;
     position: relative;
     width: 100%;
     padding: 72px 20px 88px;
@@ -121,8 +121,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    animation: cmg-ih-zigzag-a calc(var(--cmg-ih-duration, 4s) * 1.5) ease-in-out infinite;
-    animation-delay: calc(var(--cmg-ih-zig, 0) * -0.25s);
+    animation: cmg-ih-zigzag-a calc(var(--cmg-ih-duration, 2s) * 1.4) ease-in-out infinite;
+    animation-delay: calc(var(--cmg-ih-duration, 2s) * -0.07 * var(--cmg-ih-zig, 0));
     will-change: transform;
 }
 
@@ -136,7 +136,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    animation: cmg-ih-blur-blink var(--cmg-ih-duration, 4s) ease-in-out infinite;
+    animation: cmg-ih-blur-blink var(--cmg-ih-duration, 2s) ease-in-out infinite;
     will-change: opacity, filter, transform;
     transition: transform 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
 }
@@ -144,11 +144,11 @@
 /* Group 1 starts visible/sharp; Group 2 starts in blur-blink phase,
    with zig-zag stagger rippling left <-> right from top to bottom */
 .cmg-ih-logo--group-1 .cmg-ih-logo-inner {
-    animation-delay: calc(var(--cmg-ih-zig, 0) * -0.18s);
+    animation-delay: calc(var(--cmg-ih-duration, 2s) * -0.06 * var(--cmg-ih-zig, 0));
 }
 
 .cmg-ih-logo--group-2 .cmg-ih-logo-inner {
-    animation-delay: calc((var(--cmg-ih-duration, 4s) * -0.5) + (var(--cmg-ih-zig, 0) * -0.18s));
+    animation-delay: calc((var(--cmg-ih-duration, 2s) * -0.5) + (var(--cmg-ih-duration, 2s) * -0.06 * var(--cmg-ih-zig, 0)));
 }
 
 .cmg-ih-logo:hover .cmg-ih-logo-float {

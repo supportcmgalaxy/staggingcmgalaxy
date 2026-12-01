@@ -30,7 +30,7 @@ function cmg_ih_get_defaults() {
         'btn_url'        => '#',
         'btn_target'     => '_self',
         'bg_class'       => '',
-        'speed'          => '4',
+        'speed'          => '2',
         'logos'          => array(
             array(
                 'name'   => 'Google',
@@ -283,7 +283,13 @@ function cmg_ih_get_preset_svg( $preset ) {
             return '<svg viewBox="0 0 48 44" aria-hidden="true"><path fill="#FBBC04" d="M4.2 33.4L18.4 8.8a4.7 4.7 0 0 1 8.1 4.7L12.3 38.1a4.7 4.7 0 0 1-8.1-4.7z"/><path fill="#4285F4" d="M29.6 8.8l14.2 24.6a4.7 4.7 0 1 1-8.1 4.7L21.5 13.5a4.7 4.7 0 0 1 8.1-4.7z"/><circle cx="8.3" cy="35.8" r="4.8" fill="#34A853"/></svg>';
 
         case 'linkedin':
-            return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#0A66C2"/><path fill="#FFFFFF" d="M14.5 19.5h5v16h-5v-16zm2.5-8a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8zm6.5 8h4.8v2.2h.1c.7-1.3 2.3-2.6 4.8-2.6 5.1 0 6.1 3.4 6.1 7.8v8.6h-5v-7.6c0-1.8 0-4.2-2.5-4.2s-2.9 2-2.9 4v7.8h-5v-16z"/></svg>';
+            return '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 6.66667C0 2.98477 2.97989 0 6.65577 0H32.5109C36.1868 0 39.1667 2.98477 39.1667 6.66667V33.3333C39.1667 37.0152 36.1868 40 32.5109 40H6.65578C2.97989 40 0 37.0152 0 33.3333V6.66667Z" fill="#0077B5"/>
+<path d="M27.5704 34.3772H33.4682V22.4628C33.4682 16.5786 29.9119 14.5716 26.621 14.5716C23.578 14.5716 21.5108 16.5962 20.9401 17.7822V15.113H15.2681V34.3772H21.1659V23.9328C21.1659 21.148 22.8814 19.7936 24.6315 19.7936C26.2867 19.7936 27.5704 20.7511 27.5704 23.8555V34.3772Z" fill="white"/>
+<path d="M5.37598 8.94813C5.37598 10.9593 6.8983 12.429 8.77615 12.429C10.6543 12.429 12.1766 10.9593 12.1766 8.94813C12.1766 6.93723 10.6543 5.46582 8.77615 5.46582C6.8983 5.46582 5.37598 6.93723 5.37598 8.94813Z" fill="white"/>
+<path d="M5.82739 34.3624H11.7249V15.0982H5.82739V34.3624Z" fill="white"/>
+</svg>
+';
 
         case 'dv360':
             return '<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -334,7 +340,18 @@ function cmg_ih_get_preset_svg( $preset ) {
             return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="' . esc_attr( $grad_id ) . '" x1="10%" y1="90%" x2="90%" y2="10%"><stop offset="0%" stop-color="#FD5"/><stop offset="45%" stop-color="#FF543E"/><stop offset="100%" stop-color="#C837AB"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#' . esc_attr( $grad_id ) . ')"/><rect x="11" y="11" width="26" height="26" rx="7" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="32.5" cy="15.5" r="2" fill="#FFFFFF"/></svg>';
 
         case 'facebook':
-            return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="9" fill="#1877F2"/><path fill="#FFFFFF" d="M31.5 25.5l1-6.5h-6.2v-4.2c0-1.8.9-3.5 3.7-3.5h2.9V5.8S30.3 5.3 27.8 5.3c-5.2 0-8.6 3.1-8.6 8.8V19h-5.7v6.5h5.7V44h7.1V25.5h5.2z"/></svg>';
+            return '<svg width="37" height="36" viewBox="0 0 37 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_35479_7017)">
+<path d="M42.375 18C42.375 4.7438 31.6312 -6 18.375 -6C5.1188 -6 -5.625 4.7438 -5.625 18C-5.625 29.9813 3.15 39.9094 14.625 41.7094V24.9375H8.5312V18H14.625V12.7125C14.625 6.6984 18.2063 3.375 23.6906 3.375C26.3156 3.375 29.0625 3.84375 29.0625 3.84375V9.75H26.0344C23.0531 9.75 22.125 11.6016 22.125 13.5V18H28.7812L27.7172 24.9375H22.125V41.7094C33.6 39.9094 42.375 29.9813 42.375 18Z" fill="#1877F2"/>
+<path d="M27.7173 24.9375L28.7812 18H22.125V13.5C22.125 11.6016 23.0532 9.75 26.0345 9.75H29.0625V3.84375C29.0625 3.84375 26.3157 3.375 23.6906 3.375C18.2064 3.375 14.6251 6.6984 14.6251 12.7125V18H8.53125V24.9375H14.6251V41.7094C15.8485 41.9016 17.1 42 18.375 42C19.65 42 20.9016 41.9016 22.125 41.7094V24.9375H27.7173Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_35479_7017">
+<rect width="36.75" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+';
 
         case 'youtube':
             return '<svg viewBox="0 0 48 34" aria-hidden="true"><rect x="1" y="1" width="46" height="32" rx="8" fill="#FF0000"/><path fill="#FFFFFF" d="M19.5 10.5l12 6.5-12 6.5v-13z"/></svg>';
@@ -499,7 +516,7 @@ function cmg_render_integrations_hero_shortcode( $atts, $content = null ) {
 
     $speed = floatval( $atts['speed'] );
     if ( $speed <= 0 ) {
-        $speed = 4;
+        $speed = 2;
     }
 
     $extra_classes = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $atts['class'] ) ) );
@@ -726,9 +743,9 @@ function cmg_ih_render_admin_page() {
                 );
             }
 
-            $speed = isset( $_POST['speed'] ) ? floatval( wp_unslash( $_POST['speed'] ) ) : 4;
+            $speed = isset( $_POST['speed'] ) ? floatval( wp_unslash( $_POST['speed'] ) ) : 2;
             if ( $speed <= 0 ) {
-                $speed = 4;
+                $speed = 2;
             }
 
             $new_settings = array(
@@ -763,7 +780,7 @@ function cmg_ih_render_admin_page() {
             <p style="margin: 0 0 8px;"><strong>Shortcode Usage (CSS loads ONLY on pages where this shortcode is added):</strong></p>
             <code>[cmg_integrations_hero]</code>
             <p style="margin: 10px 0 4px;"><strong>Optional Per-Page Overrides:</strong></p>
-            <code>[cmg_integrations_hero subtitle="Showcase what matters to you most" title="Bring it all together in" gradient_title="one simple dashboard." btn_text="Start free trial" btn_url="/signup" class="bg-gradient" speed="4"]</code>
+            <code>[cmg_integrations_hero subtitle="Showcase what matters to you most" title="Bring it all together in" gradient_title="one simple dashboard." btn_text="Start free trial" btn_url="/signup" class="bg-gradient" speed="2"]</code>
         </div>
 
         <form method="post">
@@ -821,7 +838,7 @@ function cmg_ih_render_admin_page() {
                 <tr>
                     <th scope="row"><label for="cmg_ih_speed">Blink Cycle Duration (seconds)</label></th>
                     <td>
-                        <input type="number" step="0.5" min="1" max="20" id="cmg_ih_speed" name="speed" class="small-text" value="<?php echo esc_attr( $settings['speed'] ); ?>" />
+                        <input type="number" step="0.5" min="0.5" max="20" id="cmg_ih_speed" name="speed" class="small-text" value="<?php echo esc_attr( $settings['speed'] ); ?>" />
                         <p class="description">Group 1 is visible while Group 2 blurs &amp; blinks, alternating every half cycle.</p>
                     </td>
                 </tr>
