@@ -1,0 +1,269 @@
+/* ==========================================================================
+   CMGalaxy Integrations Hero Shortcode Styles
+   Loaded ONLY on pages where [cmg_integrations_hero] is used.
+   Uses global .text-gradient class from css/custom.css.
+   ========================================================================== */
+
+.cmg-ih-section {
+    --cmg-ih-duration: 4s;
+    position: relative;
+    width: 100%;
+    padding: 72px 20px 88px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.cmg-ih-container {
+    position: relative;
+    max-width: 1180px;
+    min-height: 440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Center Content */
+.cmg-ih-content {
+    position: relative;
+    z-index: 3;
+    max-width: 580px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.cmg-ih-subtitle {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #1f2937;
+    letter-spacing: -0.01em;
+}
+
+.cmg-ih-title {
+    margin: 0 0 28px;
+    font-size: clamp(28px, 3.4vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #0b2239;
+}
+
+.cmg-ih-title-line {
+    display: block;
+}
+
+.cmg-ih-title .text-gradient {
+    font-weight: 700;
+    line-height: 1.22;
+}
+
+.cmg-ih-cta-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cmg-ih-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 210px;
+    padding: 14px 36px;
+    border-radius: 9999px;
+    background-color: #000000;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none !important;
+    border: 1px solid #000000;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cmg-ih-cta:hover,
+.cmg-ih-cta:focus-visible {
+    background-color: #18181b;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    outline: none;
+}
+
+/* Floating Logo Cloud (Desktop & Tablet) */
+.cmg-ih-logos {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.cmg-ih-logo {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    text-decoration: none;
+    will-change: opacity, filter, transform;
+}
+
+.cmg-ih-logo-inner {
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    animation: cmg-ih-blur-blink var(--cmg-ih-duration, 4s) ease-in-out infinite;
+    will-change: opacity, filter, transform;
+    transition: transform 0.25s ease;
+}
+
+/* Group 1 starts visible/sharp; Group 2 starts in blur-blink phase */
+.cmg-ih-logo--group-1 .cmg-ih-logo-inner {
+    animation-delay: 0s;
+}
+
+.cmg-ih-logo--group-2 .cmg-ih-logo-inner {
+    animation-delay: calc(var(--cmg-ih-duration, 4s) * -0.5);
+}
+
+.cmg-ih-logo:hover .cmg-ih-logo-inner {
+    animation-play-state: paused;
+    opacity: 1 !important;
+    filter: blur(0px) !important;
+    transform: scale(1.14) !important;
+}
+
+.cmg-ih-logo img,
+.cmg-ih-logo svg {
+    width: 34px;
+    height: 34px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+@keyframes cmg-ih-blur-blink {
+    0%,
+    32% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+    }
+    50%,
+    78% {
+        opacity: 0.28;
+        filter: blur(3.5px);
+        transform: scale(0.9);
+    }
+    64% {
+        opacity: 0.16;
+        filter: blur(4.2px);
+        transform: scale(0.88);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: scale(1);
+    }
+}
+
+/* Tablet Adjustments */
+@media (max-width: 1024px) {
+    .cmg-ih-section {
+        padding: 60px 16px 76px;
+    }
+
+    .cmg-ih-container {
+        min-height: 410px;
+    }
+
+    .cmg-ih-content {
+        max-width: 440px;
+    }
+
+    .cmg-ih-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .cmg-ih-logo img,
+    .cmg-ih-logo svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* Mobile Layout: clean non-overlapping logo grid below CTA */
+@media (max-width: 767px) {
+    .cmg-ih-section {
+        padding: 48px 16px 52px;
+    }
+
+    .cmg-ih-container {
+        min-height: auto;
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .cmg-ih-content {
+        padding: 0;
+    }
+
+    .cmg-ih-subtitle {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .cmg-ih-title {
+        font-size: 28px;
+        margin-bottom: 22px;
+    }
+
+    .cmg-ih-cta {
+        min-width: 190px;
+        padding: 13px 30px;
+        font-size: 14px;
+    }
+
+    .cmg-ih-logos {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 14px 18px;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .cmg-ih-logo {
+        position: static;
+        transform: none;
+        width: 40px;
+        height: 40px;
+    }
+
+    .cmg-ih-logo img,
+    .cmg-ih-logo svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cmg-ih-logo-inner {
+        animation: none;
+        opacity: 1;
+        filter: none;
+    }
+}

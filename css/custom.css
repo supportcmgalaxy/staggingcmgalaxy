@@ -635,6 +635,14 @@ img[src*=".svg"] {
     display: inline-block;
 }
 
+/* =========================================================
+   BACKGROUND GRADIENT UTILITY CLASS
+   ========================================================= */
+
+.bg-gradient {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFF 7.14%, #F6FCFF 14.29%, #F1FAFF 21.43%, #EDF8FF 28.57%, #E8F6FF 35.71%, #E4F5FF 42.86%, #DFF3FF 50%, #E4F5FF 57.14%, #E8F6FF 64.29%, #EDF8FF 71.43%, #F1FAFF 78.57%, #F6FCFF 85.71%, #FAFDFF 92.86%, #FFFFFF 100%) !important;
+}
+
 
 
 

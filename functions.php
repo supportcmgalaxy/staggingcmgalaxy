@@ -7742,4 +7742,5 @@ function cmg_import_articles_handler( WP_REST_Request $request ) {
    ========================================================================== */
 require_once get_template_directory() . '/includes/docs-module.php';
 require_once get_template_directory() . '/includes/cmgalaxy-api-auth.php';
+require_once get_template_directory() . '/includes/integrations-hero.php';
 
