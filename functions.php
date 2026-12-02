@@ -7745,4 +7745,5 @@ require_once get_template_directory() . '/includes/cmgalaxy-api-auth.php';
 require_once get_template_directory() . '/includes/integrations-hero.php';
 require_once get_template_directory() . '/includes/card-carousel.php';
 require_once get_template_directory() . '/includes/case-study-accordion.php';
+require_once get_template_directory() . '/includes/number-counter.php';
 
