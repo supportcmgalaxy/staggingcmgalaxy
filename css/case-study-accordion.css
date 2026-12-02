@@ -44,20 +44,28 @@
     cursor: default;
 }
 
-/* Full-bleed Background Image */
-.cm-cs-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
+/* Full-bleed Background Image (override Elementor .elementor img { height: auto }) */
+.cm-cs-section .cm-cs-card img.cm-cs-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
     transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
 }
 
-.cm-cs-card.is-active .cm-cs-bg {
+.cm-cs-section .cm-cs-card.is-active img.cm-cs-bg {
     transform: scale(1.03);
 }
 
