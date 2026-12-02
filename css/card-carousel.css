@@ -1,0 +1,298 @@
+/* ==========================================================================
+   CMGalaxy Centered Peek Card Carousel
+   Loaded ONLY on pages where [cmg_card_carousel] is used.
+   No outer section background color — background applies only to cards.
+   ========================================================================== */
+
+.cm-cc-section {
+    --cm-cc-inactive-opacity: 0.42;
+    --cm-cc-gap: 24px;
+    --cm-cc-card-width: min(68%, 920px);
+    --cm-cc-left-width: 52%;
+    --cm-cc-right-width: calc(100% - var(--cm-cc-left-width, 52%));
+    position: relative;
+    width: 100%;
+    background: transparent;
+    padding: 20px 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.cm-cc-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.cm-cc-track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--cm-cc-gap);
+    will-change: transform;
+    transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cm-cc-track.is-instant {
+    transition: none !important;
+}
+
+.cm-cc-track.is-instant .cm-cc-card {
+    transition: none !important;
+}
+
+/* Individual Card */
+.cm-cc-card {
+    flex: 0 0 var(--cm-cc-card-width);
+    width: var(--cm-cc-card-width);
+    max-width: var(--cm-cc-card-width);
+    border-radius: 24px;
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.05);
+    opacity: var(--cm-cc-inactive-opacity, 0.42);
+    transition: opacity 0.45s ease, box-shadow 0.45s ease;
+    box-sizing: border-box;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.cm-cc-card.is-active {
+    opacity: 1;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+    cursor: default;
+}
+
+.cm-cc-card-inner {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Left Column: Text */
+.cm-cc-content {
+    flex: 0 0 var(--cm-cc-left-width, 52%);
+    max-width: var(--cm-cc-left-width, 52%);
+    min-width: 0;
+    padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.cm-cc-eyebrow {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #64748b;
+    letter-spacing: -0.01em;
+}
+
+.cm-cc-title {
+    margin: 0 0 16px;
+    font-size: clamp(22px, 2.35vw, 32px);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+}
+
+.cm-cc-desc {
+    margin: 0;
+    font-size: clamp(14px, 1.08vw, 16px);
+    font-weight: 400;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.cm-cc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.cm-cc-link:hover {
+    text-decoration: underline;
+}
+
+/* Right Column: Clean Image (no extra background wrapper) */
+.cm-cc-visual {
+    flex: 0 0 var(--cm-cc-right-width, 48%);
+    max-width: var(--cm-cc-right-width, 48%);
+    min-width: 0;
+    padding: clamp(16px, 2vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid rgba(15, 23, 42, 0.05);
+    background: transparent !important;
+    box-sizing: border-box;
+}
+
+.cm-cc-visual img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 360px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+/* Bottom Controls: Dots + Active Pill + Pause/Play Toggle */
+.cm-cc-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.cm-cc-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cm-cc-dot {
+    appearance: none;
+    border: none;
+    padding: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.cm-cc-dot:hover {
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+.cm-cc-dot.is-active {
+    width: 26px;
+    background-color: #94a3b8;
+}
+
+.cm-cc-play-toggle {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 4px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.cm-cc-play-toggle:hover {
+    color: #0f172a;
+    background-color: rgba(15, 23, 42, 0.06);
+}
+
+.cm-cc-play-toggle svg {
+    width: 12px;
+    height: 12px;
+    display: block;
+    fill: currentColor;
+}
+
+/* Single Card Fallback */
+.cm-cc-section.cm-cc-single .cm-cc-track {
+    justify-content: center;
+    transition: none;
+}
+
+.cm-cc-section.cm-cc-single .cm-cc-controls {
+    display: none;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .cm-cc-section {
+        --cm-cc-card-width: 80%;
+        --cm-cc-gap: 18px;
+    }
+
+    .cm-cc-visual img {
+        max-height: 300px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .cm-cc-section {
+        --cm-cc-card-width: 86%;
+        --cm-cc-gap: 14px;
+        padding: 12px 0;
+    }
+
+    .cm-cc-card {
+        border-radius: 20px;
+    }
+
+    .cm-cc-card-inner {
+        flex-direction: column;
+    }
+
+    .cm-cc-content {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 24px 20px 16px;
+    }
+
+    .cm-cc-title {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .cm-cc-desc {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    .cm-cc-visual {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        border-left: none;
+        border-top: 1px solid rgba(15, 23, 42, 0.05);
+        padding: 16px 18px 20px;
+    }
+
+    .cm-cc-visual img {
+        max-height: 220px;
+    }
+
+    .cm-cc-controls {
+        margin-top: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-cc-track,
+    .cm-cc-card,
+    .cm-cc-dot {
+        transition: none;
+    }
+}

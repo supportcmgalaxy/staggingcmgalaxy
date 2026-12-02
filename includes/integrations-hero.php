@@ -30,7 +30,7 @@ function cmg_ih_get_defaults() {
         'btn_url'        => '#',
         'btn_target'     => '_self',
         'bg_class'       => '',
-        'speed'          => '2',
+        'speed'          => '10',
         'logos'          => array(
             array(
                 'name'   => 'Google',
@@ -516,7 +516,7 @@ function cmg_render_integrations_hero_shortcode( $atts, $content = null ) {
 
     $speed = floatval( $atts['speed'] );
     if ( $speed <= 0 ) {
-        $speed = 2;
+        $speed = 10;
     }
 
     $extra_classes = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $atts['class'] ) ) );
@@ -743,9 +743,9 @@ function cmg_ih_render_admin_page() {
                 );
             }
 
-            $speed = isset( $_POST['speed'] ) ? floatval( wp_unslash( $_POST['speed'] ) ) : 2;
+            $speed = isset( $_POST['speed'] ) ? floatval( wp_unslash( $_POST['speed'] ) ) : 10;
             if ( $speed <= 0 ) {
-                $speed = 2;
+                $speed = 10;
             }
 
             $new_settings = array(
@@ -780,7 +780,7 @@ function cmg_ih_render_admin_page() {
             <p style="margin: 0 0 8px;"><strong>Shortcode Usage (CSS loads ONLY on pages where this shortcode is added):</strong></p>
             <code>[cmg_integrations_hero]</code>
             <p style="margin: 10px 0 4px;"><strong>Optional Per-Page Overrides:</strong></p>
-            <code>[cmg_integrations_hero subtitle="Showcase what matters to you most" title="Bring it all together in" gradient_title="one simple dashboard." btn_text="Start free trial" btn_url="/signup" class="bg-gradient" speed="2"]</code>
+            <code>[cmg_integrations_hero subtitle="Showcase what matters to you most" title="Bring it all together in" gradient_title="one simple dashboard." btn_text="Start free trial" btn_url="/signup" class="bg-gradient" speed="10"]</code>
         </div>
 
         <form method="post">
@@ -838,7 +838,7 @@ function cmg_ih_render_admin_page() {
                 <tr>
                     <th scope="row"><label for="cmg_ih_speed">Blink Cycle Duration (seconds)</label></th>
                     <td>
-                        <input type="number" step="0.5" min="0.5" max="20" id="cmg_ih_speed" name="speed" class="small-text" value="<?php echo esc_attr( $settings['speed'] ); ?>" />
+                        <input type="number" step="0.5" min="0.5" max="30" id="cmg_ih_speed" name="speed" class="small-text" value="<?php echo esc_attr( $settings['speed'] ); ?>" />
                         <p class="description">Group 1 is visible while Group 2 blurs &amp; blinks, alternating every half cycle.</p>
                     </td>
                 </tr>
