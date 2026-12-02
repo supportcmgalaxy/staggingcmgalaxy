@@ -1,0 +1,384 @@
+/* ==========================================================================
+   CMGalaxy Expanding Case Study Showcase (Hover + Autoplay Accordion)
+   Loaded ONLY on pages where [cmg_case_studies] or CM Case Study Showcase
+   widget is used.
+   ========================================================================== */
+
+.cm-cs-section {
+    --cm-cs-height: 480px;
+    --cm-cs-gap: 16px;
+    --cm-cs-radius: 26px;
+    --cm-cs-expanded-flex: 3.6;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+.cm-cs-track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--cm-cs-gap);
+    width: 100%;
+    height: var(--cm-cs-height);
+    box-sizing: border-box;
+}
+
+/* Card Base (Collapsed by default) */
+.cm-cs-card {
+    position: relative;
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100%;
+    border-radius: var(--cm-cs-radius);
+    overflow: hidden;
+    background-color: #0f172a;
+    cursor: pointer;
+    transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease;
+    box-sizing: border-box;
+    will-change: flex;
+}
+
+.cm-cs-card.is-active {
+    flex: var(--cm-cs-expanded-flex) 1 0%;
+    cursor: default;
+}
+
+/* Full-bleed Background Image */
+.cm-cs-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.cm-cs-card.is-active .cm-cs-bg {
+    transform: scale(1.03);
+}
+
+/* Gradient Scrim for Text & Logo Contrast */
+.cm-cs-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 15, 28, 0.48) 0%,
+        rgba(8, 15, 28, 0.25) 40%,
+        rgba(8, 15, 28, 0.72) 100%
+    );
+    transition: background 0.45s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cm-cs-card.is-active .cm-cs-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(8, 15, 28, 0.38) 0%,
+        rgba(8, 15, 28, 0.28) 42%,
+        rgba(8, 15, 28, 0.86) 100%
+    );
+}
+
+/* Collapsed State: Centered Top Logo */
+.cm-cs-collapsed-brand {
+    position: absolute;
+    top: 28px;
+    left: 12px;
+    right: 12px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease 0.15s, transform 0.3s ease 0.15s;
+    pointer-events: none;
+}
+
+.cm-cs-card.is-active .cm-cs-collapsed-brand {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.18s ease 0s, transform 0.2s ease 0s;
+}
+
+.cm-cs-collapsed-logo {
+    max-width: 115px;
+    max-height: 36px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.cm-cs-collapsed-name {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.25;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Expanded State Content */
+.cm-cs-expanded {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    padding: clamp(22px, 2.5vw, 32px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease 0s, transform 0.25s ease 0s;
+}
+
+.cm-cs-card.is-active .cm-cs-expanded {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.38s ease 0.2s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.cm-cs-expanded-inner-width {
+    min-width: clamp(280px, 32vw, 460px);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Top Row: CTA Pill (Left) + Stat Metric (Right) */
+.cm-cs-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.cm-cs-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.cm-cs-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.cm-cs-btn-arrow {
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.cm-cs-btn:hover .cm-cs-btn-arrow {
+    transform: translate(2px, -2px);
+}
+
+.cm-cs-metric {
+    text-align: right;
+    color: #ffffff;
+    margin-left: auto;
+}
+
+.cm-cs-metric-value {
+    display: block;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.cm-cs-metric-label {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Bottom Block: Brand Logo/Title + Quote + Author */
+.cm-cs-bottom {
+    max-width: 92%;
+    color: #ffffff;
+}
+
+.cm-cs-brand-wrap {
+    margin-bottom: 12px;
+}
+
+.cm-cs-expanded-logo {
+    max-width: 180px;
+    max-height: 44px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.cm-cs-brand-title {
+    margin: 0;
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+}
+
+.cm-cs-quote {
+    margin: 0;
+    font-size: clamp(13.5px, 1.05vw, 15px);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.cm-cs-quote p {
+    margin: 0 0 8px;
+}
+
+.cm-cs-quote p:last-child {
+    margin-bottom: 0;
+}
+
+.cm-cs-author {
+    margin: 14px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .cm-cs-section {
+        --cm-cs-height: 430px;
+        --cm-cs-gap: 12px;
+        --cm-cs-radius: 22px;
+        --cm-cs-expanded-flex: 3.2;
+    }
+
+    .cm-cs-expanded-inner-width {
+        min-width: 240px;
+    }
+
+    .cm-cs-collapsed-logo {
+        max-width: 84px;
+    }
+
+    .cm-cs-collapsed-name {
+        font-size: 13px;
+    }
+}
+
+/* Mobile: Smooth Vertical Accordion so all cards & text fit cleanly */
+@media (max-width: 767px) {
+    .cm-cs-section {
+        --cm-cs-gap: 12px;
+        --cm-cs-radius: 18px;
+    }
+
+    .cm-cs-track {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .cm-cs-card {
+        flex: none !important;
+        width: 100%;
+        height: 82px;
+        transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cm-cs-card.is-active {
+        flex: none !important;
+        height: 390px;
+    }
+
+    .cm-cs-collapsed-brand {
+        top: 50%;
+        left: 20px;
+        right: 20px;
+        transform: translateY(-50%);
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .cm-cs-card.is-active .cm-cs-collapsed-brand {
+        transform: translateY(calc(-50% - 8px));
+    }
+
+    .cm-cs-expanded {
+        padding: 20px;
+    }
+
+    .cm-cs-expanded-inner-width {
+        min-width: 0;
+    }
+
+    .cm-cs-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .cm-cs-metric-value {
+        font-size: 26px;
+    }
+
+    .cm-cs-metric-label {
+        font-size: 12px;
+    }
+
+    .cm-cs-bottom {
+        max-width: 100%;
+    }
+
+    .cm-cs-brand-title {
+        font-size: 22px;
+    }
+
+    .cm-cs-quote {
+        font-size: 13.5px;
+        line-height: 1.48;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cm-cs-card,
+    .cm-cs-bg,
+    .cm-cs-overlay,
+    .cm-cs-collapsed-brand,
+    .cm-cs-expanded {
+        transition: none !important;
+    }
+}
