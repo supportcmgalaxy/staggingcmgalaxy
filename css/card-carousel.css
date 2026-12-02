@@ -111,6 +111,40 @@
     color: #475569;
 }
 
+.cm-cc-desc p {
+    margin: 0 0 12px;
+}
+
+.cm-cc-desc p:last-child {
+    margin-bottom: 0;
+}
+
+.cm-cc-desc h1,
+.cm-cc-desc h2,
+.cm-cc-desc h3,
+.cm-cc-desc h4,
+.cm-cc-desc h5,
+.cm-cc-desc h6 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.cm-cc-desc ul,
+.cm-cc-desc ol {
+    margin: 10px 0 14px;
+    padding-left: 20px;
+}
+
+.cm-cc-desc li {
+    margin-bottom: 6px;
+}
+
+.cm-cc-desc a {
+    color: #2563eb;
+}
+
 .cm-cc-link {
     display: inline-flex;
     align-items: center;

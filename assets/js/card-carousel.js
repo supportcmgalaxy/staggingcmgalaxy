@@ -311,6 +311,17 @@
     }
 
     if (window.elementorFrontend && window.elementorFrontend.hooks) {
+        window.elementorFrontend.hooks.addAction("frontend/element_ready/cm_card_carousel.default", function ($scope) {
+            var root = $scope && $scope[0] ? $scope[0] : null;
+            var section = root ? root.querySelector(".cm-cc-section") : null;
+            if (section) {
+                section.dataset.cmCcInit = "0";
+                initCarousel(section);
+            } else {
+                setTimeout(initAllCarousels, 120);
+            }
+        });
+
         window.elementorFrontend.hooks.addAction("frontend/element_ready/shortcode.default", function () {
             setTimeout(initAllCarousels, 120);
         });

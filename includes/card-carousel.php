@@ -189,12 +189,12 @@ function cmg_cc_child_card_shortcode( $atts, $content = null ) {
         'cmg_carousel_card'
     );
 
-    $desc = '' !== trim( (string) $atts['desc'] ) ? $atts['desc'] : trim( wp_strip_all_tags( (string) $content ) );
+    $desc = '' !== trim( (string) $atts['desc'] ) ? $atts['desc'] : trim( (string) $content );
 
     $GLOBALS['cmg_cc_nested_cards'][] = array(
         'eyebrow'   => sanitize_text_field( $atts['eyebrow'] ),
-        'title'     => sanitize_text_field( $atts['title'] ),
-        'desc'      => sanitize_textarea_field( $desc ),
+        'title'     => wp_kses_post( $atts['title'] ),
+        'desc'      => wp_kses_post( $desc ),
         'image'     => esc_url_raw( $atts['image'] ),
         'card_bg'   => sanitize_hex_color( $atts['card_bg'] ) ?: '',
         'link_text' => sanitize_text_field( $atts['link_text'] ),
@@ -206,13 +206,13 @@ function cmg_cc_child_card_shortcode( $atts, $content = null ) {
 add_shortcode( 'cmg_carousel_card', 'cmg_cc_child_card_shortcode' );
 
 /**
- * Main shortcode renderer: [cmg_card_carousel] / [card_carousel].
+ * Shared renderer for both [cmg_card_carousel] shortcode and Elementor widget.
+ * Enqueues card-carousel CSS & JS ONLY when rendered.
  *
- * @param array       $atts    Shortcode attributes.
- * @param string|null $content Optional nested [cmg_carousel_card] shortcodes.
+ * @param array $config Carousel configuration and cards array.
  * @return string
  */
-function cmg_render_card_carousel_shortcode( $atts, $content = null ) {
+function cmg_cc_render_carousel_markup( $config ) {
     static $printed_inline_assets = false;
 
     $css_path = get_template_directory() . '/css/card-carousel.css';
@@ -233,66 +233,42 @@ function cmg_render_card_carousel_shortcode( $atts, $content = null ) {
     wp_enqueue_style( 'cmg-card-carousel' );
     wp_enqueue_script( 'cmg-card-carousel' );
 
-    $saved = cmg_cc_get_settings();
-
-    $atts = shortcode_atts(
-        array(
-            'card_bg'      => $saved['card_bg'],
-            'border_color' => $saved['border_color'],
-            'opacity'      => $saved['inactive_opacity'],
-            'left_width'   => $saved['left_width'],
-            'autoplay'     => $saved['autoplay'],
-            'speed'        => $saved['speed'],
-            'class'        => $saved['bg_class'],
-        ),
-        $atts,
-        'cmg_card_carousel'
-    );
-
-    $cards = $saved['cards'];
-    if ( ! empty( $content ) && strpos( $content, 'cmg_carousel_card' ) !== false ) {
-        $GLOBALS['cmg_cc_nested_cards'] = array();
-        do_shortcode( $content );
-        if ( ! empty( $GLOBALS['cmg_cc_nested_cards'] ) ) {
-            $cards = $GLOBALS['cmg_cc_nested_cards'];
-        }
-        unset( $GLOBALS['cmg_cc_nested_cards'] );
-    }
-
+    $cards = isset( $config['cards'] ) && is_array( $config['cards'] ) ? $config['cards'] : array();
     if ( empty( $cards ) ) {
         return '';
     }
 
-    $default_card_bg = sanitize_hex_color( $atts['card_bg'] );
+    $default_card_bg = ! empty( $config['card_bg'] ) ? sanitize_hex_color( $config['card_bg'] ) : '#ffffff';
     if ( ! $default_card_bg ) {
         $default_card_bg = '#ffffff';
     }
 
-    $border_color = sanitize_hex_color( $atts['border_color'] );
+    $border_color = ! empty( $config['border_color'] ) ? sanitize_hex_color( $config['border_color'] ) : '#e2e8f0';
     if ( ! $border_color ) {
         $border_color = '#e2e8f0';
     }
 
-    $inactive_opacity = floatval( $atts['opacity'] );
+    $inactive_opacity = isset( $config['opacity'] ) ? floatval( $config['opacity'] ) : 0.42;
     if ( $inactive_opacity <= 0 || $inactive_opacity > 1 ) {
         $inactive_opacity = 0.42;
     }
 
-    $left_width = floatval( $atts['left_width'] );
+    $left_width = isset( $config['left_width'] ) ? floatval( $config['left_width'] ) : 52;
     if ( $left_width < 25 || $left_width > 75 ) {
         $left_width = 52;
     }
 
-    $autoplay = ( 'false' === strtolower( (string) $atts['autoplay'] ) || '0' === (string) $atts['autoplay'] )
+    $autoplay_raw = isset( $config['autoplay'] ) ? (string) $config['autoplay'] : 'true';
+    $autoplay     = ( 'false' === strtolower( $autoplay_raw ) || '0' === $autoplay_raw || 'no' === strtolower( $autoplay_raw ) )
         ? 'false'
         : 'true';
 
-    $speed = absint( $atts['speed'] );
+    $speed = isset( $config['speed'] ) ? absint( $config['speed'] ) : 4500;
     if ( $speed < 1500 ) {
         $speed = 4500;
     }
 
-    $extra_classes = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $atts['class'] ) ) );
+    $extra_classes = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( isset( $config['class'] ) ? $config['class'] : '' ) ) ) );
     $section_class = trim( 'cm-cc-section ' . implode( ' ', $extra_classes ) );
 
     ob_start();
@@ -338,11 +314,11 @@ function cmg_render_card_carousel_shortcode( $atts, $content = null ) {
                                 <?php endif; ?>
 
                                 <?php if ( '' !== $title ) : ?>
-                                    <h3 class="cm-cc-title"><?php echo esc_html( $title ); ?></h3>
+                                    <h3 class="cm-cc-title"><?php echo wp_kses_post( $title ); ?></h3>
                                 <?php endif; ?>
 
                                 <?php if ( '' !== $desc ) : ?>
-                                    <p class="cm-cc-desc"><?php echo esc_html( $desc ); ?></p>
+                                    <div class="cm-cc-desc"><?php echo wp_kses_post( wpautop( do_shortcode( $desc ) ) ); ?></div>
                                 <?php endif; ?>
 
                                 <?php if ( '' !== $link_text && '' !== $link_url ) : ?>
@@ -354,7 +330,7 @@ function cmg_render_card_carousel_shortcode( $atts, $content = null ) {
 
                             <div class="cm-cc-visual">
                                 <?php if ( '' !== $image ) : ?>
-                                    <img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $title ); ?>" loading="lazy" decoding="async" />
+                                    <img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( wp_strip_all_tags( $title ) ); ?>" loading="lazy" decoding="async" />
                                 <?php else : ?>
                                     <?php echo cmg_cc_get_placeholder_svg(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                                 <?php endif; ?>
@@ -387,8 +363,61 @@ function cmg_render_card_carousel_shortcode( $atts, $content = null ) {
     <?php
     return ob_get_clean();
 }
+
+/**
+ * Main shortcode renderer: [cmg_card_carousel] / [card_carousel].
+ *
+ * @param array       $atts    Shortcode attributes.
+ * @param string|null $content Optional nested [cmg_carousel_card] shortcodes.
+ * @return string
+ */
+function cmg_render_card_carousel_shortcode( $atts, $content = null ) {
+    $saved = cmg_cc_get_settings();
+
+    $atts = shortcode_atts(
+        array(
+            'card_bg'      => $saved['card_bg'],
+            'border_color' => $saved['border_color'],
+            'opacity'      => $saved['inactive_opacity'],
+            'left_width'   => $saved['left_width'],
+            'autoplay'     => $saved['autoplay'],
+            'speed'        => $saved['speed'],
+            'class'        => $saved['bg_class'],
+        ),
+        $atts,
+        'cmg_card_carousel'
+    );
+
+    $cards = $saved['cards'];
+    if ( ! empty( $content ) && strpos( $content, 'cmg_carousel_card' ) !== false ) {
+        $GLOBALS['cmg_cc_nested_cards'] = array();
+        do_shortcode( $content );
+        if ( ! empty( $GLOBALS['cmg_cc_nested_cards'] ) ) {
+            $cards = $GLOBALS['cmg_cc_nested_cards'];
+        }
+        unset( $GLOBALS['cmg_cc_nested_cards'] );
+    }
+
+    $atts['cards'] = $cards;
+    return cmg_cc_render_carousel_markup( $atts );
+}
 add_shortcode( 'cmg_card_carousel', 'cmg_render_card_carousel_shortcode' );
 add_shortcode( 'card_carousel', 'cmg_render_card_carousel_shortcode' );
+
+/**
+ * Register native Elementor Widget ("CM Card Carousel") so cards, images, text,
+ * and widths can also be edited directly inside the Elementor sidebar.
+ */
+function cmg_cc_register_elementor_widget( $widgets_manager ) {
+    $widget_file = get_template_directory() . '/includes/widgets/class-cm-card-carousel-widget.php';
+    if ( file_exists( $widget_file ) ) {
+        require_once $widget_file;
+        if ( class_exists( 'CMG_Card_Carousel_Widget' ) && method_exists( $widgets_manager, 'register' ) ) {
+            $widgets_manager->register( new \CMG_Card_Carousel_Widget() );
+        }
+    }
+}
+add_action( 'elementor/widgets/register', 'cmg_cc_register_elementor_widget' );
 
 /* ==========================================================================
    WORDPRESS ADMIN SETTINGS PAGE (Appearance -> Card Carousel)
@@ -471,8 +500,8 @@ function cmg_cc_render_admin_page() {
                 if ( ! is_array( $row ) ) {
                     continue;
                 }
-                $title = isset( $row['title'] ) ? sanitize_text_field( $row['title'] ) : '';
-                $desc  = isset( $row['desc'] ) ? sanitize_textarea_field( $row['desc'] ) : '';
+                $title = isset( $row['title'] ) ? wp_kses_post( $row['title'] ) : '';
+                $desc  = isset( $row['desc'] ) ? wp_kses_post( $row['desc'] ) : '';
                 $image = isset( $row['image'] ) ? esc_url_raw( trim( $row['image'] ) ) : '';
                 if ( '' === $title && '' === $desc && '' === $image ) {
                     continue;
