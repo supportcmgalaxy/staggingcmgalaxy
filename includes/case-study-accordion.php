@@ -28,7 +28,7 @@ function cmg_cs_get_defaults() {
         'radius'         => '26',
         'expanded_flex'  => '3.6',
         'default_active' => '1',
-        'autoplay'       => 'true',
+        'autoplay'       => 'false',
         'speed'          => '4000',
         'bg_class'       => '',
         'cards'          => array(

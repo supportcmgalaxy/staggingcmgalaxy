@@ -14,7 +14,7 @@
             activeIndex = 0;
         }
 
-        var autoplayEnabled = section.getAttribute("data-autoplay") !== "false";
+        var autoplayEnabled = section.getAttribute("data-autoplay") === "true";
         var autoplaySpeed = parseInt(section.getAttribute("data-speed"), 10) || 4000;
         if (autoplaySpeed < 1500) autoplaySpeed = 4000;
 

@@ -247,7 +247,7 @@ class CMG_Case_Study_Accordion_Widget extends Widget_Base {
                 'label_on'     => esc_html__( 'On', 'hello-elementor' ),
                 'label_off'    => esc_html__( 'Off', 'hello-elementor' ),
                 'return_value' => 'true',
-                'default'      => 'true',
+                'default'      => '',
             )
         );
 
