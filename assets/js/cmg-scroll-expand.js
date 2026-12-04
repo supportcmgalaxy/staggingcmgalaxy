@@ -33,10 +33,12 @@
             gsap.fromTo(
                 el,
                 {
+                    borderRadius: startRadius,
                     clipPath: "inset(0px " + sideInset + " 0px " + sideInset + " round " + startRadius + ")",
                     webkitClipPath: "inset(0px " + sideInset + " 0px " + sideInset + " round " + startRadius + ")"
                 },
                 {
+                    borderRadius: "0px",
                     clipPath: "inset(0px 0px 0px 0px round 0px)",
                     webkitClipPath: "inset(0px 0px 0px 0px round 0px)",
                     ease: "none",
