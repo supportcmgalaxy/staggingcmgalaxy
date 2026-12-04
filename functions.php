@@ -7748,4 +7748,5 @@ require_once get_template_directory() . '/includes/case-study-accordion.php';
 require_once get_template_directory() . '/includes/number-counter.php';
 require_once get_template_directory() . '/includes/enterprise-security.php';
 require_once get_template_directory() . '/includes/faq-drawer.php';
+require_once get_template_directory() . '/includes/scroll-expand.php';
 

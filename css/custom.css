@@ -668,7 +668,10 @@ body.home .cm-navbar .cm-auth .cm-signup:hover {
 }
 
 /* Sticky / Scrolled state on Home Page -> Black */
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signin,
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signup,
 body.home .elementor-sticky--active .cm-navbar .cm-auth .cm-signin,
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signup,
 body.home .elementor-sticky--active .cm-navbar .cm-auth .cm-signup,
 body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signin,
 body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signup,
@@ -683,6 +686,7 @@ body.home .cm-navbar.is-sticky .cm-auth .cm-signup {
     color: #111827 !important;
 }
 
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signin svg,
 body.home .elementor-sticky--active .cm-navbar .cm-auth .cm-signin svg,
 body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signin svg,
 body.home .scrolled .cm-navbar .cm-auth .cm-signin svg,
@@ -693,6 +697,7 @@ body.home .cm-navbar.is-sticky .cm-auth .cm-signin svg {
     stroke: currentColor !important;
 }
 
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signup,
 body.home .elementor-sticky--active .cm-navbar .cm-auth .cm-signup,
 body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signup,
 body.home .scrolled .cm-navbar .cm-auth .cm-signup,
@@ -702,6 +707,8 @@ body.home .cm-navbar.is-sticky .cm-auth .cm-signup {
     border-color: rgba(17, 24, 39, 0.25) !important;
 }
 
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signin:hover,
+body.home .cm-navbar.is-scrolled .cm-auth .cm-signup:hover,
 body.home .elementor-sticky--active .cm-navbar .cm-auth .cm-signin:hover,
 body.home .elementor-sticky--active .cm-navbar .cm-auth .cm-signup:hover,
 body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signin:hover,
