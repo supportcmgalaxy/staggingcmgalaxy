@@ -20,41 +20,30 @@
             if (el.dataset.cmgExpandInit === "1") return;
             el.dataset.cmgExpandInit = "1";
 
-            var rect = el.getBoundingClientRect();
             var winW = window.innerWidth || document.documentElement.clientWidth;
-            var startWidth = el.getAttribute("data-start-width");
-
-            if (!startWidth) {
-                if (rect.width > 0 && rect.width < winW - 20) {
-                    startWidth = Math.round(rect.width) + "px";
-                } else {
-                    startWidth = winW <= 767 ? "92%" : "86%";
-                }
+            var sideInset = el.getAttribute("data-inset");
+            if (!sideInset) {
+                sideInset = winW <= 767 ? "16px" : "6%";
             }
 
             var computedRadius = window.getComputedStyle(el).borderRadius;
             var startRadius = (computedRadius && computedRadius !== "0px") ? computedRadius : "28px";
 
+            // Use clip-path so inner text & images stay 100% stationary while edges expand
             gsap.fromTo(
                 el,
                 {
-                    width: startWidth,
-                    maxWidth: "100vw",
-                    marginLeft: "auto",
-                    marginRight: "auto",
-                    borderRadius: startRadius
+                    clipPath: "inset(0px " + sideInset + " 0px " + sideInset + " round " + startRadius + ")",
+                    webkitClipPath: "inset(0px " + sideInset + " 0px " + sideInset + " round " + startRadius + ")"
                 },
                 {
-                    width: "100vw",
-                    maxWidth: "100vw",
-                    marginLeft: "calc(50% - 50vw)",
-                    marginRight: "calc(50% - 50vw)",
-                    borderRadius: "0px",
+                    clipPath: "inset(0px 0px 0px 0px round 0px)",
+                    webkitClipPath: "inset(0px 0px 0px 0px round 0px)",
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,
-                        start: "top 85%",
-                        end: "top 15%",
+                        start: "top 45%",
+                        end: "top 5%",
                         scrub: 0.6,
                         invalidateOnRefresh: true
                     }
