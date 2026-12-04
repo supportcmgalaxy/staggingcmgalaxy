@@ -294,17 +294,16 @@
             }
         });
 
-        // Initial center & autoplay start
+        // Initial center & GSAP ScrollTrigger / Autoplay
         goToDomIndex(prefixCount, false);
 
-        // GSAP ScrollTrigger: change cards smoothly on scroll
         var scrollEnabled = section.getAttribute("data-scroll") !== "false";
         var stInstance = null;
 
         if (scrollEnabled && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
-            var scrollDistance = Math.max(420, (total - 1) * 440);
+            var scrollDistance = Math.max(450, (total - 1) * 450);
             stInstance = ScrollTrigger.create({
                 trigger: section,
                 start: "center center",
@@ -314,7 +313,7 @@
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
                 onUpdate: function (self) {
-                    var targetReal = Math.min(total - 1, Math.floor(self.progress * total));
+                    var targetReal = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
                     if (targetReal !== currentRealIndex) {
                         if (isTransitioning) settleWrapIfNeeded();
                         goToDomIndex(prefixCount + targetReal, true);
@@ -322,15 +321,34 @@
                 }
             });
 
-            // Keep dot clicks synced with ScrollTrigger scroll position
+            function scrollToRealIndex(idx) {
+                if (!stInstance || total <= 1) return;
+                var ratio = idx / (total - 1);
+                var scrollY = stInstance.start + ratio * (stInstance.end - stInstance.start);
+                window.scrollTo({ top: Math.round(scrollY), behavior: "smooth" });
+            }
+
+            // Override dot & side-card clicks to drive via ScrollTrigger position
             dots.forEach(function (dot, idx) {
-                dot.addEventListener("click", function () {
-                    if (stInstance && total > 1) {
-                        var ratio = idx / (total - 1);
-                        var scrollY = stInstance.start + ratio * (stInstance.end - stInstance.start);
-                        window.scrollTo({ top: Math.round(scrollY), behavior: "smooth" });
+                dot.onclick = function (e) {
+                    e.stopImmediatePropagation();
+                    scrollToRealIndex(idx);
+                };
+            });
+
+            allSlides.forEach(function (slide) {
+                slide.addEventListener("click", function (e) {
+                    if (e.target.closest("a, button")) return;
+                    var realIdx = parseInt(slide.dataset.realIndex, 10);
+                    if (!isNaN(realIdx) && realIdx !== currentRealIndex) {
+                        e.stopImmediatePropagation();
+                        scrollToRealIndex(realIdx);
                     }
-                });
+                }, true);
+            });
+
+            window.addEventListener("load", function () {
+                ScrollTrigger.refresh();
             });
         } else {
             startAutoplay();
