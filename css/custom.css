@@ -644,27 +644,65 @@ img[src*=".svg"] {
 }
 
 /* =========================================================
-   HEADER RIGHT AUTH LINKS (WHITE TEXT ON DARK HEADER)
+   HEADER RIGHT AUTH LINKS (HOME PAGE ONLY: WHITE -> BLACK ON STICKY)
    ========================================================= */
 
-.cm-navbar .cm-auth .cm-signin,
-.cm-navbar .cm-auth .cm-signup {
+body.home .cm-navbar .cm-auth .cm-signin,
+body.home .cm-navbar .cm-auth .cm-signup {
     color: #ffffff !important;
 }
 
-.cm-navbar .cm-auth .cm-signin svg {
+body.home .cm-navbar .cm-auth .cm-signin svg {
     color: #ffffff !important;
     stroke: currentColor !important;
 }
 
-.cm-navbar .cm-auth .cm-signup {
+body.home .cm-navbar .cm-auth .cm-signup {
     border-color: rgba(255, 255, 255, 0.75) !important;
 }
 
-.cm-navbar .cm-auth .cm-signin:hover,
-.cm-navbar .cm-auth .cm-signup:hover {
+body.home .cm-navbar .cm-auth .cm-signin:hover,
+body.home .cm-navbar .cm-auth .cm-signup:hover {
     color: #ffffff !important;
     opacity: 0.9;
+}
+
+/* Sticky / Scrolled state on Home Page -> Black */
+body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signin,
+body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signup,
+body.home .scrolled .cm-navbar .cm-auth .cm-signin,
+body.home .scrolled .cm-navbar .cm-auth .cm-signup,
+body.home .cm-navbar.scrolled .cm-auth .cm-signin,
+body.home .cm-navbar.scrolled .cm-auth .cm-signup,
+body.home .cm-navbar.is-sticky .cm-auth .cm-signin,
+body.home .cm-navbar.is-sticky .cm-auth .cm-signup {
+    color: #111827 !important;
+}
+
+body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signin svg,
+body.home .scrolled .cm-navbar .cm-auth .cm-signin svg,
+body.home .cm-navbar.scrolled .cm-auth .cm-signin svg,
+body.home .cm-navbar.is-sticky .cm-auth .cm-signin svg {
+    color: #111827 !important;
+    stroke: currentColor !important;
+}
+
+body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signup,
+body.home .scrolled .cm-navbar .cm-auth .cm-signup,
+body.home .cm-navbar.scrolled .cm-auth .cm-signup,
+body.home .cm-navbar.is-sticky .cm-auth .cm-signup {
+    border-color: rgba(17, 24, 39, 0.25) !important;
+}
+
+body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signin:hover,
+body.home .elementor-sticky--effects .cm-navbar .cm-auth .cm-signup:hover,
+body.home .scrolled .cm-navbar .cm-auth .cm-signin:hover,
+body.home .scrolled .cm-navbar .cm-auth .cm-signup:hover,
+body.home .cm-navbar.scrolled .cm-auth .cm-signin:hover,
+body.home .cm-navbar.scrolled .cm-auth .cm-signup:hover,
+body.home .cm-navbar.is-sticky .cm-auth .cm-signin:hover,
+body.home .cm-navbar.is-sticky .cm-auth .cm-signup:hover {
+    color: #111827 !important;
 }
 
 
