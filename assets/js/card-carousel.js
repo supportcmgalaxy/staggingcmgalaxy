@@ -296,7 +296,45 @@
 
         // Initial center & autoplay start
         goToDomIndex(prefixCount, false);
-        startAutoplay();
+
+        // GSAP ScrollTrigger: change cards smoothly on scroll
+        var scrollEnabled = section.getAttribute("data-scroll") !== "false";
+        var stInstance = null;
+
+        if (scrollEnabled && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+
+            var scrollDistance = Math.max(420, (total - 1) * 440);
+            stInstance = ScrollTrigger.create({
+                trigger: section,
+                start: "center center",
+                end: "+=" + scrollDistance,
+                pin: true,
+                pinSpacing: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onUpdate: function (self) {
+                    var targetReal = Math.min(total - 1, Math.floor(self.progress * total));
+                    if (targetReal !== currentRealIndex) {
+                        if (isTransitioning) settleWrapIfNeeded();
+                        goToDomIndex(prefixCount + targetReal, true);
+                    }
+                }
+            });
+
+            // Keep dot clicks synced with ScrollTrigger scroll position
+            dots.forEach(function (dot, idx) {
+                dot.addEventListener("click", function () {
+                    if (stInstance && total > 1) {
+                        var ratio = idx / (total - 1);
+                        var scrollY = stInstance.start + ratio * (stInstance.end - stInstance.start);
+                        window.scrollTo({ top: Math.round(scrollY), behavior: "smooth" });
+                    }
+                });
+            });
+        } else {
+            startAutoplay();
+        }
     }
 
     function initAllCarousels() {

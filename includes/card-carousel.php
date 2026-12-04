@@ -129,8 +129,15 @@ function cmg_cc_register_assets() {
     $js_url   = get_template_directory_uri() . '/assets/js/card-carousel.js';
     $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
 
+    if ( ! wp_script_is( 'cm-gsap-core', 'registered' ) ) {
+        wp_register_script( 'cm-gsap-core', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', array(), '3.12.5', true );
+    }
+    if ( ! wp_script_is( 'cm-gsap-scrolltrigger', 'registered' ) ) {
+        wp_register_script( 'cm-gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', array( 'cm-gsap-core' ), '3.12.5', true );
+    }
+
     wp_register_style( 'cmg-card-carousel', $css_url, array(), $css_ver );
-    wp_register_script( 'cmg-card-carousel', $js_url, array(), $js_ver, true );
+    wp_register_script( 'cmg-card-carousel', $js_url, array( 'cm-gsap-core', 'cm-gsap-scrolltrigger' ), $js_ver, true );
 
     if ( is_singular() ) {
         global $post;
@@ -226,12 +233,25 @@ function cmg_cc_render_carousel_markup( $config ) {
     if ( ! wp_style_is( 'cmg-card-carousel', 'registered' ) ) {
         wp_register_style( 'cmg-card-carousel', $css_url, array(), $css_ver );
     }
+    if ( ! wp_script_is( 'cm-gsap-core', 'registered' ) ) {
+        wp_register_script( 'cm-gsap-core', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', array(), '3.12.5', true );
+    }
+    if ( ! wp_script_is( 'cm-gsap-scrolltrigger', 'registered' ) ) {
+        wp_register_script( 'cm-gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', array( 'cm-gsap-core' ), '3.12.5', true );
+    }
     if ( ! wp_script_is( 'cmg-card-carousel', 'registered' ) ) {
-        wp_register_script( 'cmg-card-carousel', $js_url, array(), $js_ver, true );
+        wp_register_script( 'cmg-card-carousel', $js_url, array( 'cm-gsap-core', 'cm-gsap-scrolltrigger' ), $js_ver, true );
     }
 
-    wp_enqueue_style( 'cmg-card-carousel' );
-    wp_enqueue_script( 'cmg-card-carousel' );
+    if ( ! wp_script_is( 'cm-gsap-core', 'registered' ) ) {
+        wp_register_script( 'cm-gsap-core', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', array(), '3.12.5', true );
+    }
+    if ( ! wp_script_is( 'cm-gsap-scrolltrigger', 'registered' ) ) {
+        wp_register_script( 'cm-gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', array( 'cm-gsap-core' ), '3.12.5', true );
+    }
+
+    wp_enqueue_style( 'cmg-card-carousel', $css_url, array(), $css_ver );
+    wp_enqueue_script( 'cmg-card-carousel', $js_url, array( 'cm-gsap-core', 'cm-gsap-scrolltrigger' ), $js_ver, true );
 
     $cards = isset( $config['cards'] ) && is_array( $config['cards'] ) ? $config['cards'] : array();
     if ( empty( $cards ) ) {
