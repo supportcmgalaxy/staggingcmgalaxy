@@ -16,25 +16,27 @@
 }
 
 /* Top Trigger Bar (Collapsed by default) */
-.cm-fq-trigger {
-    width: 100%;
+.cm-fq-section .cm-fq-trigger {
+    width: 100% !important;
     appearance: none;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid #e2e8f0;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
     padding: 18px 4px;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     cursor: pointer;
     text-align: left;
     outline: none;
+    box-shadow: none !important;
     transition: border-color 0.25s ease;
 }
 
-.cm-fq-trigger:hover {
-    border-bottom-color: #cbd5e1;
+.cm-fq-section .cm-fq-trigger:hover {
+    border-bottom-color: #cbd5e1 !important;
 }
 
 .cm-fq-title {
@@ -97,13 +99,14 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
-.cm-fq-q-btn {
-    width: 100%;
+.cm-fq-section .cm-fq-q-btn {
+    width: 100% !important;
     appearance: none;
-    background: transparent;
-    border: none;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
     padding: 18px 4px;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
@@ -114,46 +117,26 @@
     line-height: 1.45;
     color: #0f172a;
     outline: none;
+    box-shadow: none !important;
     transition: color 0.2s ease;
 }
 
-.cm-fq-q-btn:hover {
+.cm-fq-section .cm-fq-q-btn:hover {
     color: #2563eb;
 }
 
-.cm-fq-plus {
-    position: relative;
+.cm-fq-q-icon {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
+    stroke: #475569;
+    fill: none;
+    display: block;
+    transition: transform 0.25s ease;
 }
 
-.cm-fq-plus::before,
-.cm-fq-plus::after {
-    content: "";
-    position: absolute;
-    background-color: #475569;
-    border-radius: 2px;
-    transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.cm-fq-plus::before {
-    top: 7px;
-    left: 2px;
-    width: 12px;
-    height: 2px;
-}
-
-.cm-fq-plus::after {
-    top: 2px;
-    left: 7px;
-    width: 2px;
-    height: 12px;
-}
-
-.cm-fq-item.is-item-open .cm-fq-plus::after {
-    transform: rotate(90deg);
-    opacity: 0;
+.cm-fq-item.is-item-open .cm-fq-q-icon {
+    transform: rotate(180deg);
 }
 
 .cm-fq-a-wrap {

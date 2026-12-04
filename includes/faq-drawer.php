@@ -217,7 +217,9 @@ function cmg_fq_render_markup( $config ) {
                             <div class="cm-fq-item">
                                 <button type="button" class="cm-fq-q-btn" aria-expanded="false">
                                     <span><?php echo esc_html( $q ); ?></span>
-                                    <span class="cm-fq-plus" aria-hidden="true"></span>
+                                    <svg class="cm-fq-q-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
                                 </button>
                                 <div class="cm-fq-a-wrap">
                                     <div class="cm-fq-a-inner">
