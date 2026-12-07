@@ -2,10 +2,15 @@
    CM Sticky Deck Cards - Responsive Sticky Tabs + 550px Max Image
    ============================================================== */
 
+.cm-navbar {
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
 body.cm-sd-header-hidden header,
 body.cm-sd-header-hidden .elementor-location-header,
 body.cm-sd-header-hidden #masthead,
-body.cm-sd-header-hidden .site-header {
+body.cm-sd-header-hidden .site-header,
+body.cm-sd-header-hidden .cm-navbar {
     transform: translateY(-120%) !important;
     opacity: 0 !important;
     pointer-events: none !important;
@@ -305,10 +310,15 @@ body.cm-sd-header-hidden .site-header {
 
 /* --- Mobile --- */
 @media (max-width: 767px) {
-    body.cm-sd-header-hidden header,
+    .cm-navbar {
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+body.cm-sd-header-hidden header,
 body.cm-sd-header-hidden .elementor-location-header,
 body.cm-sd-header-hidden #masthead,
-body.cm-sd-header-hidden .site-header {
+body.cm-sd-header-hidden .site-header,
+body.cm-sd-header-hidden .cm-navbar {
     transform: translateY(-120%) !important;
     opacity: 0 !important;
     pointer-events: none !important;

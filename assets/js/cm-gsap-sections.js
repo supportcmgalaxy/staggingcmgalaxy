@@ -81,16 +81,9 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
         var styles = window.getComputedStyle(wrapper);
         var configuredTop = parseCssPx(styles.getPropertyValue("--cm-sd-top"), 84);
-        var headerEl = document.querySelector("header, .elementor-location-header, #masthead, .site-header");
         var adminBar = document.getElementById("wpadminbar");
-        var minSafeTop = adminBar ? adminBar.getBoundingClientRect().height : 0;
-        if (headerEl) {
-            var hRect = headerEl.getBoundingClientRect();
-            if (hRect.height > 0 && hRect.bottom > minSafeTop) {
-                minSafeTop = hRect.bottom;
-            }
-        }
-        var effectiveTop = Math.max(configuredTop, Math.ceil(minSafeTop) + 12);
+        var adminBarH = adminBar ? Math.ceil(adminBar.getBoundingClientRect().height) : 0;
+        var effectiveTop = Math.max(20, Math.min(configuredTop, 36) + adminBarH);
         var stackStep = parseCssPx(styles.getPropertyValue("--cm-sd-step"), 14);
         var scrollPerCard = parseInt(wrapper.getAttribute("data-scroll-per-card"), 10) || 420;
         if (window.innerWidth <= 767) {
@@ -217,6 +210,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 pin: pinTarget,
                 pinSpacing: true,
                 anticipatePin: 1,
+                refreshPriority: 10,
                 scrub: 0.45,
                 animation: tl,
                 invalidateOnRefresh: true,
@@ -637,7 +631,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 pinSpacing: true,
                 anticipatePin: 1,
                 fastScrollEnd: true,
-                refreshPriority: -1,
+                refreshPriority: -10,
                 invalidateOnRefresh: true,
                 onUpdate: function (self) {
                     var targetReal = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
