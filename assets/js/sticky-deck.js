@@ -80,6 +80,16 @@
 
         var styles = window.getComputedStyle(wrapper);
         var configuredTop = parseCssPx(styles.getPropertyValue("--cm-sd-top"), 84);
+        var headerEl = document.querySelector("header, .elementor-location-header, #masthead, .site-header");
+        var adminBar = document.getElementById("wpadminbar");
+        var minSafeTop = adminBar ? adminBar.getBoundingClientRect().height : 0;
+        if (headerEl) {
+            var hRect = headerEl.getBoundingClientRect();
+            if (hRect.height > 0 && hRect.bottom > minSafeTop) {
+                minSafeTop = hRect.bottom;
+            }
+        }
+        var effectiveTop = Math.max(configuredTop, Math.ceil(minSafeTop) + 12);
         var stackStep = parseCssPx(styles.getPropertyValue("--cm-sd-step"), 14);
         var scrollPerCard = parseInt(wrapper.getAttribute("data-scroll-per-card"), 10) || 420;
         if (window.innerWidth <= 767) {
@@ -101,7 +111,6 @@
         var requiredStageHeight = tabsHeight + tabsMargin + stackHeadroom + maxCardHeight;
         var viewportH = window.innerHeight || document.documentElement.clientHeight;
 
-        var effectiveTop = configuredTop;
         var canPin = (requiredStageHeight + effectiveTop + 12) <= viewportH;
 
         var ctx = gsap.context(function () {
