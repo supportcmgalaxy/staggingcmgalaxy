@@ -379,7 +379,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
         var isTransitioning = false;
         var snapTimer = null;
 
-        var autoplayEnabled = section.getAttribute("data-autoplay") !== "false";
+        var autoplayEnabled = false;
         var autoplaySpeed = parseInt(section.getAttribute("data-speed"), 10) || 4500;
         if (autoplaySpeed < 1500) autoplaySpeed = 4500;
         var isManuallyPaused = !autoplayEnabled;

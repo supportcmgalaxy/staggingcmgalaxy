@@ -214,19 +214,34 @@
     appearance: none;
     border: none;
     padding: 0;
+    width: 24px;
+    height: 24px;
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cm-cc-dot::before {
+    content: "";
+    display: block;
     width: 6px;
     height: 6px;
     border-radius: 9999px;
     background-color: rgba(15, 23, 42, 0.22);
-    cursor: pointer;
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-.cm-cc-dot:hover {
+.cm-cc-dot:hover::before {
     background-color: rgba(15, 23, 42, 0.45);
 }
 
 .cm-cc-dot.is-active {
+    width: 36px;
+}
+
+.cm-cc-dot.is-active::before {
     width: 26px;
     background-color: #94a3b8;
 }
@@ -236,8 +251,8 @@
     border: none;
     background: transparent;
     padding: 4px;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
