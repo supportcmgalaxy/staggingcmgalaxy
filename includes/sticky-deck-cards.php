@@ -78,3 +78,4 @@ function cm_sticky_deck_register_widget( $widgets_manager ) {
 	}
 }
 add_action( 'elementor/widgets/register', 'cm_sticky_deck_register_widget' );
+
