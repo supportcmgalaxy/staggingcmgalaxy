@@ -311,6 +311,7 @@
                 pin: true,
                 pinSpacing: true,
                 anticipatePin: 1,
+                fastScrollEnd: true,
                 invalidateOnRefresh: true,
                 onUpdate: function (self) {
                     var targetReal = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
