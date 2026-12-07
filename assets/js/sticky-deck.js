@@ -102,11 +102,7 @@
         var viewportH = window.innerHeight || document.documentElement.clientHeight;
 
         var effectiveTop = configuredTop;
-        if (requiredStageHeight + effectiveTop > viewportH - 12) {
-            effectiveTop = Math.max(12, viewportH - requiredStageHeight - 12);
-        }
-
-        var canPin = (requiredStageHeight + 16) <= viewportH;
+        var canPin = (requiredStageHeight + effectiveTop + 12) <= viewportH;
 
         var ctx = gsap.context(function () {
             if (!canPin) {
@@ -216,7 +212,7 @@
                 invalidateOnRefresh: true,
                 onUpdate: function () {
                     var currentTime = tl.time();
-                    var activeIdx = Math.min(cards.length - 1, Math.max(0, Math.round(currentTime)));
+                    var activeIdx = Math.min(cards.length - 1, Math.max(0, Math.floor(currentTime + 0.65)));
                     setActiveTab(tabs, activeIdx);
                 }
             });

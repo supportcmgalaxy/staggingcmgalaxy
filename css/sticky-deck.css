@@ -311,10 +311,11 @@
     .cm-sd-tabs-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
-        justify-content: safe center;
+        justify-content: flex-start;
+        width: 100%;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding: 4px 2px;
+        padding: 4px 12px;
         gap: 8px;
     }
 
