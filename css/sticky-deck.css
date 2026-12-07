@@ -72,7 +72,7 @@
 
 .cm-sd-tab {
     appearance: none;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #cbd5e1 !important;
     background: #ffffff;
     color: #475569;
     font-size: 15px;
@@ -92,13 +92,13 @@
 .cm-sd-tab:hover {
     color: #0284c7;
     background: #f8fafc;
-    border-color: #bae6fd;
+    border-color: #bae6fd !important;
 }
 
 .cm-sd-tab.is-active {
     background: #e0f2fe;
     color: #0284c7;
-    border-color: #bae6fd;
+    border-color: #bae6fd !important;
     font-weight: 600;
     box-shadow: 0 3px 12px rgba(2, 132, 199, 0.14);
 }
