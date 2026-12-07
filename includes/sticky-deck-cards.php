@@ -22,8 +22,8 @@ function cm_sticky_deck_register_assets() {
 	$css_url  = get_template_directory_uri() . '/css/sticky-deck.css';
 	$css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : CM_STICKY_DECK_VERSION;
 
-	$js_path = get_template_directory() . '/assets/js/sticky-deck.js';
-	$js_url  = get_template_directory_uri() . '/assets/js/sticky-deck.js';
+	$js_path = get_template_directory() . '/assets/js/cm-gsap-sections.js';
+	$js_url  = get_template_directory_uri() . '/assets/js/cm-gsap-sections.js';
 	$js_ver  = file_exists( $js_path ) ? filemtime( $js_path ) : CM_STICKY_DECK_VERSION;
 
 	if ( ! wp_script_is( 'gsap', 'registered' ) ) {

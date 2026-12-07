@@ -125,8 +125,8 @@ function cmg_cc_register_assets() {
     $css_url  = get_template_directory_uri() . '/css/card-carousel.css';
     $css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0';
 
-    $js_path  = get_template_directory() . '/assets/js/card-carousel.js';
-    $js_url   = get_template_directory_uri() . '/assets/js/card-carousel.js';
+    $js_path  = get_template_directory() . '/assets/js/cm-gsap-sections.js';
+    $js_url   = get_template_directory_uri() . '/assets/js/cm-gsap-sections.js';
     $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
 
     if ( ! wp_script_is( 'cm-gsap-core', 'registered' ) ) {
@@ -160,8 +160,8 @@ function cmg_cc_elementor_preview_assets() {
     $css_url  = get_template_directory_uri() . '/css/card-carousel.css';
     $css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0';
 
-    $js_path  = get_template_directory() . '/assets/js/card-carousel.js';
-    $js_url   = get_template_directory_uri() . '/assets/js/card-carousel.js';
+    $js_path  = get_template_directory() . '/assets/js/cm-gsap-sections.js';
+    $js_url   = get_template_directory_uri() . '/assets/js/cm-gsap-sections.js';
     $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
 
     wp_enqueue_style( 'cmg-card-carousel', $css_url, array(), $css_ver );
@@ -226,8 +226,8 @@ function cmg_cc_render_carousel_markup( $config ) {
     $css_url  = get_template_directory_uri() . '/css/card-carousel.css';
     $css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0';
 
-    $js_path  = get_template_directory() . '/assets/js/card-carousel.js';
-    $js_url   = get_template_directory_uri() . '/assets/js/card-carousel.js';
+    $js_path  = get_template_directory() . '/assets/js/cm-gsap-sections.js';
+    $js_url   = get_template_directory_uri() . '/assets/js/cm-gsap-sections.js';
     $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
 
     if ( ! wp_style_is( 'cmg-card-carousel', 'registered' ) ) {
