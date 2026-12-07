@@ -220,6 +220,18 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 scrub: 0.45,
                 animation: tl,
                 invalidateOnRefresh: true,
+                onEnter: function () {
+                    document.body.classList.add("cm-sd-header-hidden");
+                },
+                onLeave: function () {
+                    document.body.classList.remove("cm-sd-header-hidden");
+                },
+                onEnterBack: function () {
+                    document.body.classList.add("cm-sd-header-hidden");
+                },
+                onLeaveBack: function () {
+                    document.body.classList.remove("cm-sd-header-hidden");
+                },
                 onUpdate: function () {
                     var currentTime = tl.time();
                     var activeIdx = Math.min(cards.length - 1, Math.max(0, Math.floor(currentTime + 0.65)));
