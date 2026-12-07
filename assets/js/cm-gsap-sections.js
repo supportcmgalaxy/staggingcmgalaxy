@@ -625,6 +625,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 pinSpacing: true,
                 anticipatePin: 1,
                 fastScrollEnd: true,
+                refreshPriority: -1,
                 invalidateOnRefresh: true,
                 onUpdate: function (self) {
                     var targetReal = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
@@ -662,6 +663,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
             });
 
             window.addEventListener("load", function () {
+                ScrollTrigger.sort();
                 ScrollTrigger.refresh();
             });
         } else {
