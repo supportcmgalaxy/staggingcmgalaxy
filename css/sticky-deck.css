@@ -46,11 +46,6 @@
     box-sizing: border-box;
 }
 
-.cm-sd-wrapper.cm-sd-pinned .cm-sd-tabs-wrap {
-    background: #ffffff;
-    padding: 10px 0;
-}
-
 .cm-sd-wrapper.cm-sd-mobile-flow .cm-sd-tabs-wrap {
     position: sticky;
     top: var(--cm-sd-top, 64px);
