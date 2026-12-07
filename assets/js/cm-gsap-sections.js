@@ -209,7 +209,6 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 end: "+=" + totalScroll,
                 pin: pinTarget,
                 pinSpacing: true,
-                anticipatePin: 1,
                 refreshPriority: 10,
                 scrub: 0.45,
                 animation: tl,
