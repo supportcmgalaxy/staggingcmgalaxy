@@ -11,6 +11,8 @@
     --cm-cc-left-width: 52%;
     --cm-cc-right-width: calc(100% - var(--cm-cc-left-width, 52%));
     position: relative;
+    z-index: 15;
+    isolation: isolate;
     width: 100%;
     background: transparent;
     padding: 20px 0;
@@ -25,6 +27,8 @@
 
 .cm-cc-viewport {
     position: relative;
+    z-index: 15;
+    isolation: isolate;
     width: 100%;
     overflow: hidden;
     touch-action: pan-y;
