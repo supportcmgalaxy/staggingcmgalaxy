@@ -7749,4 +7749,5 @@ require_once get_template_directory() . '/includes/number-counter.php';
 require_once get_template_directory() . '/includes/enterprise-security.php';
 require_once get_template_directory() . '/includes/faq-drawer.php';
 require_once get_template_directory() . '/includes/scroll-expand.php';
+require_once get_template_directory() . '/includes/sticky-deck-cards.php';
 

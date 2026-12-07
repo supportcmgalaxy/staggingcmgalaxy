@@ -1,0 +1,371 @@
+/* ==============================================================
+   CM Sticky Deck Cards - Responsive Sticky Tabs + 550px Max Image
+   ============================================================== */
+
+.elementor-widget-cm_sticky_deck {
+    width: 100%;
+    max-width: 100%;
+}
+
+.cm-sd-wrapper {
+    --cm-sd-top: 84px;
+    --cm-sd-step: 14px;
+    --cm-sd-gap: 24px;
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.cm-sd-wrapper .pin-spacer {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    z-index: 20 !important;
+}
+
+.cm-sd-stage {
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Sticky Top Navigation Tabs --- */
+.cm-sd-tabs-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 40;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cm-sd-wrapper.cm-sd-pinned .cm-sd-tabs-wrap {
+    background: #ffffff;
+    padding: 10px 0;
+}
+
+.cm-sd-wrapper.cm-sd-mobile-flow .cm-sd-tabs-wrap {
+    position: sticky;
+    top: var(--cm-sd-top, 64px);
+    padding: 10px 0;
+    margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.cm-sd-tabs-nav {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-width: 100%;
+}
+
+.cm-sd-tab {
+    appearance: none;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 13px 26px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.cm-sd-tab:hover {
+    color: #0284c7;
+    background: #f8fafc;
+    border-color: #bae6fd;
+}
+
+.cm-sd-tab.is-active {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-color: #bae6fd;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(2, 132, 199, 0.14);
+}
+
+/* --- Cards Deck --- */
+.cm-sd-deck {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cm-sd-gap, 24px);
+    box-sizing: border-box;
+}
+
+.cm-sd-wrapper.cm-sd-pinned .cm-sd-deck {
+    display: block;
+}
+
+.cm-sd-card {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 28px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+    overflow: hidden;
+    transform-origin: center top;
+    will-change: transform, opacity;
+}
+
+.cm-sd-wrapper.cm-sd-pinned .cm-sd-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-bottom: 0 !important;
+}
+
+.cm-sd-card-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(26px, 3.2vw, 44px) clamp(24px, 3.6vw, 48px);
+    gap: clamp(24px, 3.2vw, 44px);
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Left: Text Content --- */
+.cm-sd-content {
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cm-sd-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 15px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+    width: fit-content;
+    letter-spacing: -0.01em;
+}
+
+.cm-sd-title {
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0f172a;
+    margin: 0 0 14px;
+    letter-spacing: -0.025em;
+}
+
+.cm-sd-desc {
+    font-size: clamp(14px, 1.1vw, 16px);
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0 0 22px;
+}
+
+.cm-sd-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cm-sd-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: clamp(13.5px, 1.05vw, 15px);
+    line-height: 1.45;
+    color: #334155;
+    font-weight: 500;
+}
+
+.cm-sd-checklist li:last-child {
+    margin-bottom: 0;
+}
+
+.cm-sd-check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* --- Right: Image (Max 550px, Responsive) --- */
+.cm-sd-visual {
+    flex: 0 1 550px;
+    max-width: 550px;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+}
+
+.cm-sd-visual img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 20px;
+    display: block;
+    object-fit: contain;
+}
+
+/* --- Short Laptop Viewports --- */
+@media (max-height: 820px) and (min-width: 768px) {
+    .cm-sd-tabs-wrap {
+        margin-bottom: 16px;
+    }
+
+    .cm-sd-card-inner {
+        padding: 24px 32px;
+        gap: 28px;
+    }
+
+    .cm-sd-badge {
+        margin-bottom: 12px;
+    }
+
+    .cm-sd-title {
+        font-size: clamp(22px, 2.2vw, 30px);
+        margin-bottom: 10px;
+    }
+
+    .cm-sd-desc {
+        margin-bottom: 14px;
+    }
+
+    .cm-sd-checklist li {
+        margin-bottom: 8px;
+    }
+
+    .cm-sd-visual img {
+        max-height: 320px;
+        width: auto;
+    }
+}
+
+/* --- Tablet --- */
+@media (max-width: 1024px) {
+    .cm-sd-tabs-wrap {
+        margin-bottom: 18px;
+    }
+
+    .cm-sd-card-inner {
+        padding: 26px 24px;
+        gap: 24px;
+    }
+
+    .cm-sd-visual {
+        flex: 1 1 48%;
+        max-width: 550px;
+    }
+}
+
+/* --- Mobile --- */
+@media (max-width: 767px) {
+    .elementor-widget-cm_sticky_deck {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .cm-sd-wrapper {
+        --cm-sd-top: 64px;
+        --cm-sd-step: 8px;
+    }
+
+    .cm-sd-tabs-wrap {
+        margin-bottom: 14px;
+    }
+
+    .cm-sd-tabs-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: safe center;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 4px 2px;
+        gap: 8px;
+    }
+
+    .cm-sd-tabs-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cm-sd-tab {
+        font-size: 13px;
+        padding: 9px 16px;
+    }
+
+    .cm-sd-card {
+        border-radius: 22px;
+    }
+
+    .cm-sd-card-inner {
+        flex-direction: column;
+        padding: 22px 18px;
+        gap: 18px;
+    }
+
+    .cm-sd-content {
+        max-width: 100%;
+        width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .cm-sd-title {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .cm-sd-desc {
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
+
+    .cm-sd-visual {
+        flex: 0 0 auto;
+        max-width: 550px;
+        width: 100%;
+    }
+
+    .cm-sd-visual img {
+        max-height: 230px;
+        border-radius: 16px;
+    }
+}
