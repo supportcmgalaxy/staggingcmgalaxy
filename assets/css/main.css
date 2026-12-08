@@ -43,10 +43,9 @@
 
 /* Reusable Card Hover Utility */
 .cm-card-hover {
-    transition: border 0.25s ease, box-shadow 0.25s ease;
+    transition: box-shadow 0.25s ease;
 }
 
 .cm-card-hover:hover {
-    border: 14px solid rgba(232, 232, 232, 0.16) !important;
-    box-shadow: 4px 10px 40px 0px rgba(44, 63, 88, 0.08) !important;
+    box-shadow: 0 0 0 14px rgba(232, 232, 232, 0.16), 4px 10px 40px 0px rgba(44, 63, 88, 0.08) !important;
 }
