@@ -227,7 +227,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 },
                 onUpdate: function () {
                     var currentTime = tl.time();
-                    var activeIdx = Math.min(cards.length - 1, Math.max(0, Math.floor(currentTime + 0.65)));
+                    var activeIdx = Math.min(cards.length - 1, Math.max(0, Math.round(currentTime)));
                     setActiveTab(tabs, activeIdx);
                 }
             });
