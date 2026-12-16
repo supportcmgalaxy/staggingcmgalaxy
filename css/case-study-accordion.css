@@ -44,6 +44,12 @@
     opacity: var(--cm-cs-p, 1);
 }
 
+.cm-cs-section .cm-cs-card:not(.is-active) .cm-cs-top-row,
+.cm-cs-section .cm-cs-card:not(.is-active) .cm-cs-bottom-row {
+    opacity: 0;
+    pointer-events: none;
+}
+
 /* Card Base (Collapsed by default) */
 .cm-cs-card {
     position: relative;

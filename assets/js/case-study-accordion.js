@@ -95,12 +95,14 @@
 
         cards.forEach(function (card, idx) {
             card.addEventListener("mouseenter", function () {
+                if (section.hasAttribute("data-scroll-scrub")) return;
                 isHovered = true;
                 stopAutoplay();
                 setActive(idx);
             });
 
             card.addEventListener("focusin", function () {
+                if (section.hasAttribute("data-scroll-scrub")) return;
                 isHovered = true;
                 stopAutoplay();
                 setActive(idx);
