@@ -25,26 +25,37 @@
 
             ScrollTrigger.create({
                 trigger: section,
-                start: "center center",
-                end: "+=340",
-                pin: true,
-                pinSpacing: true,
-                scrub: 0.6,
+                start: "top 85px",
+                end: "bottom 85px",
                 refreshPriority: -20,
-                invalidateOnRefresh: true,
                 onEnter: function () {
                     document.body.classList.add("cm-sd-header-hidden");
                 },
                 onLeave: function () {
                     document.body.classList.remove("cm-sd-header-hidden");
-                    section.removeAttribute("data-scroll-scrub");
                 },
                 onEnterBack: function () {
                     document.body.classList.add("cm-sd-header-hidden");
-                    section.setAttribute("data-scroll-scrub", "1");
                 },
                 onLeaveBack: function () {
                     document.body.classList.remove("cm-sd-header-hidden");
+                }
+            });
+
+            ScrollTrigger.create({
+                trigger: section,
+                start: "center center",
+                end: "+=260",
+                pin: true,
+                pinSpacing: true,
+                scrub: 0.6,
+                refreshPriority: -20,
+                invalidateOnRefresh: true,
+                onLeave: function () {
+                    section.removeAttribute("data-scroll-scrub");
+                },
+                onEnterBack: function () {
+                    section.setAttribute("data-scroll-scrub", "1");
                 },
                 onUpdate: function (self) {
                     var p = Math.max(0, Math.min(1, self.progress));
