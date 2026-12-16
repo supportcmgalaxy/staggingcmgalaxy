@@ -56,6 +56,7 @@
                         start: "top 85%",
                         end: "top 15%",
                         scrub: 0.6,
+                        refreshPriority: -30,
                         invalidateOnRefresh: true
                     }
                 }
