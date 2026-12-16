@@ -21,25 +21,35 @@
         var isHovered = false;
         var timer = null;
 
-        if (window.innerWidth > 767) {
+        if (window.innerWidth > 767 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
             section.setAttribute("data-scroll-scrub", "1");
-            var updateScrollScrub = function () {
-                var rect = section.getBoundingClientRect();
-                var vh = window.innerHeight || document.documentElement.clientHeight;
-                var startY = 0;
-                var endY = -Math.round(vh * 0.55);
-                var p = (startY - rect.top) / Math.max(1, startY - endY);
-                p = Math.max(0, Math.min(1, p));
-                section.style.setProperty("--cm-cs-p", p.toFixed(4));
-                if (p >= 0.99) {
-                    section.removeAttribute("data-scroll-scrub");
-                } else {
-                    section.setAttribute("data-scroll-scrub", "1");
+            section.style.setProperty("--cm-cs-p", "0");
+
+            ScrollTrigger.create({
+                trigger: section,
+                start: "center center",
+                end: "+=480",
+                pin: true,
+                pinSpacing: true,
+                scrub: true,
+                refreshPriority: -20,
+                invalidateOnRefresh: true,
+                onUpdate: function (self) {
+                    var p = Math.max(0, Math.min(1, self.progress));
+                    section.style.setProperty("--cm-cs-p", p.toFixed(4));
+                    if (p >= 0.99) {
+                        section.removeAttribute("data-scroll-scrub");
+                    } else {
+                        section.setAttribute("data-scroll-scrub", "1");
+                    }
                 }
-            };
-            window.addEventListener("scroll", updateScrollScrub, { passive: true });
-            window.addEventListener("resize", updateScrollScrub, { passive: true });
-            updateScrollScrub();
+            });
+
+            window.addEventListener("load", function () {
+                ScrollTrigger.sort();
+                ScrollTrigger.refresh();
+            });
         }
 
         function setActive(index) {

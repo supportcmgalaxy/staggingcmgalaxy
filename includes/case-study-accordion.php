@@ -135,8 +135,15 @@ function cmg_cs_register_assets() {
     $js_url   = get_template_directory_uri() . '/assets/js/case-study-accordion.js';
     $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
 
+    if ( ! wp_script_is( 'gsap', 'registered' ) ) {
+        wp_register_script( 'gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', array(), '3.12.5', true );
+    }
+    if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
+        wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', array( 'gsap' ), '3.12.5', true );
+    }
+
     wp_register_style( 'cmg-case-study-accordion', $css_url, array(), $css_ver );
-    wp_register_script( 'cmg-case-study-accordion', $js_url, array(), $js_ver, true );
+    wp_register_script( 'cmg-case-study-accordion', $js_url, array( 'gsap', 'gsap-scrolltrigger' ), $js_ver, true );
 
     if ( is_singular() ) {
         global $post;

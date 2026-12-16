@@ -49,3 +49,14 @@
 .cm-card-hover:hover {
     box-shadow: 0 0 0 14px rgba(232, 232, 232, 0.16), 4px 10px 40px 0px rgba(44, 63, 88, 0.08) !important;
 }
+
+/* Keep Elementor ancestors free of overflow:hidden / transform for GSAP pinned sections */
+.e-con:has(.cm-sd-wrapper),
+.e-con:has(.cm-cc-section),
+.e-con:has(.cm-cs-section),
+.elementor-widget:has(.cm-sd-wrapper),
+.elementor-widget:has(.cm-cc-section),
+.elementor-widget:has(.cm-cs-section) {
+    overflow: visible !important;
+    transform: none !important;
+}

@@ -10,15 +10,15 @@
     --cm-cs-radius: 26px;
     --cm-cs-expanded-flex: 3.6;
     position: relative;
+    z-index: 10;
+    isolation: isolate;
     width: 100%;
-    min-height: calc(var(--cm-cs-height) + 55vh);
     box-sizing: border-box;
     background: transparent;
 }
 
 .cm-cs-track {
-    position: sticky;
-    top: calc(var(--cm-cs-p, 1) * max(100px, (100vh - var(--cm-cs-height)) / 2));
+    position: relative;
     display: flex;
     align-items: stretch;
     gap: calc(var(--cm-cs-p, 1) * var(--cm-cs-gap));
