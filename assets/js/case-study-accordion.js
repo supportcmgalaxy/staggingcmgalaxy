@@ -9,10 +9,7 @@
         if (!cards.length) return;
 
         var total = cards.length;
-        var activeIndex = parseInt(section.getAttribute("data-default-active"), 10);
-        if (isNaN(activeIndex) || activeIndex < 0 || activeIndex >= total) {
-            activeIndex = 0;
-        }
+        var activeIndex = total >= 3 ? 2 : 0;
 
         var autoplayEnabled = section.getAttribute("data-autoplay") === "true";
         var autoplaySpeed = parseInt(section.getAttribute("data-speed"), 10) || 4000;

@@ -60,3 +60,19 @@
     overflow: visible !important;
     transform: none !important;
 }
+
+/* Hide site header when GSAP pinned sections (Sticky Deck / Case Study) are active */
+.cm-navbar {
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+body.cm-sd-header-hidden header,
+body.cm-sd-header-hidden .elementor-location-header,
+body.cm-sd-header-hidden #masthead,
+body.cm-sd-header-hidden .site-header,
+body.cm-sd-header-hidden .cm-navbar {
+    transform: translateY(-120%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: transform 0.25s ease, opacity 0.2s ease !important;
+}

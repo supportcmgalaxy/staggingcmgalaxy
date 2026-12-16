@@ -40,8 +40,7 @@
     opacity: var(--cm-cs-p, 1);
 }
 
-.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active .cm-cs-top-row,
-.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active .cm-cs-bottom-row {
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active > *:not(img):not(.cm-cs-overlay) {
     opacity: var(--cm-cs-p, 1);
 }
 
