@@ -22,18 +22,24 @@
         var timer = null;
 
         if (window.innerWidth > 767) {
-            section.classList.add("cm-cs-scroll-intro");
-            var checkScrollIntro = function () {
+            section.setAttribute("data-scroll-scrub", "1");
+            var updateScrollScrub = function () {
                 var rect = section.getBoundingClientRect();
                 var vh = window.innerHeight || document.documentElement.clientHeight;
-                if (rect.top <= vh * 0.65) {
-                    section.classList.remove("cm-cs-scroll-intro");
-                } else if (rect.top > vh * 0.9) {
-                    section.classList.add("cm-cs-scroll-intro");
+                var startY = vh * 0.85;
+                var endY = vh * 0.20;
+                var p = (startY - rect.top) / Math.max(1, startY - endY);
+                p = Math.max(0, Math.min(1, p));
+                section.style.setProperty("--cm-cs-p", p.toFixed(4));
+                if (p >= 0.99) {
+                    section.removeAttribute("data-scroll-scrub");
+                } else {
+                    section.setAttribute("data-scroll-scrub", "1");
                 }
             };
-            window.addEventListener("scroll", checkScrollIntro, { passive: true });
-            checkScrollIntro();
+            window.addEventListener("scroll", updateScrollScrub, { passive: true });
+            window.addEventListener("resize", updateScrollScrub, { passive: true });
+            updateScrollScrub();
         }
 
         function setActive(index) {

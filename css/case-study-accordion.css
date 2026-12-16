@@ -18,21 +18,20 @@
 .cm-cs-track {
     display: flex;
     align-items: stretch;
-    gap: var(--cm-cs-gap);
-    width: 100%;
+    gap: calc(var(--cm-cs-p, 1) * var(--cm-cs-gap));
+    width: calc(100% + (1 - var(--cm-cs-p, 1)) * (100vw - 100%));
+    margin-left: calc((1 - var(--cm-cs-p, 1)) * (50% - 50vw));
     height: var(--cm-cs-height);
     box-sizing: border-box;
-    transition: gap 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cm-cs-section.cm-cs-scroll-intro .cm-cs-track {
-    gap: 0px;
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card {
+    transition: flex 0.12s linear, opacity 0.12s linear, transform 0.35s ease;
 }
 
-.cm-cs-section.cm-cs-scroll-intro .cm-cs-card:not(.is-active) {
-    flex: 0.0001 1 0%;
-    opacity: 0;
-    pointer-events: none;
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card:not(.is-active) {
+    flex: calc(var(--cm-cs-p, 1) * 1) 1 0%;
+    opacity: var(--cm-cs-p, 1);
 }
 
 /* Card Base (Collapsed by default) */
