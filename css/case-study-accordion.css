@@ -18,7 +18,7 @@
 
 .cm-cs-track {
     position: sticky;
-    top: calc(var(--cm-cs-p, 1) * ((100vh - var(--cm-cs-height)) / 2));
+    top: calc(var(--cm-cs-p, 1) * max(100px, (100vh - var(--cm-cs-height)) / 2));
     display: flex;
     align-items: stretch;
     gap: calc(var(--cm-cs-p, 1) * var(--cm-cs-gap));
@@ -34,6 +34,11 @@
 
 .cm-cs-section[data-scroll-scrub="1"] .cm-cs-card:not(.is-active) {
     flex: calc(var(--cm-cs-p, 1) * 1) 1 0%;
+    opacity: var(--cm-cs-p, 1);
+}
+
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active .cm-cs-top-row,
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active .cm-cs-bottom-row {
     opacity: var(--cm-cs-p, 1);
 }
 
