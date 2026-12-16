@@ -35,14 +35,23 @@
                 scrub: 0.6,
                 refreshPriority: -20,
                 invalidateOnRefresh: true,
+                onEnter: function () {
+                    document.body.classList.add("cm-sd-header-hidden");
+                },
+                onLeave: function () {
+                    document.body.classList.remove("cm-sd-header-hidden");
+                    section.removeAttribute("data-scroll-scrub");
+                },
+                onEnterBack: function () {
+                    document.body.classList.add("cm-sd-header-hidden");
+                    section.setAttribute("data-scroll-scrub", "1");
+                },
+                onLeaveBack: function () {
+                    document.body.classList.remove("cm-sd-header-hidden");
+                },
                 onUpdate: function (self) {
                     var p = Math.max(0, Math.min(1, self.progress));
                     section.style.setProperty("--cm-cs-p", p.toFixed(4));
-                    if (p >= 0.99) {
-                        section.removeAttribute("data-scroll-scrub");
-                    } else {
-                        section.setAttribute("data-scroll-scrub", "1");
-                    }
                 }
             });
 
