@@ -4,6 +4,10 @@
    widget is used.
    ========================================================================== */
 
+.pin-spacer:has(> .cm-cs-section) {
+    margin-bottom: -220px !important;
+}
+
 .cm-cs-section {
     --cm-cs-height: 480px;
     --cm-cs-gap: 16px;
@@ -315,7 +319,11 @@
 
 /* Tablet */
 @media (max-width: 1024px) {
-    .cm-cs-section {
+    .pin-spacer:has(> .cm-cs-section) {
+    margin-bottom: -220px !important;
+}
+
+.cm-cs-section {
         --cm-cs-height: 430px;
         --cm-cs-gap: 12px;
         --cm-cs-radius: 22px;
@@ -337,7 +345,11 @@
 
 /* Mobile: Smooth Vertical Accordion so all cards & text fit cleanly */
 @media (max-width: 767px) {
-    .cm-cs-section {
+    .pin-spacer:has(> .cm-cs-section) {
+    margin-bottom: -220px !important;
+}
+
+.cm-cs-section {
         --cm-cs-gap: 12px;
         --cm-cs-radius: 18px;
     }
