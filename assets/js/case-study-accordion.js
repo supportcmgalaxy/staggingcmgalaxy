@@ -21,6 +21,21 @@
         var isHovered = false;
         var timer = null;
 
+        if (window.innerWidth > 767) {
+            section.classList.add("cm-cs-scroll-intro");
+            var checkScrollIntro = function () {
+                var rect = section.getBoundingClientRect();
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+                if (rect.top <= vh * 0.65) {
+                    section.classList.remove("cm-cs-scroll-intro");
+                } else if (rect.top > vh * 0.9) {
+                    section.classList.add("cm-cs-scroll-intro");
+                }
+            };
+            window.addEventListener("scroll", checkScrollIntro, { passive: true });
+            checkScrollIntro();
+        }
+
         function setActive(index) {
             activeIndex = ((index % total) + total) % total;
             cards.forEach(function (card, i) {
