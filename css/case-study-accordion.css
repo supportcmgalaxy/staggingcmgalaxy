@@ -21,7 +21,7 @@
     gap: calc(var(--cm-cs-p, 1) * var(--cm-cs-gap));
     width: calc(100% + (1 - var(--cm-cs-p, 1)) * (100vw - 100%));
     margin-left: calc((1 - var(--cm-cs-p, 1)) * (50% - 50vw));
-    height: var(--cm-cs-height);
+    height: calc(var(--cm-cs-height) + (1 - var(--cm-cs-p, 1)) * (100vh - var(--cm-cs-height)));
     box-sizing: border-box;
 }
 
