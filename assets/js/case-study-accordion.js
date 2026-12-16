@@ -26,7 +26,7 @@
             var updateScrollScrub = function () {
                 var rect = section.getBoundingClientRect();
                 var vh = window.innerHeight || document.documentElement.clientHeight;
-                var startY = vh * 0.85;
+                var startY = vh * 0.15;
                 var endY = vh * 0.20;
                 var p = (startY - rect.top) / Math.max(1, startY - endY);
                 p = Math.max(0, Math.min(1, p));
