@@ -48,7 +48,7 @@
                 end: "+=260",
                 pin: true,
                 pinSpacing: true,
-                scrub: 0.6,
+                scrub: 0.8,
                 refreshPriority: -20,
                 invalidateOnRefresh: true,
                 onLeave: function () {
