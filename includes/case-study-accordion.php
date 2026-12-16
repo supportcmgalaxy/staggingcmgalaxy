@@ -27,7 +27,7 @@ function cmg_cs_get_defaults() {
         'gap'            => '16',
         'radius'         => '26',
         'expanded_flex'  => '3.6',
-        'default_active' => '1',
+        'default_active' => '2',
         'autoplay'       => 'false',
         'speed'          => '4000',
         'bg_class'       => '',

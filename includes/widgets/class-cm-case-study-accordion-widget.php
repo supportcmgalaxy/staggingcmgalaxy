@@ -296,7 +296,7 @@ class CMG_Case_Study_Accordion_Widget extends Widget_Base {
                 'gap'            => isset( $settings['gap']['size'] ) ? $settings['gap']['size'] : 16,
                 'radius'         => isset( $settings['radius']['size'] ) ? $settings['radius']['size'] : 26,
                 'expanded_flex'  => isset( $settings['expanded_flex']['size'] ) ? $settings['expanded_flex']['size'] : 3.6,
-                'default_active' => isset( $settings['default_active'] ) ? $settings['default_active'] : 1,
+                'default_active' => isset( $settings['default_active'] ) ? $settings['default_active'] : 2,
                 'autoplay'       => ( isset( $settings['autoplay'] ) && 'true' === $settings['autoplay'] ) ? 'true' : 'false',
                 'speed'          => ! empty( $settings['speed'] ) ? $settings['speed'] : 4000,
             )
