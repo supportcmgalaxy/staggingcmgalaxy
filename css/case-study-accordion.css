@@ -37,6 +37,7 @@
 
 .cm-cs-section[data-scroll-scrub="1"] .cm-cs-card {
     transition: none;
+    border-radius: calc(var(--cm-cs-p, 1) * var(--cm-cs-radius));
 }
 
 .cm-cs-section[data-scroll-scrub="1"] .cm-cs-card:not(.is-active) {
