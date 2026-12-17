@@ -45,10 +45,10 @@
             ScrollTrigger.create({
                 trigger: section,
                 start: "center center",
-                end: "+=650",
+                end: "+=1000",
                 pin: true,
                 pinSpacing: true,
-                scrub: 1.8,
+                scrub: 1.2,
                 refreshPriority: -20,
                 invalidateOnRefresh: true,
                 onLeave: function () {
