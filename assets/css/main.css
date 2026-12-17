@@ -76,3 +76,10 @@ body.cm-sd-header-hidden .cm-navbar {
     pointer-events: none !important;
     transition: transform 0.25s ease, opacity 0.2s ease !important;
 }
+
+/* Show sticky navbar only on backscroll (scroll up) */
+body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
+    transform: translateY(-120%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}

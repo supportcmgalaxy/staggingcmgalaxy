@@ -25,25 +25,6 @@
 
             ScrollTrigger.create({
                 trigger: section,
-                start: "top 85px",
-                end: "bottom 85px",
-                refreshPriority: -20,
-                onEnter: function () {
-                    document.body.classList.add("cm-sd-header-hidden");
-                },
-                onLeave: function () {
-                    document.body.classList.remove("cm-sd-header-hidden");
-                },
-                onEnterBack: function () {
-                    document.body.classList.add("cm-sd-header-hidden");
-                },
-                onLeaveBack: function () {
-                    document.body.classList.remove("cm-sd-header-hidden");
-                }
-            });
-
-            ScrollTrigger.create({
-                trigger: section,
                 start: "center center",
                 end: "+=1000",
                 pin: true,
