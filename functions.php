@@ -7761,9 +7761,6 @@ add_action( 'wp_enqueue_scripts', function () {
             array(),
             filemtime( $tw_path )
         );
-    } else {
-        wp_enqueue_script( 'cmg-tailwind-cdn', 'https://cdn.tailwindcss.com', array(), null, false );
-        wp_add_inline_script( 'cmg-tailwind-cdn', 'tailwind.config = { corePlugins: { preflight: false } };', 'before' );
     }
 }, 20 );
 
