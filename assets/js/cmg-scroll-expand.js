@@ -106,7 +106,7 @@
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,
-                        start: "top 15%",
+                        start: "center 45%",
                         end: "bottom 10%",
                         scrub: 0.6,
                         refreshPriority: -30,
