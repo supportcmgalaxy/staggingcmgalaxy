@@ -7751,3 +7751,18 @@ require_once get_template_directory() . '/includes/faq-drawer.php';
 require_once get_template_directory() . '/includes/scroll-expand.php';
 require_once get_template_directory() . '/includes/sticky-deck-cards.php';
 
+add_action( 'wp_enqueue_scripts', function () {
+    $tw_path = get_template_directory() . '/assets/css/tailwind.css';
+    if ( file_exists( $tw_path ) ) {
+        wp_enqueue_style(
+            'cmg-tailwind',
+            get_template_directory_uri() . '/assets/css/tailwind.css',
+            array(),
+            filemtime( $tw_path )
+        );
+    } else {
+        wp_enqueue_script( 'cmg-tailwind-cdn', 'https://cdn.tailwindcss.com', array(), null, false );
+        wp_add_inline_script( 'cmg-tailwind-cdn', 'tailwind.config = { corePlugins: { preflight: false } };', 'before' );
+    }
+}, 20 );
+

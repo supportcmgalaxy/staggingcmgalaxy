@@ -76,3 +76,49 @@
         });
     }
 })();
+
+(function () {
+    "use strict";
+
+    function initScrollShrink() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+            return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        var items = document.querySelectorAll(".cm-scroll-shrink");
+        if (!items.length) return;
+
+        items.forEach(function (el) {
+            if (el.dataset.cmShrinkInit === "1") return;
+            el.dataset.cmShrinkInit = "1";
+
+            gsap.fromTo(
+                el,
+                {
+                    scale: 1,
+                    opacity: 1,
+                    transformOrigin: "center bottom"
+                },
+                {
+                    scale: 0.9,
+                    opacity: 0.7,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: 0.6,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollShrink);
+    } else {
+        initScrollShrink();
+    }
+})();
