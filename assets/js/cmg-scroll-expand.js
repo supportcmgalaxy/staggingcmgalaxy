@@ -101,14 +101,15 @@
                     transformOrigin: "center bottom"
                 },
                 {
-                    scale: 0.9,
-                    opacity: 0.7,
+                    scale: 0.85,
+                    opacity: 0.5,
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,
-                        start: "top top",
-                        end: "bottom top",
+                        start: "top 15%",
+                        end: "bottom 10%",
                         scrub: 0.6,
+                        refreshPriority: -30,
                         invalidateOnRefresh: true
                     }
                 }
@@ -120,5 +121,80 @@
         document.addEventListener("DOMContentLoaded", initScrollShrink);
     } else {
         initScrollShrink();
+    }
+})();
+
+(function () {
+    "use strict";
+
+    function splitWordsInElement(root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var textNodes = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.trim() !== "") {
+                textNodes.push(node);
+            }
+        }
+
+        var wordSpans = [];
+        textNodes.forEach(function (tNode) {
+            var parts = tNode.nodeValue.split(/(\s+)/);
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                    frag.appendChild(document.createTextNode(part));
+                } else {
+                    var span = document.createElement("span");
+                    span.className = "cm-tr-word";
+                    span.style.opacity = "0.22";
+                    span.textContent = part;
+                    frag.appendChild(span);
+                    wordSpans.push(span);
+                }
+            });
+            tNode.parentNode.replaceChild(frag, tNode);
+        });
+
+        return wordSpans;
+    }
+
+    function initTextReveal() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+            return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        var targets = document.querySelectorAll(".cm-text-reveal");
+        if (!targets.length) return;
+
+        targets.forEach(function (el) {
+            if (el.dataset.cmTrInit === "1") return;
+            el.dataset.cmTrInit = "1";
+
+            var words = splitWordsInElement(el);
+            if (!words.length) return;
+
+            gsap.to(words, {
+                opacity: 1,
+                stagger: 0.08,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 80%",
+                    end: "bottom 45%",
+                    scrub: 0.5,
+                    refreshPriority: -30,
+                    invalidateOnRefresh: true
+                }
+            });
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initTextReveal);
+    } else {
+        initTextReveal();
     }
 })();

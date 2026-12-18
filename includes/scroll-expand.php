@@ -24,7 +24,7 @@ function cmg_se_has_class( $haystack ) {
     if ( ! is_string( $haystack ) || '' === $haystack ) {
         return false;
     }
-    return ( false !== strpos( $haystack, 'cmg-scroll-expand' ) || false !== strpos( $haystack, 'scroll-expand' ) || false !== strpos( $haystack, 'cm-scroll-shrink' ) );
+    return ( false !== strpos( $haystack, 'cmg-scroll-expand' ) || false !== strpos( $haystack, 'scroll-expand' ) || false !== strpos( $haystack, 'cm-scroll-shrink' ) || false !== strpos( $haystack, 'cm-text-reveal' ) );
 }
 
 /**
