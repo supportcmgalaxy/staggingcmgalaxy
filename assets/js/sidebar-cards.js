@@ -12,7 +12,7 @@
         function setActive(index) {
             btns.forEach(function (btn, i) {
                 var active = i === index;
-                btn.classList.toggle("bg-sky-500", active);
+                btn.classList.toggle("is-active", active);
                 btn.classList.toggle("text-white", active);
                 btn.classList.toggle("shadow-sm", active);
                 btn.classList.toggle("text-slate-500", !active);

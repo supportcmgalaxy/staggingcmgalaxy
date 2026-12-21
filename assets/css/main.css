@@ -54,9 +54,11 @@
 .e-con:has(.cm-sd-wrapper),
 .e-con:has(.cm-cc-section),
 .e-con:has(.cm-cs-section),
+.e-con:has(.cm-sc-wrapper),
 .elementor-widget:has(.cm-sd-wrapper),
 .elementor-widget:has(.cm-cc-section),
-.elementor-widget:has(.cm-cs-section) {
+.elementor-widget:has(.cm-cs-section),
+.elementor-widget:has(.cm-sc-wrapper) {
     overflow: visible !important;
     transform: none !important;
 }
@@ -82,4 +84,18 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
     transform: translateY(-120%) !important;
     opacity: 0 !important;
     pointer-events: none !important;
+}
+
+/* Sidebar Feature Cards Icon Size & Active Gradient */
+.cm-sc-nav-btn svg,
+.cm-sc-nav-btn img {
+    width: 20px !important;
+    height: 20px !important;
+    object-fit: contain;
+    display: block;
+}
+
+.cm-sc-nav-btn.is-active {
+    background: linear-gradient(240.37deg, #3A7DFF 13.14%, #36D462 109.04%) !important;
+    color: #ffffff !important;
 }
