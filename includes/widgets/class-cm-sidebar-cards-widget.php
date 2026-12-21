@@ -149,7 +149,7 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 		}
 		?>
 		<div class="cm-sc-wrapper w-full flex items-start gap-6 md:gap-10">
-			<aside class="hidden md:flex flex-col gap-2 sticky shrink-0 bg-white border border-slate-200 rounded-full p-1.5 shadow-sm z-20" style="top: 170px; margin-top: 150px;">
+			<aside class="hidden md:flex flex-col gap-2 sticky shrink-0 bg-white rounded-full p-1.5 shadow-sm z-20" style="top: 195px; margin-top: 195px; border: 1.06px solid #E5E5E5;">
 				<?php foreach ( $settings['cards'] as $index => $item ) :
 					$is_first = ( 0 === $index );
 					$btn_cls  = $is_first
