@@ -38,6 +38,10 @@
         if (window.innerWidth > 767 && cards.length > 1 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
+            wrapper.style.minHeight = "100vh";
+            wrapper.style.display = "flex";
+            wrapper.style.alignItems = "center";
+
             var maxH = 0;
             cards.forEach(function (card) {
                 var h = card.getBoundingClientRect().height;
@@ -60,7 +64,7 @@
             var totalScroll = Math.max(450, (cards.length - 1) * 450);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
-                start: "center center",
+                start: "top top",
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
@@ -83,6 +87,7 @@
             btns.forEach(function (btn, idx) {
                 btn.addEventListener("click", function (e) {
                     e.preventDefault();
+                    setActive(idx);
                     var targetY = st.start + (idx / (cards.length - 1)) * (st.end - st.start);
                     window.scrollTo({ top: Math.round(targetY), behavior: "smooth" });
                 });
