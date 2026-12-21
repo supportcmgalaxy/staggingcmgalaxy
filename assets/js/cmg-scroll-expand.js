@@ -139,6 +139,22 @@
 
         var wordSpans = [];
         textNodes.forEach(function (tNode) {
+            var parentEl = tNode.parentNode;
+            var parentCS = parentEl && parentEl !== root ? window.getComputedStyle(parentEl) : null;
+            var isGradientText = parentCS && (
+                parentCS.webkitBackgroundClip === "text" ||
+                parentCS.backgroundClip === "text"
+            );
+
+            if (isGradientText && parentEl.dataset.cmTrGrad !== "1") {
+                parentEl.dataset.cmTrGrad = "1";
+                parentEl.classList.add("cm-tr-word");
+                parentEl.style.opacity = "0.22";
+                parentEl.style.filter = "grayscale(1)";
+                wordSpans.push(parentEl);
+                return;
+            }
+
             var parts = tNode.nodeValue.split(/(\s+)/);
             var frag = document.createDocumentFragment();
             parts.forEach(function (part) {
@@ -178,6 +194,7 @@
 
             gsap.to(words, {
                 opacity: 1,
+                filter: "grayscale(0)",
                 stagger: 0.08,
                 ease: "none",
                 scrollTrigger: {

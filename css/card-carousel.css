@@ -29,9 +29,9 @@
 }
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-card.is-active {
-    transform: scale(calc(1 + (1 - var(--cm-cc-intro-p, 1)) * 0.62));
+    transform: scale(calc(1 + (1 - var(--cm-cc-intro-p, 1)) * 0.42));
     border-radius: calc(var(--cm-cc-intro-p, 1) * 24px);
-    transform-origin: center center;
+    transform-origin: center top;
     z-index: 3;
     transition: none !important;
 }
