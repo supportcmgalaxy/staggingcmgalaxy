@@ -20,6 +20,40 @@
     overflow: hidden;
 }
 
+.cm-cc-section[data-cc-intro="1"] {
+    overflow: hidden !important;
+    --cm-cc-card-width: calc(min(68%, 920px) + (1 - var(--cm-cc-intro-p, 1)) * (100vw - min(68%, 920px)));
+    --cm-cc-gap: calc(var(--cm-cc-intro-p, 1) * 24px);
+}
+
+.cm-cc-section[data-cc-intro="1"] .cm-cc-viewport {
+    overflow: hidden !important;
+}
+
+.cm-cc-section[data-cc-intro="1"] .cm-cc-track {
+    transform: none !important;
+    justify-content: center;
+}
+
+.cm-cc-section[data-cc-intro="1"] .cm-cc-card.is-active {
+    transform: none;
+    min-height: calc(460px + (1 - var(--cm-cc-intro-p, 1)) * (92vh - 460px));
+    border-radius: calc(var(--cm-cc-intro-p, 1) * 24px);
+    z-index: 3;
+    will-change: width, min-height, border-radius;
+    transition: none !important;
+}
+
+.cm-cc-section[data-cc-intro="1"] .cm-cc-card:not(.is-active) {
+    display: none !important;
+}
+
+.cm-cc-section[data-cc-intro="1"] .cm-cc-controls,
+.cm-cc-section[data-cc-intro="1"] .cm-cc-dots {
+    opacity: var(--cm-cc-intro-p, 1);
+    pointer-events: none;
+}
+
 .pin-spacer:has(> .cm-cc-section) {
     width: 100% !important;
     max-width: 100% !important;
