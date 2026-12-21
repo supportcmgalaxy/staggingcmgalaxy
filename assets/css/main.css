@@ -109,3 +109,8 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
     filter: brightness(0) invert(1) !important;
     color: #ffffff !important;
 }
+
+.pin-spacer:has(> .cm-sc-wrapper) {
+    width: 100% !important;
+    max-width: 100% !important;
+}
