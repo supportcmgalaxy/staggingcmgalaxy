@@ -37,9 +37,10 @@
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-card.is-active {
     transform: none;
+    min-height: calc(460px + (1 - var(--cm-cc-intro-p, 1)) * (92vh - 460px));
     border-radius: calc(var(--cm-cc-intro-p, 1) * 24px);
     z-index: 3;
-    will-change: width, border-radius;
+    will-change: width, min-height, border-radius;
     transition: none !important;
 }
 
