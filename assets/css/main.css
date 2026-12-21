@@ -87,6 +87,10 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
 }
 
 /* Sidebar Feature Cards Icon Size & Active Gradient */
+.cm-sc-nav-btn {
+    padding: 0 !important;
+}
+
 .cm-sc-nav-btn svg,
 .cm-sc-nav-btn img {
     width: 22px !important;
@@ -100,10 +104,8 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
     color: #ffffff !important;
 }
 
-.cm-sc-nav-btn.is-active img {
-    filter: brightness(0) invert(1) !important;
-}
-
+.cm-sc-nav-btn.is-active img,
 .cm-sc-nav-btn.is-active svg {
+    filter: brightness(0) invert(1) !important;
     color: #ffffff !important;
 }
