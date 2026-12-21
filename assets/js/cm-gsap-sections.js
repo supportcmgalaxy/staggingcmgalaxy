@@ -609,7 +609,17 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
         if (scrollEnabled && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
-            var scrollDistance = Math.max(450, (total - 1) * 450);
+            var introRatio = 0.35;
+            var introScroll = Math.round(Math.max(320, (window.innerHeight || 800) * 0.45));
+            var scrollDistance = introScroll + Math.max(450, (total - 1) * 450);
+
+            if (window.innerWidth > 767) {
+                section.setAttribute("data-cc-intro", "1");
+                section.style.setProperty("--cm-cc-intro-p", "0");
+            } else {
+                introRatio = 0;
+            }
+
             stInstance = ScrollTrigger.create({
                 trigger: section,
                 start: "center center",
@@ -621,7 +631,21 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 refreshPriority: -10,
                 invalidateOnRefresh: true,
                 onUpdate: function (self) {
-                    var targetReal = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
+                    var prog = self.progress;
+                    if (introRatio > 0) {
+                        var introP = Math.max(0, Math.min(1, prog / introRatio));
+                        section.style.setProperty("--cm-cc-intro-p", introP.toFixed(4));
+                        if (introP >= 0.99) {
+                            section.removeAttribute("data-cc-intro");
+                        } else {
+                            section.setAttribute("data-cc-intro", "1");
+                        }
+                    }
+
+                    var carouselProg = introRatio > 0
+                        ? Math.max(0, Math.min(1, (prog - introRatio) / (1 - introRatio)))
+                        : prog;
+                    var targetReal = Math.min(total - 1, Math.max(0, Math.round(carouselProg * (total - 1))));
                     if (targetReal !== currentRealIndex) {
                         if (isTransitioning) settleWrapIfNeeded();
                         goToDomIndex(prefixCount + targetReal, true);
@@ -632,7 +656,8 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
             function scrollToRealIndex(idx) {
                 if (!stInstance || total <= 1) return;
                 var ratio = idx / (total - 1);
-                var scrollY = stInstance.start + ratio * (stInstance.end - stInstance.start);
+                var mappedRatio = introRatio + ratio * (1 - introRatio);
+                var scrollY = stInstance.start + mappedRatio * (stInstance.end - stInstance.start);
                 window.scrollTo({ top: Math.round(scrollY), behavior: "smooth" });
             }
 
