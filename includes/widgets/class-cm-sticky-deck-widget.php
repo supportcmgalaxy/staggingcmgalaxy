@@ -27,7 +27,7 @@ class CM_Sticky_Deck_Widget extends Widget_Base {
     }
 
     public function get_script_depends() {
-        return [ 'cm-gsap-core', 'cm-gsap-scrolltrigger', 'cm-sticky-deck-js' ];
+        return [ 'gsap', 'gsap-scrolltrigger', 'cm-sticky-deck-js' ];
     }
 
     public function get_style_depends() {
