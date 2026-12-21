@@ -626,7 +626,6 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 end: "+=" + scrollDistance,
                 pin: true,
                 pinSpacing: true,
-                anticipatePin: 1,
                 fastScrollEnd: true,
                 refreshPriority: -10,
                 invalidateOnRefresh: true,
@@ -634,7 +633,12 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                     var prog = self.progress;
                     if (introRatio > 0) {
                         var introP = Math.max(0, Math.min(1, prog / introRatio));
-                        section.style.setProperty("--cm-cc-intro-p", introP.toFixed(4));
+                        gsap.to(section, {
+                            "--cm-cc-intro-p": introP,
+                            duration: 0.25,
+                            ease: "power2.out",
+                            overwrite: "auto"
+                        });
                         if (introP >= 0.99) {
                             section.removeAttribute("data-cc-intro");
                         } else {

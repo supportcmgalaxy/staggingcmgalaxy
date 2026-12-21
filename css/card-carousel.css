@@ -30,10 +30,11 @@
 }
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-card.is-active {
-    transform: scale(calc(1 + (1 - var(--cm-cc-intro-p, 1)) * 0.95));
+    transform: scale(calc(1 + (1 - var(--cm-cc-intro-p, 1)) * 0.55));
     border-radius: calc(var(--cm-cc-intro-p, 1) * 24px);
     transform-origin: center center;
     z-index: 50;
+    will-change: transform, border-radius;
     transition: none !important;
 }
 
