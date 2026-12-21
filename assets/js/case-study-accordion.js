@@ -25,7 +25,7 @@
 
             ScrollTrigger.create({
                 trigger: section,
-                start: "center center",
+                start: "top top",
                 end: "+=1000",
                 pin: true,
                 pinSpacing: true,
