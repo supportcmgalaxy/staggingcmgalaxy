@@ -90,13 +90,14 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 		);
 
 		$repeater->add_control(
-			'visual_image',
+			'right_svg_code',
 			[
-				'label'   => esc_html__( 'Right Side Image', 'cm-sidebar-cards' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => [
-					'url' => \Elementor\Utils::get_placeholder_image_src(),
-				],
+				'label'       => esc_html__( 'Right Side Animated SVG / HTML Code', 'cm-sidebar-cards' ),
+				'type'        => Controls_Manager::CODE,
+				'language'    => 'html',
+				'rows'        => 8,
+				'default'     => '',
+				'description' => esc_html__( 'Paste your animated SVG or HTML code here.', 'cm-sidebar-cards' ),
 			]
 		);
 
@@ -148,7 +149,7 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 		}
 		?>
 		<div class="cm-sc-wrapper w-full flex items-start gap-6 md:gap-10">
-			<aside class="hidden md:flex flex-col gap-2 sticky top-28 shrink-0 bg-white border border-slate-200 rounded-full p-1.5 shadow-sm z-20">
+			<aside class="hidden md:flex flex-col gap-2 sticky top-36 mt-10 shrink-0 bg-white border border-slate-200 rounded-full p-1.5 shadow-sm z-20">
 				<?php foreach ( $settings['cards'] as $index => $item ) :
 					$is_first = ( 0 === $index );
 					$btn_cls  = $is_first
@@ -170,7 +171,7 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 					$badge_col = ! empty( $item['badge_text_color'] ) ? $item['badge_text_color'] : '#0284c7';
 					$checklist = ! empty( $item['checklist'] ) ? explode( "\n", str_replace( "\r", '', $item['checklist'] ) ) : [];
 					?>
-					<div class="cm-sc-card w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+					<div class="cm-sc-card w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-700 ease-out">
 						<div class="lg:col-span-6 flex flex-col items-start">
 							<?php if ( ! empty( $item['badge_text'] ) ) : ?>
 								<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
@@ -210,10 +211,10 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 						</div>
 
 						<div class="lg:col-span-6 flex justify-center lg:justify-end">
-							<?php if ( ! empty( $item['visual_image']['url'] ) ) : ?>
-								<img src="<?php echo esc_url( $item['visual_image']['url'] ); ?>"
-									 alt="<?php echo esc_attr( $item['title'] ); ?>"
-									 class="w-full max-w-[550px] h-auto rounded-2xl object-contain block">
+							<?php if ( ! empty( $item['right_svg_code'] ) ) : ?>
+								<div class="cm-sc-svg-wrap w-full max-w-[550px]">
+									<?php echo $item['right_svg_code']; ?>
+								</div>
 							<?php endif; ?>
 						</div>
 					</div>
