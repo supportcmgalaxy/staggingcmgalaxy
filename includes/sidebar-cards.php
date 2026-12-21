@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'CM_SIDEBAR_CARDS_VERSION', '1.0.0' );
 
 function cm_sidebar_cards_register_assets() {
-	$js_path = get_template_directory() . '/assets/js/sidebar-cards.js';
-	$js_url  = get_template_directory_uri() . '/assets/js/sidebar-cards.js';
+	$js_path = get_template_directory() . '/assets/js/cm-gsap-sections.js';
+	$js_url  = get_template_directory_uri() . '/assets/js/cm-gsap-sections.js';
 	$js_ver  = file_exists( $js_path ) ? filemtime( $js_path ) : CM_SIDEBAR_CARDS_VERSION;
 
 	if ( ! wp_script_is( 'gsap', 'registered' ) ) {
