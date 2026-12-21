@@ -35,18 +35,12 @@
         if ("IntersectionObserver" in window) {
             var obs = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
-                    var card = entry.target;
                     if (entry.isIntersecting) {
-                        var idx = cards.indexOf(card);
+                        var idx = cards.indexOf(entry.target);
                         if (idx !== -1) setActive(idx);
-                        card.style.opacity = "1";
-                        card.style.transform = "translateY(0) scale(1)";
-                    } else {
-                        card.style.opacity = "0.25";
-                        card.style.transform = "translateY(-18px) scale(0.96)";
                     }
                 });
-            }, { rootMargin: "-25% 0px -30% 0px", threshold: 0.05 });
+            }, { rootMargin: "-35% 0px -45% 0px" });
 
             cards.forEach(function (card) {
                 obs.observe(card);
