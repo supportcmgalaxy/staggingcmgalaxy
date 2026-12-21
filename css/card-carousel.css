@@ -30,6 +30,11 @@
     overflow: hidden !important;
 }
 
+.cm-cc-section[data-cc-intro="1"] .cm-cc-track {
+    transform: none !important;
+    justify-content: center;
+}
+
 .cm-cc-section[data-cc-intro="1"] .cm-cc-card.is-active {
     transform: none;
     border-radius: calc(var(--cm-cc-intro-p, 1) * 24px);
@@ -39,9 +44,7 @@
 }
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-card:not(.is-active) {
-    opacity: calc(var(--cm-cc-intro-p, 1) * var(--cm-cc-inactive-opacity)) !important;
-    pointer-events: none;
-    transition: none !important;
+    display: none !important;
 }
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-controls,
