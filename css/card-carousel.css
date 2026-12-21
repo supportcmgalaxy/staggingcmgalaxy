@@ -21,20 +21,20 @@
 }
 
 .cm-cc-section[data-cc-intro="1"] {
-    overflow: visible !important;
-    z-index: 50;
+    overflow: hidden !important;
+    --cm-cc-card-width: calc(min(68%, 920px) + (1 - var(--cm-cc-intro-p, 1)) * (100vw - min(68%, 920px)));
+    --cm-cc-gap: calc(var(--cm-cc-intro-p, 1) * 24px);
 }
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-viewport {
-    overflow: visible !important;
+    overflow: hidden !important;
 }
 
 .cm-cc-section[data-cc-intro="1"] .cm-cc-card.is-active {
-    transform: scale(calc(1 + (1 - var(--cm-cc-intro-p, 1)) * 0.55));
+    transform: none;
     border-radius: calc(var(--cm-cc-intro-p, 1) * 24px);
-    transform-origin: center center;
-    z-index: 50;
-    will-change: transform, border-radius;
+    z-index: 3;
+    will-change: width, border-radius;
     transition: none !important;
 }
 
