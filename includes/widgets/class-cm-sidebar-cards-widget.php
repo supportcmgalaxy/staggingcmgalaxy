@@ -148,8 +148,8 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 			return;
 		}
 		?>
-		<div class="cm-sc-wrapper w-full flex items-start gap-6 md:gap-10">
-			<aside class="hidden md:flex flex-col gap-2 sticky shrink-0 bg-white rounded-full p-1.5 shadow-sm z-20" style="top: 195px; margin-top: 195px; border: 1.06px solid #E5E5E5;">
+		<div class="cm-sc-wrapper w-full flex items-center gap-6 md:gap-10">
+			<aside class="hidden md:flex flex-col gap-2 shrink-0 bg-white rounded-full p-1.5 shadow-sm z-20" style="border: 1.06px solid #E5E5E5;">
 				<?php foreach ( $settings['cards'] as $index => $item ) :
 					$is_first = ( 0 === $index );
 					$btn_cls  = $is_first
@@ -165,7 +165,7 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 				<?php endforeach; ?>
 			</aside>
 
-			<div class="flex-1 min-w-0 flex flex-col gap-12 md:gap-20">
+			<div class="cm-sc-cards-stage flex-1 min-w-0 relative flex flex-col gap-12 md:gap-0">
 				<?php foreach ( $settings['cards'] as $item ) :
 					$badge_bg  = ! empty( $item['badge_bg_color'] ) ? $item['badge_bg_color'] : '#e0f2fe';
 					$badge_col = ! empty( $item['badge_text_color'] ) ? $item['badge_text_color'] : '#0284c7';
