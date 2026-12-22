@@ -7751,6 +7751,7 @@ require_once get_template_directory() . '/includes/faq-drawer.php';
 require_once get_template_directory() . '/includes/scroll-expand.php';
 require_once get_template_directory() . '/includes/sticky-deck-cards.php';
 require_once get_template_directory() . '/includes/sidebar-cards.php';
+require_once get_template_directory() . '/includes/results-chart.php';
 
 add_action( 'wp_enqueue_scripts', function () {
     wp_enqueue_style(
