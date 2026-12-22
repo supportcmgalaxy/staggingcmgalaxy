@@ -736,10 +736,15 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
             wrapper.style.minHeight = "100vh";
             wrapper.style.display = "flex";
+            wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
             wrapper.style.alignItems = "center";
             wrapper.style.paddingTop = "72px";
             wrapper.style.boxSizing = "border-box";
+
+            stage.style.flex = "1 1 0%";
+            stage.style.minWidth = "0";
+            stage.style.position = "relative";
 
             var aside = wrapper.querySelector("aside");
             if (aside) {
