@@ -244,6 +244,9 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
         }
 
         gsap.registerPlugin(ScrollTrigger);
+        if (window.innerWidth > 767 && typeof ScrollTrigger.normalizeScroll === "function") {
+            ScrollTrigger.normalizeScroll(true);
+        }
         destroyInstances();
 
         var wrappers = document.querySelectorAll(".cm-sd-wrapper");
@@ -608,6 +611,9 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
         if (scrollEnabled && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
+        if (window.innerWidth > 767 && typeof ScrollTrigger.normalizeScroll === "function") {
+            ScrollTrigger.normalizeScroll(true);
+        }
 
             var scrollDistance = Math.max(450, (total - 1) * 450);
 
@@ -737,6 +743,9 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
         if (window.innerWidth > 767 && cards.length > 1 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
+        if (window.innerWidth > 767 && typeof ScrollTrigger.normalizeScroll === "function") {
+            ScrollTrigger.normalizeScroll(true);
+        }
 
             wrapper.style.display = "flex";
             wrapper.style.flexDirection = "row";
