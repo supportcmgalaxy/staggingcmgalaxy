@@ -47,9 +47,9 @@
                 basePositions[idx * 3 + 2] = 0;
 
                 var mix = cBlue.clone().lerp(cGreen, u);
-                // Fade dots above the diagonal trendline
-                var diag = u * 0.85 - 0.05;
-                var fade = v > diag + 0.18 ? 0.08 : 0.45;
+                var diag = u * 0.78 + 0.05;
+                var distFromLine = Math.abs(v - diag);
+                var fade = Math.max(0, 1 - distFromLine / 0.22) * 0.55;
                 colors[idx * 3] = mix.r * fade + (1 - fade);
                 colors[idx * 3 + 1] = mix.g * fade + (1 - fade);
                 colors[idx * 3 + 2] = mix.b * fade + (1 - fade);
