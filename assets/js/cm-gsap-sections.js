@@ -734,7 +734,6 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
         if (window.innerWidth > 767 && cards.length > 1 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
-            wrapper.style.minHeight = "100vh";
             wrapper.style.display = "flex";
             wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
@@ -774,7 +773,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
             var totalScroll = Math.max(450, (cards.length - 1) * 450);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
-                start: "top top",
+                start: "center center",
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
