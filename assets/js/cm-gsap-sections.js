@@ -729,14 +729,25 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
         });
 
         if ("IntersectionObserver" in window) {
+            cards.forEach(function (card, i) {
+                if (i > 0) {
+                    card.style.opacity = "0";
+                    card.style.transform = "translateY(32px)";
+                    card.style.transition = "opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+                }
+            });
+
             var obs = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
-                        var idx = cards.indexOf(entry.target);
+                        var card = entry.target;
+                        card.style.opacity = "1";
+                        card.style.transform = "translateY(0)";
+                        var idx = cards.indexOf(card);
                         if (idx !== -1) setActive(idx);
                     }
                 });
-            }, { rootMargin: "-35% 0px -45% 0px" });
+            }, { rootMargin: "-15% 0px -20% 0px", threshold: 0.08 });
 
             cards.forEach(function (card) {
                 obs.observe(card);
