@@ -703,13 +703,9 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
         var btns = Array.prototype.slice.call(wrapper.querySelectorAll(".cm-sc-nav-btn"));
         var cards = Array.prototype.slice.call(wrapper.querySelectorAll(".cm-sc-card"));
-        var stage = wrapper.querySelector(".cm-sc-cards-stage") || (cards[0] ? cards[0].parentElement : null);
-        if (!btns.length || !cards.length || !stage) return;
-
-        var currentIndex = 0;
+        if (!btns.length || !cards.length) return;
 
         function setActive(index) {
-            currentIndex = index;
             btns.forEach(function (btn, i) {
                 var active = i === index;
                 btn.classList.toggle("is-active", active);
@@ -719,104 +715,31 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 btn.classList.toggle("hover:bg-slate-100", !active);
                 btn.setAttribute("aria-pressed", active ? "true" : "false");
             });
-
-            if (window.innerWidth > 767 && cards.length > 1) {
-                cards.forEach(function (card, i) {
-                    var isAct = i === index;
-                    card.style.opacity = isAct ? "1" : "0";
-                    card.style.transform = isAct
-                        ? "translateY(0) rotateX(0deg) scale(1)"
-                        : (i < index
-                            ? "translateY(-56px) rotateX(10deg) scale(0.95)"
-                            : "translateY(56px) rotateX(-10deg) scale(0.95)");
-                    card.style.pointerEvents = isAct ? "auto" : "none";
-                    card.style.zIndex = isAct ? "2" : "1";
-                });
-            }
         }
 
-        if (window.innerWidth > 767 && cards.length > 1 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-            gsap.registerPlugin(ScrollTrigger);
-
-            wrapper.style.display = "flex";
-            wrapper.style.flexDirection = "row";
-            wrapper.style.flexWrap = "nowrap";
-            wrapper.style.alignItems = "center";
-            wrapper.style.paddingTop = "0px";
-            wrapper.style.boxSizing = "border-box";
-
-            stage.style.flex = "1 1 0%";
-            stage.style.minWidth = "0";
-            stage.style.position = "relative";
-            stage.style.perspective = "1200px";
-
-            var aside = wrapper.querySelector("aside");
-            if (aside) {
-                aside.style.marginTop = "0px";
-                aside.style.top = "auto";
-            }
-
-            var maxH = 0;
-            cards.forEach(function (card) {
-                var h = card.getBoundingClientRect().height;
-                if (h > maxH) maxH = h;
-            });
-            maxH = Math.ceil(maxH);
-            stage.style.height = maxH + "px";
-            stage.style.paddingBottom = "0px";
-
-            cards.forEach(function (card) {
-                card.style.position = "absolute";
-                card.style.top = "0";
-                card.style.left = "0";
-                card.style.width = "100%";
-                card.style.transition = "opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
-            });
-
-            setActive(0);
-
-            var totalScroll = Math.max(700, (cards.length - 1) * 700);
-            var st = ScrollTrigger.create({
-                trigger: wrapper,
-                start: "center center",
-                end: "+=" + totalScroll,
-                pin: true,
-                pinSpacing: true,
-                anticipatePin: 0.5,
-                refreshPriority: 5,
-                invalidateOnRefresh: true,
-                snap: {
-                    snapTo: 1 / (cards.length - 1),
-                    duration: { min: 0.45, max: 0.75 },
-                    delay: 0.05,
-                    ease: "power2.out"
-                },
-                onUpdate: function (self) {
-                    var idx = Math.min(cards.length - 1, Math.max(0, Math.round(self.progress * (cards.length - 1))));
-                    if (idx !== currentIndex) {
-                        setActive(idx);
-                    }
+        btns.forEach(function (btn, idx) {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                setActive(idx);
+                if (cards[idx]) {
+                    var y = cards[idx].getBoundingClientRect().top + window.pageYOffset - 120;
+                    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
                 }
             });
+        });
 
-            btns.forEach(function (btn, idx) {
-                btn.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    setActive(idx);
-                    var targetY = st.start + (idx / (cards.length - 1)) * (st.end - st.start);
-                    window.scrollTo({ top: Math.round(targetY), behavior: "smooth" });
-                });
-            });
-        } else {
-            btns.forEach(function (btn, idx) {
-                btn.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    setActive(idx);
-                    if (cards[idx]) {
-                        var y = cards[idx].getBoundingClientRect().top + window.pageYOffset - 120;
-                        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        if ("IntersectionObserver" in window) {
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        var idx = cards.indexOf(entry.target);
+                        if (idx !== -1) setActive(idx);
                     }
                 });
+            }, { rootMargin: "-35% 0px -45% 0px" });
+
+            cards.forEach(function (card) {
+                obs.observe(card);
             });
         }
     }
