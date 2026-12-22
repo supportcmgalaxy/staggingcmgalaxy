@@ -190,7 +190,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 					<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-10">
 						<?php echo esc_html( $s['heading_before'] ); ?><span class="text-blue-500"><?php echo esc_html( $s['heading_highlight'] ); ?></span><?php echo esc_html( $s['heading_after'] ); ?>
 					</h2>
-					<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+					<div class="flex flex-col gap-6 max-w-xs">
 						<?php if ( ! empty( $s['metrics'] ) ) : ?>
 							<?php foreach ( $s['metrics'] as $m ) : ?>
 								<div class="cm-rc-metric" style="opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
