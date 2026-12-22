@@ -775,7 +775,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
             setActive(0);
 
-            var totalScroll = Math.max(450, (cards.length - 1) * 450);
+            var totalScroll = Math.max(700, (cards.length - 1) * 700);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
                 start: "center center",
@@ -786,7 +786,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 invalidateOnRefresh: true,
                 snap: {
                     snapTo: 1 / (cards.length - 1),
-                    duration: { min: 0.25, max: 0.45 },
+                    duration: { min: 0.45, max: 0.75 },
                     delay: 0.05,
                     ease: "power2.out"
                 },
