@@ -172,7 +172,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		$s_url = ! empty( $s['btn_secondary_url']['url'] ) ? $s['btn_secondary_url']['url'] : '#';
 		?>
 		<div class="bg-white" style="width: 100vw; margin-left: calc(50% - 50vw);">
-			<div class="cm-rc-section relative w-full overflow-hidden py-10 md:py-14">
+			<div class="cm-rc-section relative max-w-6xl mx-auto overflow-hidden py-10 md:py-14 px-4 md:px-6">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
 				<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
 					<defs>
@@ -186,7 +186,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 					<path d="M 40 495 L 110 470 L 175 470 L 245 430 L 315 415 L 385 370 L 455 385 L 525 350 L 595 310 L 665 325 L 735 275 L 805 280 L 875 230 L 945 205 L 1015 215 L 1085 160 L 1165 95"
 						  stroke="url(#cm-rc-line-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
-				<div class="relative z-10 max-w-6xl mx-auto px-4 md:px-6">
+				<div class="relative z-10">
 					<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-10">
 						<?php echo esc_html( $s['heading_before'] ); ?><span class="text-blue-500"><?php echo esc_html( $s['heading_highlight'] ); ?></span><?php echo esc_html( $s['heading_after'] ); ?>
 					</h2>
