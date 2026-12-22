@@ -17,7 +17,7 @@
     background: transparent;
     padding: 28px 0 48px;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .pin-spacer:has(> .cm-cc-section) {
