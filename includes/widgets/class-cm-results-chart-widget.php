@@ -171,7 +171,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		$p_url = ! empty( $s['btn_primary_url']['url'] ) ? $s['btn_primary_url']['url'] : '#';
 		$s_url = ! empty( $s['btn_secondary_url']['url'] ) ? $s['btn_secondary_url']['url'] : '#';
 		?>
-		<div class="w-full bg-white">
+		<div class="bg-white" style="width: 100vw; margin-left: calc(50% - 50vw);">
 			<div class="cm-rc-section relative w-full overflow-hidden py-10 md:py-14">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
 				<div class="relative z-10 max-w-6xl mx-auto px-4 md:px-6">

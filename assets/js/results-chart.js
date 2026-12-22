@@ -20,8 +20,8 @@
         renderer.setSize(width, height, false);
 
         // Dotted grid under the rising chart
-        var cols = 48;
-        var rows = 24;
+        var cols = 64;
+        var rows = 32;
         var count = cols * rows;
         var positions = new Float32Array(count * 3);
         var basePositions = new Float32Array(count * 3);
@@ -62,10 +62,10 @@
         dotGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
         var dotMat = new THREE.PointsMaterial({
-            size: 0.085,
+            size: 0.1,
             vertexColors: true,
             transparent: true,
-            opacity: 0.85
+            opacity: 0.9
         });
         var points = new THREE.Points(dotGeo, dotMat);
         scene.add(points);
