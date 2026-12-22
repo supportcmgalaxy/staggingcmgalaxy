@@ -174,14 +174,26 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		<div class="bg-white" style="width: 100vw; margin-left: calc(50% - 50vw);">
 			<div class="cm-rc-section relative w-full overflow-hidden py-10 md:py-14">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
+				<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
+					<defs>
+						<linearGradient id="cm-rc-line-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+							<stop offset="0%" stop-color="#dbeafe"/>
+							<stop offset="35%" stop-color="#3b82f6"/>
+							<stop offset="75%" stop-color="#10b981"/>
+							<stop offset="100%" stop-color="#36d462"/>
+						</linearGradient>
+					</defs>
+					<path d="M 40 495 L 110 470 L 175 470 L 245 430 L 315 415 L 385 370 L 455 385 L 525 350 L 595 310 L 665 325 L 735 275 L 805 280 L 875 230 L 945 205 L 1015 215 L 1085 160 L 1165 95"
+						  stroke="url(#cm-rc-line-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
 				<div class="relative z-10 max-w-6xl mx-auto px-4 md:px-6">
 					<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-10">
 						<?php echo esc_html( $s['heading_before'] ); ?><span class="text-blue-500"><?php echo esc_html( $s['heading_highlight'] ); ?></span><?php echo esc_html( $s['heading_after'] ); ?>
 					</h2>
-					<div class="flex flex-col gap-6 max-w-xs">
+					<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
 						<?php if ( ! empty( $s['metrics'] ) ) : ?>
 							<?php foreach ( $s['metrics'] as $m ) : ?>
-								<div>
+								<div class="cm-rc-metric" style="opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
 									<div class="text-sm text-slate-600 mb-1"><?php echo esc_html( $m['label'] ); ?></div>
 									<div class="text-4xl md:text-5xl font-semibold text-slate-900 tracking-tight"><?php echo esc_html( $m['value'] ); ?></div>
 								</div>

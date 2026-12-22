@@ -70,32 +70,6 @@
         var points = new THREE.Points(dotGeo, dotMat);
         scene.add(points);
 
-        // Rising zigzag trendline (blue -> green)
-        var linePts = [
-            [-7.2, -3.5], [-6.2, -3.1], [-5.3, -3.1], [-4.4, -2.5], [-3.4, -2.2],
-            [-2.5, -1.5], [-1.6, -1.8], [-0.7, -1.3], [0.2, -0.7],  [1.1, -0.9],
-            [2.0, -0.2],  [2.9, -0.3],  [3.8, 0.4],   [4.7, 0.8],   [5.6, 0.7],
-            [6.4, 1.5],   [7.2, 2.3]
-        ];
-        var linePos = new Float32Array(linePts.length * 3);
-        var lineCol = new Float32Array(linePts.length * 3);
-        for (var i = 0; i < linePts.length; i++) {
-            var t = i / (linePts.length - 1);
-            linePos[i * 3] = linePts[i][0];
-            linePos[i * 3 + 1] = linePts[i][1];
-            linePos[i * 3 + 2] = 0.2;
-            var lc = cBlue.clone().lerp(cGreen, t);
-            lineCol[i * 3] = lc.r;
-            lineCol[i * 3 + 1] = lc.g;
-            lineCol[i * 3 + 2] = lc.b;
-        }
-        var lineGeo = new THREE.BufferGeometry();
-        lineGeo.setAttribute("position", new THREE.BufferAttribute(linePos, 3));
-        lineGeo.setAttribute("color", new THREE.BufferAttribute(lineCol, 3));
-        var lineMat = new THREE.LineBasicMaterial({ vertexColors: true, linewidth: 2 });
-        var line = new THREE.Line(lineGeo, lineMat);
-        scene.add(line);
-
         var mouseX = 999;
         var mouseY = 999;
         section.addEventListener("mousemove", function (e) {
@@ -142,15 +116,31 @@
             rafId = requestAnimationFrame(animate);
         }
 
+        var metricsRevealed = false;
+        var metricItems = section.querySelectorAll(".cm-rc-metric");
+
         if ("IntersectionObserver" in window) {
             var obs = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     isVisible = entry.isIntersecting;
                     if (isVisible && !rafId) animate();
+                    if (isVisible && !metricsRevealed) {
+                        metricsRevealed = true;
+                        metricItems.forEach(function (item, idx) {
+                            setTimeout(function () {
+                                item.style.opacity = "1";
+                                item.style.transform = "translateY(0)";
+                            }, idx * 180);
+                        });
+                    }
                 });
-            }, { threshold: 0.05 });
+            }, { threshold: 0.15 });
             obs.observe(section);
         } else {
+            metricItems.forEach(function (item) {
+                item.style.opacity = "1";
+                item.style.transform = "translateY(0)";
+            });
             animate();
         }
 
