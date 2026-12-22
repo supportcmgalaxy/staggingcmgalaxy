@@ -171,8 +171,8 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		$p_url = ! empty( $s['btn_primary_url']['url'] ) ? $s['btn_primary_url']['url'] : '#';
 		$s_url = ! empty( $s['btn_secondary_url']['url'] ) ? $s['btn_secondary_url']['url'] : '#';
 		?>
-		<div class="bg-white" style="width: 100vw; margin-left: calc(50% - 50vw);">
-			<div class="cm-rc-section relative max-w-6xl mx-auto overflow-hidden py-10 md:py-14 px-4 md:px-6">
+		<div class="w-full bg-white">
+			<div class="cm-rc-section relative w-full overflow-hidden py-10 md:py-14 px-4 md:px-6">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
 				<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
 					<defs>
@@ -203,7 +203,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 				</div>
 			</div>
 
-			<div class="max-w-6xl mx-auto px-4 md:px-6 py-8 border-t border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+			<div class="w-full px-4 md:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" style="border-top: 1px solid #e2e8f0;">
 				<div>
 					<h3 class="text-xl md:text-2xl font-semibold text-slate-900 mb-1"><?php echo esc_html( $s['cta_title'] ); ?></h3>
 					<p class="text-sm text-slate-600 m-0"><?php echo esc_html( $s['cta_subtitle'] ); ?></p>
@@ -215,7 +215,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 						</a>
 					<?php endif; ?>
 					<?php if ( ! empty( $s['btn_secondary_text'] ) ) : ?>
-						<a href="<?php echo esc_url( $s_url ); ?>" class="px-6 py-3 rounded-full border border-slate-300 text-slate-900 text-sm font-medium no-underline hover:bg-slate-50 transition-colors">
+						<a href="<?php echo esc_url( $s_url ); ?>" class="px-6 py-3 rounded-full text-slate-900 text-sm font-medium no-underline hover:bg-slate-50 transition-colors" style="border: 1px solid #cbd5e1;">
 							<?php echo esc_html( $s['btn_secondary_text'] ); ?>
 						</a>
 					<?php endif; ?>
