@@ -703,7 +703,8 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
         var btns = Array.prototype.slice.call(wrapper.querySelectorAll(".cm-sc-nav-btn"));
         var cards = Array.prototype.slice.call(wrapper.querySelectorAll(".cm-sc-card"));
-        if (!btns.length || !cards.length) return;
+        var stage = wrapper.querySelector(".cm-sc-cards-stage") || (cards[0] ? cards[0].parentElement : null);
+        if (!btns.length || !cards.length || !stage) return;
 
         function setActive(index) {
             btns.forEach(function (btn, i) {
@@ -717,40 +718,105 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
             });
         }
 
-        btns.forEach(function (btn, idx) {
-            btn.addEventListener("click", function (e) {
-                e.preventDefault();
-                setActive(idx);
-                if (cards[idx]) {
-                    var y = cards[idx].getBoundingClientRect().top + window.pageYOffset - 120;
-                    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-                }
-            });
-        });
+        if (window.innerWidth > 767 && cards.length > 1 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
 
-        if ("IntersectionObserver" in window) {
+            wrapper.style.display = "flex";
+            wrapper.style.flexDirection = "row";
+            wrapper.style.flexWrap = "nowrap";
+            wrapper.style.alignItems = "center";
+            wrapper.style.boxSizing = "border-box";
+
+            var aside = wrapper.querySelector("aside");
+            if (aside) {
+                aside.style.marginTop = "0px";
+                aside.style.top = "auto";
+            }
+
+            stage.style.flex = "1 1 0%";
+            stage.style.minWidth = "0";
+            stage.style.position = "relative";
+            stage.style.paddingBottom = "0px";
+
+            var maxH = 0;
+            cards.forEach(function (card) {
+                card.style.backgroundColor = "#ffffff";
+                var h = card.getBoundingClientRect().height;
+                if (h > maxH) maxH = h;
+            });
+            maxH = Math.ceil(maxH);
+            stage.style.height = maxH + "px";
+
+            var entryOffset = maxH + 80;
             cards.forEach(function (card, i) {
-                if (i > 0) {
-                    card.style.opacity = "0";
-                    card.style.transform = "translateY(32px)";
-                    card.style.transition = "opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)";
+                card.style.position = "absolute";
+                card.style.top = "0";
+                card.style.left = "0";
+                card.style.width = "100%";
+                card.style.height = maxH + "px";
+                card.style.zIndex = String(i + 1);
+                card.style.backgroundColor = "#ffffff";
+                if (i === 0) {
+                    gsap.set(card, { y: 0, scale: 1, autoAlpha: 1 });
+                } else {
+                    gsap.set(card, { y: entryOffset, scale: 1, autoAlpha: 0 });
                 }
             });
 
-            var obs = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        var card = entry.target;
-                        card.style.opacity = "1";
-                        card.style.transform = "translateY(0)";
-                        var idx = cards.indexOf(card);
-                        if (idx !== -1) setActive(idx);
+            var tl = gsap.timeline({ defaults: { ease: "none" } });
+            tl.addLabel("sc-0", 0);
+            for (var i = 1; i < cards.length; i++) {
+                var stepStart = i - 1;
+                tl.fromTo(cards[i], { y: entryOffset, scale: 1 }, { y: 0, scale: 1, duration: 1 }, stepStart);
+                tl.fromTo(cards[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: "power1.out" }, stepStart);
+                for (var p = 0; p < i; p++) {
+                    var depth = i - p;
+                    tl.to(cards[p], { y: -(depth * 12), scale: Math.max(0.9, 1 - depth * 0.025), duration: 1 }, stepStart);
+                }
+                tl.addLabel("sc-" + i, i);
+            }
+            tl.to({}, { duration: 0.25 });
+
+            var totalScroll = Math.max(450, (cards.length - 1) * 450);
+            var st = ScrollTrigger.create({
+                trigger: wrapper,
+                start: "center center",
+                end: "+=" + totalScroll,
+                pin: true,
+                pinSpacing: true,
+                refreshPriority: 5,
+                scrub: 0.5,
+                animation: tl,
+                invalidateOnRefresh: true,
+                onUpdate: function () {
+                    var idx = Math.min(cards.length - 1, Math.max(0, Math.round(tl.time())));
+                    setActive(idx);
+                }
+            });
+
+            btns.forEach(function (btn, idx) {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    setActive(idx);
+                    var targetY = typeof st.labelToScroll === "function"
+                        ? st.labelToScroll("sc-" + idx)
+                        : st.start + (idx / Math.max(0.01, tl.duration())) * (st.end - st.start);
+                    window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: "smooth" });
+                });
+            });
+        } else {
+            cards.forEach(function (card) {
+                card.style.backgroundColor = "#ffffff";
+            });
+            btns.forEach(function (btn, idx) {
+                btn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    setActive(idx);
+                    if (cards[idx]) {
+                        var y = cards[idx].getBoundingClientRect().top + window.pageYOffset - 120;
+                        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
                     }
                 });
-            }, { rootMargin: "-15% 0px -20% 0px", threshold: 0.08 });
-
-            cards.forEach(function (card) {
-                obs.observe(card);
             });
         }
     }
