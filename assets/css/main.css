@@ -149,3 +149,8 @@ p, a, li, button, input, textarea, select {
     line-height: 30px;
     letter-spacing: 0px;
 }
+
+.cm-sc-card li {
+    font-size: 16px;
+    font-weight: 400;
+}
