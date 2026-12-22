@@ -839,3 +839,14 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
         window.elementorFrontend.hooks.addAction("frontend/element_ready/cm_sidebar_cards.default", initAll);
     }
 })();
+
+window.addEventListener("load", function () {
+    if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+        setTimeout(function () {
+            ScrollTrigger.sort();
+            ScrollTrigger.refresh();
+        }, 600);
+    }
+});
