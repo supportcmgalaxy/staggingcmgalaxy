@@ -116,6 +116,25 @@
             rafId = requestAnimationFrame(animate);
         }
 
+        var svgPath = section.querySelector("svg path");
+        if (svgPath && typeof svgPath.getTotalLength === "function") {
+            var pathLen = svgPath.getTotalLength();
+            svgPath.style.strokeDasharray = pathLen;
+            svgPath.style.strokeDashoffset = pathLen;
+
+            var updateLineDraw = function () {
+                var r = section.getBoundingClientRect();
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+                var startY = vh * 0.85;
+                var endY = vh * 0.25;
+                var p = (startY - r.top) / Math.max(1, startY - endY);
+                p = Math.max(0, Math.min(1, p));
+                svgPath.style.strokeDashoffset = String(pathLen * (1 - p));
+            };
+            window.addEventListener("scroll", updateLineDraw, { passive: true });
+            updateLineDraw();
+        }
+
         var metricsRevealed = false;
         var metricItems = section.querySelectorAll(".cm-rc-metric");
 
