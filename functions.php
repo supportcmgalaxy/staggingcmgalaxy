@@ -7753,6 +7753,12 @@ require_once get_template_directory() . '/includes/sticky-deck-cards.php';
 require_once get_template_directory() . '/includes/sidebar-cards.php';
 
 add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_style(
+        'cmg-google-font-onest',
+        'https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap',
+        array(),
+        null
+    );
     $tw_path = get_template_directory() . '/assets/css/tailwind.css';
     if ( file_exists( $tw_path ) ) {
         wp_enqueue_style(

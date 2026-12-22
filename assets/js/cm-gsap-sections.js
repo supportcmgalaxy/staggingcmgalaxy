@@ -782,6 +782,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
+                anticipatePin: 0.5,
                 refreshPriority: 5,
                 invalidateOnRefresh: true,
                 snap: {
