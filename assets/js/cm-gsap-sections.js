@@ -724,7 +724,11 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 cards.forEach(function (card, i) {
                     var isAct = i === index;
                     card.style.opacity = isAct ? "1" : "0";
-                    card.style.transform = isAct ? "translateY(0)" : (i < index ? "translateY(-48px)" : "translateY(48px)");
+                    card.style.transform = isAct
+                        ? "translateY(0) rotateX(0deg) scale(1)"
+                        : (i < index
+                            ? "translateY(-56px) rotateX(10deg) scale(0.95)"
+                            : "translateY(56px) rotateX(-10deg) scale(0.95)");
                     card.style.pointerEvents = isAct ? "auto" : "none";
                     card.style.zIndex = isAct ? "2" : "1";
                 });
@@ -744,6 +748,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
             stage.style.flex = "1 1 0%";
             stage.style.minWidth = "0";
             stage.style.position = "relative";
+            stage.style.perspective = "1200px";
 
             var aside = wrapper.querySelector("aside");
             if (aside) {
