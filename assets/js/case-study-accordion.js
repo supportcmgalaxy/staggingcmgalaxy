@@ -30,7 +30,7 @@
                 pin: true,
                 pinSpacing: true,
                 scrub: 1.2,
-                refreshPriority: -20,
+                refreshPriority: -35,
                 invalidateOnRefresh: true,
                 onLeave: function () {
                     section.removeAttribute("data-scroll-scrub");
