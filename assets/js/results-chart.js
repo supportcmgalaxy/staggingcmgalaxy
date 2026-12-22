@@ -122,17 +122,22 @@
             svgPath.style.strokeDasharray = pathLen;
             svgPath.style.strokeDashoffset = pathLen;
 
-            var updateLineDraw = function () {
-                var r = section.getBoundingClientRect();
-                var vh = window.innerHeight || document.documentElement.clientHeight;
-                var startY = vh * 0.85;
-                var endY = vh * 0.25;
-                var p = (startY - r.top) / Math.max(1, startY - endY);
-                p = Math.max(0, Math.min(1, p));
-                svgPath.style.strokeDashoffset = String(pathLen * (1 - p));
-            };
-            window.addEventListener("scroll", updateLineDraw, { passive: true });
-            updateLineDraw();
+            if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+                gsap.registerPlugin(ScrollTrigger);
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: "center center",
+                    end: "+=450",
+                    pin: true,
+                    pinSpacing: true,
+                    scrub: 0.6,
+                    refreshPriority: -25,
+                    invalidateOnRefresh: true,
+                    onUpdate: function (self) {
+                        svgPath.style.strokeDashoffset = String(pathLen * (1 - self.progress));
+                    }
+                });
+            }
         }
 
         var metricsRevealed = false;

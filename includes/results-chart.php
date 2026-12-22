@@ -20,10 +20,16 @@ function cm_results_chart_register_assets() {
 	$js_url  = get_template_directory_uri() . '/assets/js/results-chart.js';
 	$js_ver  = file_exists( $js_path ) ? filemtime( $js_path ) : CM_RESULTS_CHART_VERSION;
 
+	if ( ! wp_script_is( 'gsap', 'registered' ) ) {
+		wp_register_script( 'gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', [], '3.12.5', true );
+	}
+	if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
+		wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', [ 'gsap' ], '3.12.5', true );
+	}
 	if ( ! wp_script_is( 'cm-threejs', 'registered' ) ) {
 		wp_register_script( 'cm-threejs', $three_url, [], $three_ver, true );
 	}
-	wp_register_script( 'cm-results-chart-js', $js_url, [ 'cm-threejs' ], $js_ver, true );
+	wp_register_script( 'cm-results-chart-js', $js_url, [ 'gsap', 'gsap-scrolltrigger', 'cm-threejs' ], $js_ver, true );
 }
 add_action( 'wp_enqueue_scripts', 'cm_results_chart_register_assets' );
 add_action( 'elementor/frontend/after_register_scripts', 'cm_results_chart_register_assets' );
