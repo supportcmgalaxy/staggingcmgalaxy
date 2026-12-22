@@ -703,7 +703,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
         var btns = Array.prototype.slice.call(wrapper.querySelectorAll(".cm-sc-nav-btn"));
         var cards = Array.prototype.slice.call(wrapper.querySelectorAll(".cm-sc-card"));
-        var stage = wrapper.querySelector(".cm-sc-cards-stage");
+        var stage = wrapper.querySelector(".cm-sc-cards-stage") || (cards[0] ? cards[0].parentElement : null);
         if (!btns.length || !cards.length || !stage) return;
 
         var currentIndex = 0;
@@ -736,7 +736,16 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 
             wrapper.style.minHeight = "100vh";
             wrapper.style.display = "flex";
+            wrapper.style.flexWrap = "nowrap";
             wrapper.style.alignItems = "center";
+            wrapper.style.paddingTop = "72px";
+            wrapper.style.boxSizing = "border-box";
+
+            var aside = wrapper.querySelector("aside");
+            if (aside) {
+                aside.style.marginTop = "0px";
+                aside.style.top = "auto";
+            }
 
             var maxH = 0;
             cards.forEach(function (card) {
