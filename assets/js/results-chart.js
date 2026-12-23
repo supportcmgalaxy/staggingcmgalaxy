@@ -72,24 +72,35 @@
 
         var mouseX = 999;
         var mouseY = 999;
+        var isHovering = false;
+        var settleFrames = 0;
+
         section.addEventListener("mousemove", function (e) {
             var rect = section.getBoundingClientRect();
             mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
             mouseY = -((e.clientY - rect.top) / rect.height - 0.5) * 8.5;
+            isHovering = true;
+            settleFrames = 45;
+            if (isVisible && !rafId) animate();
         });
         section.addEventListener("mouseleave", function () {
             mouseX = 999;
             mouseY = 999;
+            isHovering = false;
+            settleFrames = 45;
+            if (isVisible && !rafId) animate();
         });
 
         var isVisible = true;
         var rafId = null;
+        renderer.render(scene, camera);
 
         function animate() {
-            if (!isVisible) {
+            if (!isVisible || (!isHovering && settleFrames <= 0)) {
                 rafId = null;
                 return;
             }
+            if (!isHovering) settleFrames--;
             var posAttr = dotGeo.attributes.position;
             var arr = posAttr.array;
             for (var j = 0; j < count; j++) {
