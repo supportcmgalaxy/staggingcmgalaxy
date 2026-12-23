@@ -172,7 +172,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		$s_url = ! empty( $s['btn_secondary_url']['url'] ) ? $s['btn_secondary_url']['url'] : '#';
 		?>
 		<div class="w-full bg-white">
-			<div class="cm-rc-section relative w-full overflow-hidden py-10 md:py-14 px-4 md:px-6">
+			<div class="cm-rc-section relative w-full overflow-hidden pt-4 md:pt-6 pb-10 md:pb-12 px-4 md:px-6">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
 				<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
 					<defs>
@@ -183,7 +183,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 							<stop offset="100%" stop-color="#36d462"/>
 						</linearGradient>
 					</defs>
-					<path d="M 260 485 L 315 462 L 370 460 L 425 422 L 480 408 L 535 365 L 590 380 L 645 345 L 700 305 L 755 320 L 810 270 L 865 275 L 920 225 L 975 200 L 1030 210 L 1095 155 L 1165 95"
+					<path d="M 145 478 L 220 462 L 295 458 L 370 422 L 445 408 L 520 365 L 585 380 L 645 345 L 700 305 L 755 320 L 810 270 L 865 275 L 920 225 L 975 200 L 1030 210 L 1095 155 L 1165 95"
 						  stroke="url(#cm-rc-line-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
 				<div class="relative z-10">
