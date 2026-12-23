@@ -175,13 +175,13 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 				<?php endforeach; ?>
 			</aside>
 
-			<div class="flex-1 min-w-0 flex flex-col gap-12 md:gap-20">
+			<div class="cm-sc-cards-stage flex-1 min-w-0 flex flex-col gap-12 md:gap-20">
 				<?php foreach ( $settings['cards'] as $item ) :
 					$badge_bg  = ! empty( $item['badge_bg_color'] ) ? $item['badge_bg_color'] : '#e0f2fe';
 					$badge_col = ! empty( $item['badge_text_color'] ) ? $item['badge_text_color'] : '#0284c7';
 					$checklist = ! empty( $item['checklist'] ) ? explode( "\n", str_replace( "\r", '', $item['checklist'] ) ) : [];
 					?>
-					<div class="cm-sc-card w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-700 ease-out">
+					<div class="cm-sc-card w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 						<div class="lg:col-span-6 flex flex-col items-start">
 							<?php if ( ! empty( $item['badge_text'] ) ) : ?>
 								<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"

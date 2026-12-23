@@ -733,30 +733,64 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 aside.style.top = "auto";
             }
 
+            stage.classList.add("cm-sc-gsap-active");
             stage.style.flex = "1 1 0%";
             stage.style.minWidth = "0";
             stage.style.position = "relative";
+            stage.style.overflow = "hidden";
+            stage.style.gap = "0px";
             stage.style.paddingBottom = "0px";
 
-            var maxH = 0;
-            cards.forEach(function (card) {
-                card.style.backgroundColor = "#ffffff";
-                var h = card.getBoundingClientRect().height;
-                if (h > maxH) maxH = h;
-            });
-            maxH = Math.ceil(maxH) + 24;
-            stage.style.height = maxH + "px";
+            var topBuffer = 28;
+            var measuredMaxH = 0;
+            var entryOffset = 720;
 
-            var entryOffset = maxH + 80;
+            function measureAndApply(shouldRefresh) {
+                var nextMax = 0;
+                cards.forEach(function (card) {
+                    var prevH = card.style.height;
+                    card.style.height = "auto";
+                    card.style.backgroundColor = "#ffffff";
+                    var h = Math.max(card.scrollHeight || 0, card.offsetHeight || 0);
+                    card.style.height = prevH;
+                    if (h > nextMax) nextMax = h;
+                });
+
+                nextMax = Math.ceil(nextMax) + 12;
+                if (nextMax < 120) return;
+
+                var changed = Math.abs(nextMax - measuredMaxH) > 2;
+                if (!changed && measuredMaxH > 0) return;
+
+                measuredMaxH = nextMax;
+                entryOffset = measuredMaxH + topBuffer + 40;
+                stage.style.height = (measuredMaxH + topBuffer) + "px";
+
+                cards.forEach(function (card) {
+                    card.style.top = topBuffer + "px";
+                    card.style.height = measuredMaxH + "px";
+                });
+
+                if (shouldRefresh && typeof ScrollTrigger !== "undefined") {
+                    ScrollTrigger.sort();
+                    ScrollTrigger.refresh();
+                }
+            }
+
             cards.forEach(function (card, i) {
+                card.style.transition = "none";
                 card.style.position = "absolute";
-                card.style.top = "0";
+                card.style.top = topBuffer + "px";
                 card.style.left = "0";
                 card.style.width = "100%";
-                card.style.height = maxH + "px";
                 card.style.overflow = "hidden";
                 card.style.zIndex = String(i + 1);
                 card.style.backgroundColor = "#ffffff";
+            });
+
+            measureAndApply(false);
+
+            cards.forEach(function (card, i) {
                 if (i === 0) {
                     gsap.set(card, { y: 0, scale: 1, autoAlpha: 1 });
                 } else {
@@ -764,11 +798,24 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 }
             });
 
-            var tl = gsap.timeline({ defaults: { ease: "none" } });
+            function syncActiveFromTimeline() {
+                var idx = Math.min(cards.length - 1, Math.max(0, Math.round(tl.time())));
+                setActive(idx);
+            }
+
+            var tl = gsap.timeline({
+                defaults: { ease: "none" },
+                onUpdate: syncActiveFromTimeline
+            });
             tl.addLabel("sc-0", 0);
             for (var i = 1; i < cards.length; i++) {
                 var stepStart = i - 1;
-                tl.fromTo(cards[i], { y: entryOffset, scale: 1 }, { y: 0, scale: 1, duration: 1 }, stepStart);
+                tl.fromTo(
+                    cards[i],
+                    { y: function () { return entryOffset; }, scale: 1 },
+                    { y: 0, scale: 1, duration: 1 },
+                    stepStart
+                );
                 tl.fromTo(cards[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: "power1.out" }, stepStart);
                 for (var p = 0; p < i; p++) {
                     var depth = i - p;
@@ -781,7 +828,14 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
             var totalScroll = Math.max(450, (cards.length - 1) * 450);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
-                start: "center center",
+                start: function () {
+                    var adminBar = document.getElementById("wpadminbar");
+                    var abH = adminBar ? Math.ceil(adminBar.getBoundingClientRect().height) : 0;
+                    var minTop = 80 + abH;
+                    return (wrapper.offsetHeight + minTop + 20 > window.innerHeight)
+                        ? ("top " + minTop + "px")
+                        : "center 54%";
+                },
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
@@ -789,11 +843,42 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 scrub: 0.5,
                 animation: tl,
                 invalidateOnRefresh: true,
-                onUpdate: function () {
-                    var idx = Math.min(cards.length - 1, Math.max(0, Math.round(tl.time())));
-                    setActive(idx);
+                onUpdate: syncActiveFromTimeline,
+                onLeaveBack: function () {
+                    setActive(0);
+                },
+                onLeave: function () {
+                    setActive(cards.length - 1);
                 }
             });
+
+            var resizeTimer = null;
+            function scheduleSizeCheck() {
+                if (resizeTimer) clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    measureAndApply(true);
+                }, 80);
+            }
+
+            wrapper.querySelectorAll("img").forEach(function (img) {
+                if (!img.complete) {
+                    img.addEventListener("load", scheduleSizeCheck, { once: true });
+                }
+            });
+
+            if (typeof ResizeObserver !== "undefined") {
+                var ro = new ResizeObserver(scheduleSizeCheck);
+                cards.forEach(function (card) {
+                    Array.prototype.forEach.call(card.children, function (child) {
+                        ro.observe(child);
+                    });
+                });
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(scheduleSizeCheck);
+            }
+            window.addEventListener("load", scheduleSizeCheck);
 
             btns.forEach(function (btn, idx) {
                 btn.addEventListener("click", function (e) {

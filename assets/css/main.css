@@ -115,9 +115,19 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
     max-width: 100% !important;
 }
 
-.cm-sc-cards-stage {
+.cm-sc-cards-stage:not(.cm-sc-gsap-active) {
     gap: 140px !important;
     padding-bottom: 80px !important;
+}
+
+.cm-sc-cards-stage.cm-sc-gsap-active {
+    gap: 0 !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+}
+
+.cm-sc-cards-stage.cm-sc-gsap-active .cm-sc-card {
+    transition: none !important;
 }
 
 /* Global Onest Font (preserving icon fonts) */
