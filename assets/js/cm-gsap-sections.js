@@ -2,6 +2,139 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 (function () {
     "use strict";
 
+    function cmScrollToY(y) {
+        var target = Math.max(0, Math.round(y));
+        var smoother = (typeof ScrollSmoother !== "undefined" && typeof ScrollSmoother.get === "function")
+            ? ScrollSmoother.get()
+            : null;
+        if (smoother) {
+            smoother.scrollTo(target, true);
+        } else {
+            window.scrollTo({ top: target, behavior: "smooth" });
+        }
+    }
+    window.__cmScrollToY = cmScrollToY;
+
+    function isFixedOrNonContentChild(el) {
+        if (!el || el.nodeType !== 1) return true;
+        var tag = el.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK" || tag === "NOSCRIPT" || tag === "TEMPLATE") {
+            return true;
+        }
+        if (
+            el.id === "wpadminbar" ||
+            el.id === "smooth-wrapper" ||
+            el.id === "lex-drawer" ||
+            el.id === "cmgalaxy-search-backdrop" ||
+            el.classList.contains("skip-link") ||
+            el.classList.contains("cm-navbar") ||
+            el.classList.contains("elementor-location-header") ||
+            el.classList.contains("elementor-popup-modal") ||
+            tag === "HEADER"
+        ) {
+            return true;
+        }
+        if (typeof el.matches === "function" && el.matches('[data-elementor-type="header"], [data-elementor-type="popup"]')) {
+            return true;
+        }
+        if (
+            typeof el.matches === "function" &&
+            !el.matches('[data-elementor-type="wp-page"], main, #content, #page, .site-main') &&
+            el.querySelector &&
+            el.querySelector('header, .cm-navbar, [data-elementor-type="header"], .elementor-location-header, #lex-drawer')
+        ) {
+            return true;
+        }
+        try {
+            if (window.getComputedStyle(el).position === "fixed") {
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    function initScrollSmoother() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined" || typeof ScrollSmoother === "undefined") {
+            return;
+        }
+        if (
+            window.elementorFrontend &&
+            typeof window.elementorFrontend.isEditMode === "function" &&
+            window.elementorFrontend.isEditMode()
+        ) {
+            return;
+        }
+        if (window.innerWidth <= 767) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (document.body.className.indexOf("docs") !== -1 || document.querySelector(".docs-main-wrapper")) return;
+        if (ScrollSmoother.get && ScrollSmoother.get()) return;
+
+        gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+        var wrapper = document.getElementById("smooth-wrapper");
+        var content = document.getElementById("smooth-content");
+
+        if (!wrapper || !content) {
+            var body = document.body;
+            if (!body) return;
+
+            var children = Array.prototype.slice.call(body.children);
+            var moveTargets = children.filter(function (el) {
+                return !isFixedOrNonContentChild(el);
+            });
+            if (!moveTargets.length) return;
+
+            wrapper = document.createElement("div");
+            wrapper.id = "smooth-wrapper";
+            content = document.createElement("div");
+            content.id = "smooth-content";
+            wrapper.appendChild(content);
+
+            body.insertBefore(wrapper, moveTargets[0]);
+            moveTargets.forEach(function (el) {
+                content.appendChild(el);
+            });
+        }
+
+        document.documentElement.classList.add("cm-has-scrollsmoother");
+        document.body.classList.add("cm-has-scrollsmoother");
+
+        ScrollSmoother.create({
+            wrapper: "#smooth-wrapper",
+            content: "#smooth-content",
+            smooth: 1.0,
+            effects: false,
+            smoothTouch: false,
+            ignoreMobileResize: true
+        });
+
+        document.addEventListener("click", function (e) {
+            var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+            if (!link) return;
+            var href = link.getAttribute("href");
+            if (!href || href.length < 2) return;
+            var smoother = ScrollSmoother.get();
+            if (!smoother) return;
+            var targetEl = null;
+            try {
+                targetEl = document.querySelector(href);
+            } catch (err) {}
+            if (targetEl) {
+                e.preventDefault();
+                smoother.scrollTo(targetEl, true, "top top");
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollSmoother);
+    } else {
+        initScrollSmoother();
+    }
+})();
+(function () {
+    "use strict";
+
     var instances = [];
     var resizeTimer = null;
 
@@ -128,7 +261,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                         setActiveTab(tabs, idx);
                         var offset = configuredTop + tabsHeight + 16;
                         var y = targetCard.getBoundingClientRect().top + window.pageYOffset - offset;
-                        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+                        window.__cmScrollToY(y);
                     };
                 });
                 return;
@@ -227,10 +360,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                     var targetY = typeof st.labelToScroll === "function"
                         ? st.labelToScroll("card-" + idx)
                         : st.start + (idx / Math.max(0.01, tl.duration())) * (st.end - st.start);
-                    window.scrollTo({
-                        top: Math.max(0, Math.round(targetY)),
-                        behavior: "smooth"
-                    });
+                    window.__cmScrollToY(targetY);
                 };
             });
         }, wrapper);
@@ -633,7 +763,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 if (!stInstance || total <= 1) return;
                 var ratio = idx / (total - 1);
                 var scrollY = stInstance.start + ratio * (stInstance.end - stInstance.start);
-                window.scrollTo({ top: Math.round(scrollY), behavior: "smooth" });
+                window.__cmScrollToY(scrollY);
             }
 
             // Override dot & side-card clicks to drive via ScrollTrigger position
@@ -887,7 +1017,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                     var targetY = typeof st.labelToScroll === "function"
                         ? st.labelToScroll("sc-" + idx)
                         : st.start + (idx / Math.max(0.01, tl.duration())) * (st.end - st.start);
-                    window.scrollTo({ top: Math.max(0, Math.round(targetY)), behavior: "smooth" });
+                    window.__cmScrollToY(targetY);
                 });
             });
         } else {
@@ -900,7 +1030,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                     setActive(idx);
                     if (cards[idx]) {
                         var y = cards[idx].getBoundingClientRect().top + window.pageYOffset - 120;
-                        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+                        window.__cmScrollToY(y);
                     }
                 });
             });

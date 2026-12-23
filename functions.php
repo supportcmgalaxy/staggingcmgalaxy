@@ -7748,16 +7748,17 @@ if ( ! function_exists( 'cmg_register_gsap_scripts' ) ) {
         $dir = get_template_directory();
         $uri = get_template_directory_uri();
 
-        $gsap_path = $dir . '/assets/js/vendor/gsap.min.js';
-        $st_path   = $dir . '/assets/js/vendor/ScrollTrigger.min.js';
-        $main_path = $dir . '/assets/js/cm-gsap-sections.js';
+        $gsap_path     = $dir . '/assets/js/vendor/gsap.min.js';
+        $st_path       = $dir . '/assets/js/vendor/ScrollTrigger.min.js';
+        $smoother_path = $dir . '/assets/js/vendor/ScrollSmoother.min.js';
+        $main_path     = $dir . '/assets/js/cm-gsap-sections.js';
 
         if ( ! wp_script_is( 'gsap', 'registered' ) ) {
             wp_register_script(
                 'gsap',
                 $uri . '/assets/js/vendor/gsap.min.js',
                 array(),
-                file_exists( $gsap_path ) ? filemtime( $gsap_path ) : '3.12.5',
+                file_exists( $gsap_path ) ? filemtime( $gsap_path ) : '3.13.0',
                 true
             );
         }
@@ -7767,7 +7768,17 @@ if ( ! function_exists( 'cmg_register_gsap_scripts' ) ) {
                 'gsap-scrolltrigger',
                 $uri . '/assets/js/vendor/ScrollTrigger.min.js',
                 array( 'gsap' ),
-                file_exists( $st_path ) ? filemtime( $st_path ) : '3.12.5',
+                file_exists( $st_path ) ? filemtime( $st_path ) : '3.13.0',
+                true
+            );
+        }
+
+        if ( ! wp_script_is( 'gsap-scrollsmoother', 'registered' ) ) {
+            wp_register_script(
+                'gsap-scrollsmoother',
+                $uri . '/assets/js/vendor/ScrollSmoother.min.js',
+                array( 'gsap', 'gsap-scrolltrigger' ),
+                file_exists( $smoother_path ) ? filemtime( $smoother_path ) : '3.13.0',
                 true
             );
         }
@@ -7776,7 +7787,7 @@ if ( ! function_exists( 'cmg_register_gsap_scripts' ) ) {
             wp_register_script(
                 'cm-gsap-sections',
                 $uri . '/assets/js/cm-gsap-sections.js',
-                array( 'gsap', 'gsap-scrolltrigger' ),
+                array( 'gsap', 'gsap-scrolltrigger', 'gsap-scrollsmoother' ),
                 file_exists( $main_path ) ? filemtime( $main_path ) : '1.0.0',
                 true
             );

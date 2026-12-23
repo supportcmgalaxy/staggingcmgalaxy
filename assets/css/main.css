@@ -130,6 +130,20 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
     transition: none !important;
 }
 
+/* GSAP ScrollSmoother Container */
+html.cm-has-scrollsmoother,
+body.cm-has-scrollsmoother {
+    scroll-behavior: auto !important;
+}
+
+#smooth-wrapper {
+    overflow-x: hidden;
+}
+
+#smooth-content {
+    will-change: transform;
+}
+
 /* Global Onest Font (preserving icon fonts) */
 body,
 h1, h2, h3, h4, h5, h6,
