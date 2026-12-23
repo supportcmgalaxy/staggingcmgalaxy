@@ -156,3 +156,23 @@ p, a, li, button, input, textarea, select {
     font-size: 16px;
     font-weight: 400;
 }
+
+@media (max-width: 767px) {
+    .cm-sc-cards-stage {
+        gap: 48px !important;
+        padding-bottom: 40px !important;
+    }
+    .cm-sc-card {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+    .cm-sc-card h2 {
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.5px;
+    }
+    .cm-sc-card p {
+        font-size: 16px;
+        line-height: 26px;
+    }
+}
