@@ -26,7 +26,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 	}
 
 	public function get_script_depends() {
-		return [ 'cm-threejs', 'cm-results-chart-js' ];
+		return [ 'cm-threejs', 'cm-gsap-sections' ];
 	}
 
 	protected function register_controls() {
@@ -183,7 +183,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 							<stop offset="100%" stop-color="#36d462"/>
 						</linearGradient>
 					</defs>
-					<path d="M 40 495 L 110 470 L 175 470 L 245 430 L 315 415 L 385 370 L 455 385 L 525 350 L 595 310 L 665 325 L 735 275 L 805 280 L 875 230 L 945 205 L 1015 215 L 1085 160 L 1165 95"
+					<path d="M 260 485 L 315 462 L 370 460 L 425 422 L 480 408 L 535 365 L 590 380 L 645 345 L 700 305 L 755 320 L 810 270 L 865 275 L 920 225 L 975 200 L 1030 210 L 1095 155 L 1165 95"
 						  stroke="url(#cm-rc-line-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
 				<div class="relative z-10">

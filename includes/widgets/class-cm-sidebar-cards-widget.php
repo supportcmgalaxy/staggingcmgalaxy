@@ -27,7 +27,7 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 	}
 
 	public function get_script_depends() {
-		return [ 'cm-sidebar-cards-js' ];
+		return [ 'cm-gsap-sections' ];
 	}
 
 	protected function register_controls() {

@@ -39,7 +39,7 @@ class CMG_Card_Carousel_Widget extends Widget_Base {
     }
 
     public function get_script_depends() {
-        return array( 'cmg-card-carousel' );
+        return array( 'cm-gsap-sections' );
     }
 
     protected function register_controls() {

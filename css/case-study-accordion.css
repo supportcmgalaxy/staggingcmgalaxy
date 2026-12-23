@@ -4,10 +4,6 @@
    widget is used.
    ========================================================================== */
 
-.pin-spacer:has(> .cm-cs-section) {
-    margin-bottom: -220px !important;
-}
-
 .cm-cs-section {
     --cm-cs-height: 480px;
     --cm-cs-gap: 16px;
@@ -45,7 +41,8 @@
     opacity: var(--cm-cs-p, 1);
 }
 
-.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active > *:not(img):not(.cm-cs-overlay) {
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active .cm-cs-top-row,
+.cm-cs-section[data-scroll-scrub="1"] .cm-cs-card.is-active .cm-cs-bottom-row {
     opacity: var(--cm-cs-p, 1);
 }
 
@@ -320,11 +317,7 @@
 
 /* Tablet */
 @media (max-width: 1024px) {
-    .pin-spacer:has(> .cm-cs-section) {
-    margin-bottom: -220px !important;
-}
-
-.cm-cs-section {
+    .cm-cs-section {
         --cm-cs-height: 430px;
         --cm-cs-gap: 12px;
         --cm-cs-radius: 22px;
@@ -346,11 +339,7 @@
 
 /* Mobile: Smooth Vertical Accordion so all cards & text fit cleanly */
 @media (max-width: 767px) {
-    .pin-spacer:has(> .cm-cs-section) {
-    margin-bottom: -220px !important;
-}
-
-.cm-cs-section {
+    .cm-cs-section {
         --cm-cs-gap: 12px;
         --cm-cs-radius: 18px;
     }

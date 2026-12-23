@@ -28,44 +28,17 @@ function cmg_se_has_class( $haystack ) {
 }
 
 /**
- * Enqueue GSAP + ScrollTrigger + cmg-scroll-expand.js.
+ * Enqueue GSAP + ScrollTrigger + unified cm-gsap-sections.js.
  */
 function cmg_se_enqueue_scripts() {
-    if ( wp_script_is( 'cmg-scroll-expand', 'enqueued' ) ) {
+    if ( wp_script_is( 'cm-gsap-sections', 'enqueued' ) ) {
         return;
     }
 
-    if ( ! wp_script_is( 'cmg-gsap-core', 'registered' ) ) {
-        wp_register_script(
-            'cmg-gsap-core',
-            'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
-            array(),
-            '3.12.5',
-            true
-        );
+    if ( function_exists( 'cmg_register_gsap_scripts' ) ) {
+        cmg_register_gsap_scripts();
     }
-
-    if ( ! wp_script_is( 'cmg-gsap-scrolltrigger', 'registered' ) ) {
-        wp_register_script(
-            'cmg-gsap-scrolltrigger',
-            'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js',
-            array( 'cmg-gsap-core' ),
-            '3.12.5',
-            true
-        );
-    }
-
-    $js_path = get_template_directory() . '/assets/js/cmg-scroll-expand.js';
-    $js_url  = get_template_directory_uri() . '/assets/js/cmg-scroll-expand.js';
-    $js_ver  = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
-
-    wp_enqueue_script(
-        'cmg-scroll-expand',
-        $js_url,
-        array( 'cmg-gsap-core', 'cmg-gsap-scrolltrigger' ),
-        $js_ver,
-        true
-    );
+    wp_enqueue_script( 'cm-gsap-sections' );
 }
 
 /**
@@ -94,7 +67,7 @@ add_action( 'wp_enqueue_scripts', 'cmg_se_register_assets', 20 );
  * @param \Elementor\Element_Base $element Elementor element instance.
  */
 function cmg_se_detect_elementor( $element ) {
-    if ( wp_script_is( 'cmg-scroll-expand', 'enqueued' ) || ! method_exists( $element, 'get_settings' ) ) {
+    if ( wp_script_is( 'cm-gsap-sections', 'enqueued' ) || ! method_exists( $element, 'get_settings' ) ) {
         return;
     }
 

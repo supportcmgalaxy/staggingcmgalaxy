@@ -744,7 +744,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 var h = card.getBoundingClientRect().height;
                 if (h > maxH) maxH = h;
             });
-            maxH = Math.ceil(maxH);
+            maxH = Math.ceil(maxH) + 24;
             stage.style.height = maxH + "px";
 
             var entryOffset = maxH + 80;
@@ -754,6 +754,7 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
                 card.style.left = "0";
                 card.style.width = "100%";
                 card.style.height = maxH + "px";
+                card.style.overflow = "hidden";
                 card.style.zIndex = String(i + 1);
                 card.style.backgroundColor = "#ffffff";
                 if (i === 0) {
@@ -841,6 +842,9 @@ if (!window.__cmGsapSectionsLoaded) { window.__cmGsapSectionsLoaded = true;
 })();
 
 window.addEventListener("load", function () {
+    if (typeof window.__cmInitResultsCharts === "function") {
+        window.__cmInitResultsCharts();
+    }
     if (typeof ScrollTrigger !== "undefined") {
         ScrollTrigger.sort();
         ScrollTrigger.refresh();
@@ -850,3 +854,601 @@ window.addEventListener("load", function () {
         }, 600);
     }
 });
+
+/* =========================================================================
+   4. SCROLL EXPAND / SHRINK / TEXT REVEAL (merged from cmg-scroll-expand.js)
+   ========================================================================= */
+(function () {
+    "use strict";
+
+    var SELECTOR = ".cmg-scroll-expand, .scroll-expand";
+
+    function initScrollExpand() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+            return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        var elements = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
+        if (!elements.length) return;
+
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reducedMotion) return;
+
+        elements.forEach(function (el) {
+            if (el.dataset.cmgExpandInit === "1") return;
+            el.dataset.cmgExpandInit = "1";
+
+            var rect = el.getBoundingClientRect();
+            var winW = window.innerWidth || document.documentElement.clientWidth;
+            var startWidth = el.getAttribute("data-start-width");
+
+            if (!startWidth) {
+                if (rect.width > 0 && rect.width < winW - 20) {
+                    startWidth = Math.round(rect.width) + "px";
+                } else {
+                    startWidth = winW <= 767 ? "92%" : "86%";
+                }
+            }
+
+            var computedRadius = window.getComputedStyle(el).borderRadius;
+            var startRadius = (computedRadius && computedRadius !== "0px") ? computedRadius : "28px";
+
+            gsap.fromTo(
+                el,
+                {
+                    width: startWidth,
+                    maxWidth: "100vw",
+                    marginLeft: "auto",
+                    marginRight: "auto",
+                    borderRadius: startRadius
+                },
+                {
+                    width: "100vw",
+                    maxWidth: "100vw",
+                    marginLeft: "calc(50% - 50vw)",
+                    marginRight: "calc(50% - 50vw)",
+                    borderRadius: "0px",
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        end: "top 15%",
+                        scrub: 0.6,
+                        refreshPriority: -30,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollExpand);
+    } else {
+        initScrollExpand();
+    }
+
+    if (window.elementorFrontend && window.elementorFrontend.hooks) {
+        window.elementorFrontend.hooks.addAction("frontend/element_ready/global", function () {
+            setTimeout(initScrollExpand, 120);
+        });
+    }
+})();
+
+(function () {
+    "use strict";
+
+    function initScrollShrink() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+            return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        var items = document.querySelectorAll(".cm-scroll-shrink");
+        if (!items.length) return;
+
+        items.forEach(function (el) {
+            if (el.dataset.cmShrinkInit === "1") return;
+            el.dataset.cmShrinkInit = "1";
+
+            gsap.fromTo(
+                el,
+                {
+                    scale: 1,
+                    opacity: 1,
+                    transformOrigin: "center bottom"
+                },
+                {
+                    scale: 0.85,
+                    opacity: 0.5,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "center 45%",
+                        end: "bottom 10%",
+                        scrub: 0.6,
+                        refreshPriority: -30,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollShrink);
+    } else {
+        initScrollShrink();
+    }
+})();
+
+(function () {
+    "use strict";
+
+    function splitWordsInElement(root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var textNodes = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.trim() !== "") {
+                textNodes.push(node);
+            }
+        }
+
+        var wordSpans = [];
+        textNodes.forEach(function (tNode) {
+            var parentEl = tNode.parentNode;
+            var parentCS = parentEl && parentEl !== root ? window.getComputedStyle(parentEl) : null;
+            var isGradientText = parentCS && (
+                parentCS.webkitBackgroundClip === "text" ||
+                parentCS.backgroundClip === "text"
+            );
+
+            if (isGradientText && parentEl.dataset.cmTrGrad !== "1") {
+                parentEl.dataset.cmTrGrad = "1";
+                parentEl.classList.add("cm-tr-word");
+                parentEl.style.opacity = "0.22";
+                parentEl.style.filter = "grayscale(1)";
+                wordSpans.push(parentEl);
+                return;
+            }
+
+            var parts = tNode.nodeValue.split(/(\s+)/);
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                    frag.appendChild(document.createTextNode(part));
+                } else {
+                    var span = document.createElement("span");
+                    span.className = "cm-tr-word";
+                    span.style.opacity = "0.22";
+                    span.textContent = part;
+                    frag.appendChild(span);
+                    wordSpans.push(span);
+                }
+            });
+            tNode.parentNode.replaceChild(frag, tNode);
+        });
+
+        return wordSpans;
+    }
+
+    function initTextReveal() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+            return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        var targets = document.querySelectorAll(".cm-text-reveal");
+        if (!targets.length) return;
+
+        targets.forEach(function (el) {
+            if (el.dataset.cmTrInit === "1") return;
+            el.dataset.cmTrInit = "1";
+
+            var words = splitWordsInElement(el);
+            if (!words.length) return;
+
+            gsap.to(words, {
+                opacity: 1,
+                filter: "grayscale(0)",
+                stagger: 0.08,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 80%",
+                    end: "bottom 45%",
+                    scrub: 0.5,
+                    refreshPriority: -30,
+                    invalidateOnRefresh: true
+                }
+            });
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initTextReveal);
+    } else {
+        initTextReveal();
+    }
+})();
+
+/* =========================================================================
+   5. CM RESULTS CHART (3D) (merged from results-chart.js)
+   ========================================================================= */
+(function () {
+    "use strict";
+
+    function initResultsChart(section) {
+        if (!section || section.dataset.cmRcInit === "1" || typeof THREE === "undefined") return;
+        section.dataset.cmRcInit = "1";
+
+        var canvas = section.querySelector(".cm-rc-canvas");
+        if (!canvas) return;
+
+        var width = section.clientWidth || 1000;
+        var height = section.clientHeight || 520;
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+        camera.position.z = 10;
+
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(width, height, false);
+
+        var cols = 64;
+        var rows = 32;
+        var count = cols * rows;
+        var positions = new Float32Array(count * 3);
+        var basePositions = new Float32Array(count * 3);
+        var colors = new Float32Array(count * 3);
+
+        var cBlue = new THREE.Color("#5b8def");
+        var cGreen = new THREE.Color("#36d462");
+
+        var idx = 0;
+        for (var ix = 0; ix < cols; ix++) {
+            for (var iy = 0; iy < rows; iy++) {
+                var u = ix / (cols - 1);
+                var v = iy / (rows - 1);
+                var x = (u - 0.5) * 16;
+                var y = (v - 0.5) * 8.5;
+
+                positions[idx * 3] = x;
+                positions[idx * 3 + 1] = y;
+                positions[idx * 3 + 2] = 0;
+
+                basePositions[idx * 3] = x;
+                basePositions[idx * 3 + 1] = y;
+                basePositions[idx * 3 + 2] = 0;
+
+                var mix = cBlue.clone().lerp(cGreen, u);
+                var diag = u * 0.78 + 0.05;
+                var distFromLine = Math.abs(v - diag);
+                var fade = Math.max(0, 1 - distFromLine / 0.22) * 0.55;
+                colors[idx * 3] = mix.r * fade + (1 - fade);
+                colors[idx * 3 + 1] = mix.g * fade + (1 - fade);
+                colors[idx * 3 + 2] = mix.b * fade + (1 - fade);
+                idx++;
+            }
+        }
+
+        var dotGeo = new THREE.BufferGeometry();
+        dotGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        dotGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+        var dotMat = new THREE.PointsMaterial({
+            size: 0.1,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.9
+        });
+        var points = new THREE.Points(dotGeo, dotMat);
+        scene.add(points);
+
+        var mouseX = 999;
+        var mouseY = 999;
+        var isHovering = false;
+        var settleFrames = 0;
+
+        section.addEventListener("mousemove", function (e) {
+            var rect = section.getBoundingClientRect();
+            mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+            mouseY = -((e.clientY - rect.top) / rect.height - 0.5) * 8.5;
+            isHovering = true;
+            settleFrames = 45;
+            if (isVisible && !rafId) animate();
+        });
+        section.addEventListener("mouseleave", function () {
+            mouseX = 999;
+            mouseY = 999;
+            isHovering = false;
+            settleFrames = 45;
+            if (isVisible && !rafId) animate();
+        });
+
+        var isVisible = true;
+        var rafId = null;
+        renderer.render(scene, camera);
+
+        function animate() {
+            if (!isVisible || (!isHovering && settleFrames <= 0)) {
+                rafId = null;
+                return;
+            }
+            if (!isHovering) settleFrames--;
+            var posAttr = dotGeo.attributes.position;
+            var arr = posAttr.array;
+            for (var j = 0; j < count; j++) {
+                var bx = basePositions[j * 3];
+                var by = basePositions[j * 3 + 1];
+                var dx = bx - mouseX;
+                var dy = by - mouseY;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                var targetX = bx;
+                var targetY = by;
+                var targetZ = 0;
+                if (dist < 2.4 && dist > 0.001) {
+                    var force = (1 - dist / 2.4) * 0.45;
+                    targetX = bx + (dx / dist) * force;
+                    targetY = by + (dy / dist) * force;
+                    targetZ = force * 0.8;
+                }
+                arr[j * 3] += (targetX - arr[j * 3]) * 0.12;
+                arr[j * 3 + 1] += (targetY - arr[j * 3 + 1]) * 0.12;
+                arr[j * 3 + 2] += (targetZ - arr[j * 3 + 2]) * 0.12;
+            }
+            posAttr.needsUpdate = true;
+            renderer.render(scene, camera);
+            rafId = requestAnimationFrame(animate);
+        }
+
+        var svgPath = section.querySelector("svg path");
+        if (svgPath && typeof svgPath.getTotalLength === "function") {
+            var pathLen = svgPath.getTotalLength();
+            svgPath.style.strokeDasharray = pathLen;
+            svgPath.style.strokeDashoffset = pathLen;
+
+            if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+                gsap.registerPlugin(ScrollTrigger);
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: "center center",
+                    end: "+=450",
+                    pin: true,
+                    pinSpacing: true,
+                    scrub: 0.6,
+                    refreshPriority: -25,
+                    invalidateOnRefresh: true,
+                    onUpdate: function (self) {
+                        svgPath.style.strokeDashoffset = String(pathLen * (1 - self.progress));
+                    }
+                });
+            }
+        }
+
+        var metricsRevealed = false;
+        var metricItems = section.querySelectorAll(".cm-rc-metric");
+
+        if ("IntersectionObserver" in window) {
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    isVisible = entry.isIntersecting;
+                    if (isVisible && !rafId) animate();
+                    if (isVisible && !metricsRevealed) {
+                        metricsRevealed = true;
+                        metricItems.forEach(function (item, idx) {
+                            setTimeout(function () {
+                                item.style.opacity = "1";
+                                item.style.transform = "translateY(0)";
+                            }, idx * 180);
+                        });
+                    }
+                });
+            }, { threshold: 0.15 });
+            obs.observe(section);
+        } else {
+            metricItems.forEach(function (item) {
+                item.style.opacity = "1";
+                item.style.transform = "translateY(0)";
+            });
+            animate();
+        }
+
+        window.addEventListener("resize", function () {
+            var w = section.clientWidth || 1000;
+            var h = section.clientHeight || 520;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+        });
+    }
+
+    function initAll() {
+        var sections = document.querySelectorAll(".cm-rc-section");
+        if (!sections.length) return;
+
+        if ("IntersectionObserver" in window) {
+            var lazyObs = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        initResultsChart(entry.target);
+                        if (entry.target.dataset.cmRcInit === "1") {
+                            observer.unobserve(entry.target);
+                        }
+                    }
+                });
+            }, { rootMargin: "200px 0px" });
+
+            sections.forEach(function (sec) {
+                if (sec.dataset.cmRcInit !== "1") {
+                    lazyObs.observe(sec);
+                }
+            });
+        } else {
+            sections.forEach(initResultsChart);
+        }
+    }
+
+    window.__cmInitResultsCharts = initAll;
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAll);
+    } else {
+        initAll();
+    }
+
+    if (window.elementorFrontend && window.elementorFrontend.hooks) {
+        window.elementorFrontend.hooks.addAction("frontend/element_ready/cm_results_chart.default", initAll);
+    }
+})();
+
+/* =========================================================================
+   6. CM CASE STUDY SHOWCASE ACCORDION (merged from case-study-accordion.js)
+   ========================================================================= */
+(function () {
+    "use strict";
+
+    function initCaseStudyAccordion(section) {
+        if (!section || section.dataset.cmCsInit === "1") return;
+        section.dataset.cmCsInit = "1";
+
+        var cards = Array.prototype.slice.call(section.querySelectorAll(".cm-cs-card"));
+        if (!cards.length) return;
+
+        var total = cards.length;
+        var activeIndex = total >= 3 ? 2 : 0;
+
+        var autoplayEnabled = section.getAttribute("data-autoplay") === "true";
+        var autoplaySpeed = parseInt(section.getAttribute("data-speed"), 10) || 4000;
+        if (autoplaySpeed < 1500) autoplaySpeed = 4000;
+
+        var isHovered = false;
+        var timer = null;
+
+        if (window.innerWidth > 767 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+            section.setAttribute("data-scroll-scrub", "1");
+            section.style.setProperty("--cm-cs-p", "0");
+
+            ScrollTrigger.create({
+                trigger: section,
+                start: "top top",
+                end: "+=1000",
+                pin: true,
+                pinSpacing: true,
+                scrub: 1.2,
+                refreshPriority: -35,
+                invalidateOnRefresh: true,
+                onLeave: function () {
+                    section.removeAttribute("data-scroll-scrub");
+                },
+                onEnterBack: function () {
+                    section.setAttribute("data-scroll-scrub", "1");
+                },
+                onUpdate: function (self) {
+                    var p = Math.max(0, Math.min(1, self.progress));
+                    section.style.setProperty("--cm-cs-p", p.toFixed(4));
+                }
+            });
+        }
+
+        function setActive(index) {
+            activeIndex = ((index % total) + total) % total;
+            cards.forEach(function (card, i) {
+                var isAct = i === activeIndex;
+                card.classList.toggle("is-active", isAct);
+                card.setAttribute("aria-expanded", isAct ? "true" : "false");
+            });
+        }
+
+        function stopAutoplay() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            if (!autoplayEnabled || isHovered || total <= 1) return;
+            timer = setInterval(function () {
+                setActive(activeIndex + 1);
+            }, autoplaySpeed);
+        }
+
+        cards.forEach(function (card, idx) {
+            card.addEventListener("mouseenter", function () {
+                if (section.hasAttribute("data-scroll-scrub")) return;
+                isHovered = true;
+                stopAutoplay();
+                setActive(idx);
+            });
+
+            card.addEventListener("focusin", function () {
+                if (section.hasAttribute("data-scroll-scrub")) return;
+                isHovered = true;
+                stopAutoplay();
+                setActive(idx);
+            });
+
+            card.addEventListener("click", function (e) {
+                if (e.target.closest("a.cm-cs-btn")) return;
+                if (activeIndex !== idx) {
+                    setActive(idx);
+                    stopAutoplay();
+                    if (!isHovered) {
+                        startAutoplay();
+                    }
+                }
+            });
+        });
+
+        section.addEventListener("mouseleave", function () {
+            isHovered = false;
+            startAutoplay();
+        });
+
+        section.addEventListener("focusout", function (e) {
+            if (!section.contains(e.relatedTarget)) {
+                isHovered = false;
+                startAutoplay();
+            }
+        });
+
+        setActive(activeIndex);
+        startAutoplay();
+    }
+
+    function initAll() {
+        var sections = document.querySelectorAll(".cm-cs-section");
+        sections.forEach(initCaseStudyAccordion);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAll);
+    } else {
+        initAll();
+    }
+
+    if (window.elementorFrontend && window.elementorFrontend.hooks) {
+        window.elementorFrontend.hooks.addAction("frontend/element_ready/cm_case_studies.default", function ($scope) {
+            var root = $scope && $scope[0] ? $scope[0] : null;
+            var section = root ? root.querySelector(".cm-cs-section") : null;
+            if (section) {
+                section.dataset.cmCsInit = "0";
+                initCaseStudyAccordion(section);
+            } else {
+                setTimeout(initAll, 120);
+            }
+        });
+
+        window.elementorFrontend.hooks.addAction("frontend/element_ready/shortcode.default", function () {
+            setTimeout(initAll, 120);
+        });
+    }
+})();

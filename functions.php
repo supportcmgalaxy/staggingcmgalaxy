@@ -7740,6 +7740,50 @@ function cmg_import_articles_handler( WP_REST_Request $request ) {
 /* ==========================================================================
    CMGALAXY DOCS MODULE & API AUTH INITIALIZATION
    ========================================================================== */
+if ( ! function_exists( 'cmg_register_gsap_scripts' ) ) {
+    /**
+     * Register local GSAP, ScrollTrigger, and unified section scripts once.
+     */
+    function cmg_register_gsap_scripts() {
+        $dir = get_template_directory();
+        $uri = get_template_directory_uri();
+
+        $gsap_path = $dir . '/assets/js/vendor/gsap.min.js';
+        $st_path   = $dir . '/assets/js/vendor/ScrollTrigger.min.js';
+        $main_path = $dir . '/assets/js/cm-gsap-sections.js';
+
+        if ( ! wp_script_is( 'gsap', 'registered' ) ) {
+            wp_register_script(
+                'gsap',
+                $uri . '/assets/js/vendor/gsap.min.js',
+                array(),
+                file_exists( $gsap_path ) ? filemtime( $gsap_path ) : '3.12.5',
+                true
+            );
+        }
+
+        if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
+            wp_register_script(
+                'gsap-scrolltrigger',
+                $uri . '/assets/js/vendor/ScrollTrigger.min.js',
+                array( 'gsap' ),
+                file_exists( $st_path ) ? filemtime( $st_path ) : '3.12.5',
+                true
+            );
+        }
+
+        if ( ! wp_script_is( 'cm-gsap-sections', 'registered' ) ) {
+            wp_register_script(
+                'cm-gsap-sections',
+                $uri . '/assets/js/cm-gsap-sections.js',
+                array( 'gsap', 'gsap-scrolltrigger' ),
+                file_exists( $main_path ) ? filemtime( $main_path ) : '1.0.0',
+                true
+            );
+        }
+    }
+}
+
 require_once get_template_directory() . '/includes/docs-module.php';
 require_once get_template_directory() . '/includes/cmgalaxy-api-auth.php';
 require_once get_template_directory() . '/includes/integrations-hero.php';

@@ -38,7 +38,7 @@ class CMG_Case_Study_Accordion_Widget extends Widget_Base {
     }
 
     public function get_script_depends() {
-        return array( 'cmg-case-study-accordion' );
+        return array( 'cm-gsap-sections' );
     }
 
     protected function register_controls() {

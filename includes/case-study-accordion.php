@@ -131,19 +131,11 @@ function cmg_cs_register_assets() {
     $css_url  = get_template_directory_uri() . '/css/case-study-accordion.css';
     $css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0';
 
-    $js_path  = get_template_directory() . '/assets/js/case-study-accordion.js';
-    $js_url   = get_template_directory_uri() . '/assets/js/case-study-accordion.js';
-    $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
-
-    if ( ! wp_script_is( 'gsap', 'registered' ) ) {
-        wp_register_script( 'gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', array(), '3.12.5', true );
-    }
-    if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
-        wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', array( 'gsap' ), '3.12.5', true );
+    if ( function_exists( 'cmg_register_gsap_scripts' ) ) {
+        cmg_register_gsap_scripts();
     }
 
     wp_register_style( 'cmg-case-study-accordion', $css_url, array(), $css_ver );
-    wp_register_script( 'cmg-case-study-accordion', $js_url, array( 'gsap', 'gsap-scrolltrigger' ), $js_ver, true );
 
     if ( is_singular() ) {
         global $post;
@@ -152,7 +144,7 @@ function cmg_cs_register_assets() {
             has_shortcode( $post->post_content, 'case_study_accordion' )
         ) ) {
             wp_enqueue_style( 'cmg-case-study-accordion' );
-            wp_enqueue_script( 'cmg-case-study-accordion' );
+            wp_enqueue_script( 'cm-gsap-sections' );
         }
     }
 }
@@ -166,12 +158,12 @@ function cmg_cs_elementor_preview_assets() {
     $css_url  = get_template_directory_uri() . '/css/case-study-accordion.css';
     $css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0';
 
-    $js_path  = get_template_directory() . '/assets/js/case-study-accordion.js';
-    $js_url   = get_template_directory_uri() . '/assets/js/case-study-accordion.js';
-    $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
+    if ( function_exists( 'cmg_register_gsap_scripts' ) ) {
+        cmg_register_gsap_scripts();
+    }
 
     wp_enqueue_style( 'cmg-case-study-accordion', $css_url, array(), $css_ver );
-    wp_enqueue_script( 'cmg-case-study-accordion', $js_url, array(), $js_ver, true );
+    wp_enqueue_script( 'cm-gsap-sections' );
 }
 add_action( 'elementor/preview/enqueue_styles', 'cmg_cs_elementor_preview_assets', 20 );
 add_action( 'elementor/preview/enqueue_scripts', 'cmg_cs_elementor_preview_assets', 20 );
@@ -239,19 +231,19 @@ function cmg_cs_render_accordion_markup( $config ) {
     $css_url  = get_template_directory_uri() . '/css/case-study-accordion.css';
     $css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : '1.0.0';
 
-    $js_path  = get_template_directory() . '/assets/js/case-study-accordion.js';
-    $js_url   = get_template_directory_uri() . '/assets/js/case-study-accordion.js';
+    $js_path  = get_template_directory() . '/assets/js/cm-gsap-sections.js';
+    $js_url   = get_template_directory_uri() . '/assets/js/cm-gsap-sections.js';
     $js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : '1.0.0';
 
     if ( ! wp_style_is( 'cmg-case-study-accordion', 'registered' ) ) {
         wp_register_style( 'cmg-case-study-accordion', $css_url, array(), $css_ver );
     }
-    if ( ! wp_script_is( 'cmg-case-study-accordion', 'registered' ) ) {
-        wp_register_script( 'cmg-case-study-accordion', $js_url, array(), $js_ver, true );
+    if ( function_exists( 'cmg_register_gsap_scripts' ) ) {
+        cmg_register_gsap_scripts();
     }
 
     wp_enqueue_style( 'cmg-case-study-accordion' );
-    wp_enqueue_script( 'cmg-case-study-accordion' );
+    wp_enqueue_script( 'cm-gsap-sections' );
 
     $cards = isset( $config['cards'] ) && is_array( $config['cards'] ) ? $config['cards'] : array();
     if ( empty( $cards ) ) {
@@ -303,7 +295,7 @@ function cmg_cs_render_accordion_markup( $config ) {
         if ( ! wp_style_is( 'cmg-case-study-accordion', 'done' ) ) {
             echo '<link rel="stylesheet" href="' . esc_url( add_query_arg( 'ver', $css_ver, $css_url ) ) . '" />';
         }
-        if ( ! wp_script_is( 'cmg-case-study-accordion', 'done' ) ) {
+        if ( ! wp_script_is( 'cm-gsap-sections', 'done' ) ) {
             echo '<script src="' . esc_url( add_query_arg( 'ver', $js_ver, $js_url ) ) . '" defer></script>';
         }
         $printed_inline_assets = true;
