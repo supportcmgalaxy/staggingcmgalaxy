@@ -51,6 +51,10 @@ function cmg_insights_cta_shortcode( $atts ) {
 	$image_url  = trim( (string) $atts['image'] );
 	$has_image  = ( '' !== $image_url && false === strpos( $image_url, 'YOUR_' ) && filter_var( $image_url, FILTER_VALIDATE_URL ) );
 
+	if ( function_exists( 'cmg_se_enqueue_scripts' ) ) {
+		cmg_se_enqueue_scripts();
+	}
+
 	ob_start();
 	?>
 	<style>
@@ -58,6 +62,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			width: 100%;
 			padding: 72px 24px 88px;
 			box-sizing: border-box;
+			overflow-x: clip;
 			background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 38%, #e4f0ff 72%, #ffffff 100%);
 			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 		}
@@ -178,7 +183,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 		.cmg-ic-cta-inner {
 			position: relative;
 			z-index: 2;
-			max-width: 680px;
+			max-width: 820px;
 			margin: 0 auto;
 		}
 		.cmg-ic-cta-box h2 {
@@ -306,7 +311,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 				<?php endif; ?>
 			</div>
 
-			<div class="cmg-ic-cta-box">
+			<div class="cmg-ic-cta-box cmg-scroll-expand">
 				<div class="cmg-ic-cta-inner">
 					<h2><?php echo esc_html( $atts['cta_heading'] ); ?></h2>
 					<p><?php echo esc_html( $atts['cta_subtitle'] ); ?></p>
