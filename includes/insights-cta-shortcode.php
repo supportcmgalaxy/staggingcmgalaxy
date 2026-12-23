@@ -1,7 +1,7 @@
 <?php
 /**
  * CMGalaxy Insights + AI CTA Section Shortcode: [cmg_insights_cta]
- * Pure Tailwind CSS + WordPress latest blog posts query.
+ * Self-contained responsive layout + WordPress latest blog posts query.
  *
  * @package HelloElementor
  */
@@ -48,97 +48,300 @@ function cmg_insights_cta_shortcode( $atts ) {
 	}
 
 	$blog_query = new WP_Query( $query_args );
+	$image_url  = trim( (string) $atts['image'] );
+	$has_image  = ( '' !== $image_url && false === strpos( $image_url, 'YOUR_' ) && filter_var( $image_url, FILTER_VALIDATE_URL ) );
 
 	ob_start();
 	?>
-	<section class="w-full py-16 md:py-24 px-4 md:px-8" style="background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 38%, #e4f0ff 72%, #ffffff 100%);">
-		<div class="max-w-6xl mx-auto">
-			<!-- Insights Header -->
-			<div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-				<h2 class="text-3xl md:text-5xl font-medium text-slate-900 tracking-tight mb-4">
-					<?php echo esc_html( $atts['heading'] ); ?>
-				</h2>
-				<p class="text-sm md:text-base text-slate-600 leading-relaxed mb-5">
-					<?php echo esc_html( $atts['subtitle'] ); ?>
-				</p>
-				<a href="<?php echo esc_url( $atts['blog_url'] ); ?>"
-				   class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 no-underline hover:text-blue-600 transition-colors">
+	<style>
+		.cmg-ic-section {
+			width: 100%;
+			padding: 72px 24px 88px;
+			box-sizing: border-box;
+			background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 38%, #e4f0ff 72%, #ffffff 100%);
+			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		}
+		.cmg-ic-container {
+			max-width: 1140px;
+			margin: 0 auto;
+			box-sizing: border-box;
+		}
+		.cmg-ic-header {
+			text-align: center;
+			max-width: 660px;
+			margin: 0 auto 44px;
+		}
+		.cmg-ic-header h2 {
+			font-size: clamp(30px, 4vw, 44px);
+			font-weight: 500;
+			line-height: 1.18;
+			letter-spacing: -0.02em;
+			color: #0f172a;
+			margin: 0 0 14px;
+		}
+		.cmg-ic-header p {
+			font-size: 15px;
+			line-height: 1.6;
+			color: #475569;
+			margin: 0 auto 20px;
+			max-width: 520px;
+		}
+		.cmg-ic-all-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 14px;
+			font-weight: 500;
+			color: #0f172a !important;
+			text-decoration: none !important;
+		}
+		.cmg-ic-all-link:hover {
+			color: #2563eb !important;
+		}
+		.cmg-ic-grid {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 22px;
+			margin-bottom: 48px;
+		}
+		.cmg-ic-card {
+			position: relative;
+			background: #ffffff;
+			border-radius: 18px;
+			padding: 26px 26px 28px;
+			min-height: 225px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			text-decoration: none !important;
+			border: 1px solid rgba(226, 232, 240, 0.85);
+			box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+			box-sizing: border-box;
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+		.cmg-ic-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+		}
+		.cmg-ic-card-type {
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: #475569;
+		}
+		.cmg-ic-card-date {
+			font-size: 11px;
+			font-weight: 400;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: #94a3b8;
+			margin-top: 4px;
+		}
+		.cmg-ic-card-title {
+			font-size: 18px;
+			font-weight: 500;
+			line-height: 1.4;
+			color: #0f172a;
+			margin: 36px 0 0;
+			padding-right: 36px;
+		}
+		.cmg-ic-card-arrow {
+			position: absolute;
+			right: 16px;
+			bottom: 16px;
+			width: 36px;
+			height: 36px;
+			border-radius: 9999px;
+			background: #3b82f6;
+			color: #ffffff;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 15px;
+			opacity: 0;
+			transition: opacity 0.2s ease;
+			box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+		}
+		.cmg-ic-card:hover .cmg-ic-card-arrow {
+			opacity: 1;
+		}
+		.cmg-ic-cta-box {
+			position: relative;
+			border-radius: 24px;
+			overflow: hidden;
+			padding: 64px 32px <?php echo $has_image ? '0px' : '64px'; ?>;
+			text-align: center;
+			background: radial-gradient(80% 90% at 50% 105%, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.35) 35%, rgba(15, 23, 42, 0.96) 72%), linear-gradient(180deg, #1b1f2a 0%, #111827 100%);
+		}
+		.cmg-ic-cta-inner {
+			position: relative;
+			z-index: 2;
+			max-width: 680px;
+			margin: 0 auto;
+		}
+		.cmg-ic-cta-box h2 {
+			font-size: clamp(28px, 4vw, 44px);
+			font-weight: 500;
+			line-height: 1.18;
+			letter-spacing: -0.02em;
+			color: #ffffff !important;
+			margin: 0 0 12px;
+		}
+		.cmg-ic-cta-box p {
+			font-size: 15px;
+			line-height: 1.55;
+			color: #cbd5e1 !important;
+			margin: 0 0 28px;
+		}
+		.cmg-ic-cta-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 12px;
+			margin-bottom: 22px;
+		}
+		.cmg-ic-btn-primary {
+			display: inline-block;
+			padding: 12px 26px;
+			border-radius: 9999px;
+			background: #ffffff !important;
+			color: #0f172a !important;
+			font-size: 14px;
+			font-weight: 500;
+			text-decoration: none !important;
+			transition: background 0.2s ease;
+		}
+		.cmg-ic-btn-primary:hover {
+			background: #f1f5f9 !important;
+		}
+		.cmg-ic-btn-secondary {
+			display: inline-block;
+			padding: 12px 26px;
+			border-radius: 9999px;
+			background: transparent !important;
+			color: #ffffff !important;
+			border: 1px solid rgba(255, 255, 255, 0.45);
+			font-size: 14px;
+			font-weight: 500;
+			text-decoration: none !important;
+			transition: background 0.2s ease;
+		}
+		.cmg-ic-btn-secondary:hover {
+			background: rgba(255, 255, 255, 0.1) !important;
+		}
+		.cmg-ic-cta-checks {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 20px;
+			font-size: 12px;
+			color: #e2e8f0 !important;
+			margin-bottom: <?php echo $has_image ? '36px' : '0px'; ?>;
+		}
+		.cmg-ic-check-item {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			color: #e2e8f0 !important;
+		}
+		.cmg-ic-check-dot {
+			width: 16px;
+			height: 16px;
+			border-radius: 9999px;
+			background: rgba(255, 255, 255, 0.18);
+			color: #ffffff;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 10px;
+		}
+		.cmg-ic-cta-img-wrap {
+			position: relative;
+			z-index: 2;
+			max-width: 920px;
+			margin: 0 auto;
+		}
+		.cmg-ic-cta-img-wrap img {
+			width: 100%;
+			height: auto;
+			border-radius: 16px 16px 0 0;
+			display: block;
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+		}
+		@media (max-width: 900px) {
+			.cmg-ic-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+
+	<section class="cmg-ic-section">
+		<div class="cmg-ic-container">
+			<div class="cmg-ic-header">
+				<h2><?php echo esc_html( $atts['heading'] ); ?></h2>
+				<p><?php echo esc_html( $atts['subtitle'] ); ?></p>
+				<a href="<?php echo esc_url( $atts['blog_url'] ); ?>" class="cmg-ic-all-link">
 					<span><?php echo esc_html( $atts['blog_link_text'] ); ?></span>
 					<span aria-hidden="true">&#8599;</span>
 				</a>
 			</div>
 
-			<!-- 3-Column Blog Cards -->
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 mb-10 md:mb-14">
+			<div class="cmg-ic-grid">
 				<?php if ( $blog_query->have_posts() ) : ?>
 					<?php while ( $blog_query->have_posts() ) : $blog_query->the_post(); ?>
-						<a href="<?php the_permalink(); ?>"
-						   class="group relative bg-white rounded-2xl p-6 md:p-7 min-h-[220px] flex flex-col justify-between no-underline border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300">
+						<a href="<?php the_permalink(); ?>" class="cmg-ic-card">
 							<div>
-								<div class="text-xs font-semibold tracking-wider uppercase text-slate-500">BLOG</div>
-								<div class="text-xs text-slate-400 uppercase mt-1">
-									<?php echo esc_html( strtoupper( get_the_date( 'F j, Y' ) ) ); ?>
-								</div>
+								<div class="cmg-ic-card-type">BLOG</div>
+								<div class="cmg-ic-card-date"><?php echo esc_html( strtoupper( get_the_date( 'F j, Y' ) ) ); ?></div>
 							</div>
-							<h3 class="text-base md:text-lg font-medium text-slate-900 leading-snug mt-10 mb-0 pr-8">
-								<?php the_title(); ?>
-							</h3>
-							<span class="w-9 h-9 rounded-full bg-blue-500 text-white flex items-center justify-center absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-sm"
-								  aria-hidden="true">&#8599;</span>
+							<h3 class="cmg-ic-card-title"><?php the_title(); ?></h3>
+							<span class="cmg-ic-card-arrow" aria-hidden="true">&#8599;</span>
 						</a>
 					<?php endwhile; ?>
 					<?php wp_reset_postdata(); ?>
 				<?php endif; ?>
 			</div>
 
-			<!-- Dark AI CTA Banner -->
-			<div class="relative rounded-3xl overflow-hidden pt-12 md:pt-16 px-6 md:px-12 pb-0 text-center"
-				 style="background: radial-gradient(80% 90% at 50% 105%, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.35) 35%, rgba(15, 23, 42, 0.96) 72%), linear-gradient(180deg, #1b1f2a 0%, #111827 100%);">
-				<div class="relative z-10 max-w-2xl mx-auto">
-					<h2 class="text-3xl md:text-5xl font-medium text-white tracking-tight mb-3">
-						<?php echo esc_html( $atts['cta_heading'] ); ?>
-					</h2>
-					<p class="text-sm md:text-base text-slate-300 leading-relaxed mb-7">
-						<?php echo esc_html( $atts['cta_subtitle'] ); ?>
-					</p>
+			<div class="cmg-ic-cta-box">
+				<div class="cmg-ic-cta-inner">
+					<h2><?php echo esc_html( $atts['cta_heading'] ); ?></h2>
+					<p><?php echo esc_html( $atts['cta_subtitle'] ); ?></p>
 
-					<div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+					<div class="cmg-ic-cta-actions">
 						<?php if ( ! empty( $atts['primary_text'] ) ) : ?>
-							<a href="<?php echo esc_url( $atts['primary_url'] ); ?>"
-							   class="px-6 py-3 rounded-full bg-white text-slate-900 text-sm font-medium no-underline hover:bg-slate-100 transition-colors">
+							<a href="<?php echo esc_url( $atts['primary_url'] ); ?>" class="cmg-ic-btn-primary">
 								<?php echo esc_html( $atts['primary_text'] ); ?>
 							</a>
 						<?php endif; ?>
 						<?php if ( ! empty( $atts['secondary_text'] ) ) : ?>
-							<a href="<?php echo esc_url( $atts['secondary_url'] ); ?>"
-							   class="px-6 py-3 rounded-full text-white text-sm font-medium no-underline hover:bg-white/10 transition-colors"
-							   style="border: 1px solid rgba(255, 255, 255, 0.45);">
+							<a href="<?php echo esc_url( $atts['secondary_url'] ); ?>" class="cmg-ic-btn-secondary">
 								<?php echo esc_html( $atts['secondary_text'] ); ?>
 							</a>
 						<?php endif; ?>
 					</div>
 
-					<div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-300 mb-8 md:mb-10">
-						<span class="inline-flex items-center gap-1.5">
-							<span class="w-4 h-4 rounded-full bg-white/20 text-white inline-flex items-center justify-center text-[10px]">&#10003;</span>
+					<div class="cmg-ic-cta-checks">
+						<span class="cmg-ic-check-item">
+							<span class="cmg-ic-check-dot">&#10003;</span>
 							Free marketing audit
 						</span>
-						<span class="inline-flex items-center gap-1.5">
-							<span class="w-4 h-4 rounded-full bg-white/20 text-white inline-flex items-center justify-center text-[10px]">&#10003;</span>
+						<span class="cmg-ic-check-item">
+							<span class="cmg-ic-check-dot">&#10003;</span>
 							No credit card required
 						</span>
-						<span class="inline-flex items-center gap-1.5">
-							<span class="w-4 h-4 rounded-full bg-white/20 text-white inline-flex items-center justify-center text-[10px]">&#10003;</span>
+						<span class="cmg-ic-check-item">
+							<span class="cmg-ic-check-dot">&#10003;</span>
 							Secure data connections
 						</span>
 					</div>
 				</div>
 
-				<?php if ( ! empty( $atts['image'] ) ) : ?>
-					<div class="relative z-10 max-w-4xl mx-auto">
-						<img src="<?php echo esc_url( $atts['image'] ); ?>"
-							 alt="<?php echo esc_attr( $atts['cta_heading'] ); ?>"
-							 class="w-full h-auto rounded-t-2xl shadow-2xl block mx-auto" />
+				<?php if ( $has_image ) : ?>
+					<div class="cmg-ic-cta-img-wrap">
+						<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $atts['cta_heading'] ); ?>" />
 					</div>
 				<?php endif; ?>
 			</div>
