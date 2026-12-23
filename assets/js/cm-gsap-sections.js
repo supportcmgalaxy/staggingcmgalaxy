@@ -857,8 +857,6 @@ if (!window.__cmGsapSectionsLoaded) {
             wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
             wrapper.style.alignItems = "center";
-            wrapper.style.height = "100vh";
-            wrapper.style.minHeight = "100vh";
             wrapper.style.overflow = "hidden";
             wrapper.style.boxSizing = "border-box";
 
@@ -898,7 +896,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!changed && measuredMaxH > 0) return;
 
                 measuredMaxH = nextMax;
-                entryOffset = Math.max(window.innerHeight, measuredMaxH + 120);
+                entryOffset = Math.min(220, Math.round(measuredMaxH * 0.35));
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -927,9 +925,9 @@ if (!window.__cmGsapSectionsLoaded) {
 
             cards.forEach(function (card, i) {
                 if (i === 0) {
-                    gsap.set(card, { y: 0, scale: 1, autoAlpha: 1 });
+                    gsap.set(card, { y: 0, scale: 1, opacity: 1, visibility: "visible" });
                 } else {
-                    gsap.set(card, { y: entryOffset, scale: 1, autoAlpha: 0 });
+                    gsap.set(card, { y: entryOffset, scale: 1, opacity: 0, visibility: "visible" });
                 }
             });
 
@@ -951,7 +949,7 @@ if (!window.__cmGsapSectionsLoaded) {
                     { y: 0, scale: 1, duration: 1 },
                     stepStart
                 );
-                tl.fromTo(cards[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: "none" }, stepStart);
+                tl.fromTo(cards[i], { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, stepStart);
                 for (var p = 0; p < i; p++) {
                     var depth = i - p;
                     tl.to(
@@ -966,7 +964,7 @@ if (!window.__cmGsapSectionsLoaded) {
                     tl.to(
                         cards[p],
                         {
-                            autoAlpha: 0,
+                            opacity: 0,
                             duration: 0.3,
                             ease: "power1.out"
                         },
