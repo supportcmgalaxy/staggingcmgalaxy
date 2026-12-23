@@ -852,6 +852,7 @@ if (!window.__cmGsapSectionsLoaded) {
         if (window.innerWidth > 767 && cards.length > 1 && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
 
+            wrapper.classList.add("cm-sc-gsap-pinned");
             wrapper.style.display = "flex";
             wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
@@ -950,19 +951,26 @@ if (!window.__cmGsapSectionsLoaded) {
                     { y: 0, scale: 1, duration: 1 },
                     stepStart
                 );
-                tl.fromTo(cards[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: "power1.out" }, stepStart);
+                tl.fromTo(cards[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: "none" }, stepStart);
                 for (var p = 0; p < i; p++) {
                     var depth = i - p;
                     tl.to(
                         cards[p],
                         {
-                            y: -(depth * 24),
-                            scale: Math.max(0.92, 1 - depth * 0.03),
-                            autoAlpha: 0,
-                            duration: 0.45,
-                            ease: "power1.out"
+                            y: -(depth * 18),
+                            scale: Math.max(0.94, 1 - depth * 0.025),
+                            duration: 1
                         },
                         stepStart
+                    );
+                    tl.to(
+                        cards[p],
+                        {
+                            autoAlpha: 0,
+                            duration: 0.3,
+                            ease: "power1.out"
+                        },
+                        stepStart + 0.65
                     );
                 }
                 tl.addLabel("sc-" + i, i);
