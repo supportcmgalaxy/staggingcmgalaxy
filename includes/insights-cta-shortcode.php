@@ -282,6 +282,11 @@ function cmg_insights_cta_shortcode( $atts ) {
 				grid-template-columns: 1fr;
 			}
 		}
+		@media (max-width: 767px) {
+			.cmg-ic-section {
+				padding: 0;
+			}
+		}
 	</style>
 
 	<section class="cmg-ic-section">
