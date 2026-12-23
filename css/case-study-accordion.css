@@ -20,6 +20,18 @@
     background: transparent;
 }
 
+@media (min-width: 768px) {
+    .pin-spacer:has(> .cm-cs-section) {
+        margin-bottom: calc(-1 * max(0px, (100vh - 480px) / 2)) !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .pin-spacer:has(> .cm-cs-section) {
+        margin-bottom: calc(-1 * max(0px, (100vh - 430px) / 2)) !important;
+    }
+}
+
 .cm-cs-track {
     position: relative;
     display: flex;
