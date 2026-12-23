@@ -62,8 +62,9 @@ function cmg_insights_cta_shortcode( $atts ) {
 			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 		}
 		.cmg-ic-container {
-			max-width: 1140px;
+			/* max-width: 1140px; */
 			margin: 0 auto;
+			padding: 0 6%;
 			box-sizing: border-box;
 		}
 		.cmg-ic-header {
@@ -109,7 +110,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			background: #ffffff;
 			border-radius: 18px;
 			padding: 26px 26px 28px;
-			min-height: 225px;
+			min-height: 289px;
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
