@@ -15,7 +15,7 @@
     isolation: isolate;
     width: 100%;
     background: transparent;
-    padding: 28px 0 48px;
+    padding: 28px 0 16px;
     box-sizing: border-box;
     overflow: visible;
 }
@@ -23,6 +23,7 @@
 .pin-spacer:has(> .cm-cc-section) {
     width: 100% !important;
     max-width: 100% !important;
+    margin-bottom: -64px !important;
 }
 
 .cm-cc-viewport {
