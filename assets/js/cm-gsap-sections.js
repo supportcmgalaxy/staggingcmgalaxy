@@ -870,7 +870,7 @@ if (!window.__cmGsapSectionsLoaded) {
             stage.style.flex = "1 1 0%";
             stage.style.minWidth = "0";
             stage.style.position = "relative";
-            stage.style.overflow = "visible";
+            stage.style.overflow = "hidden";
             stage.style.gap = "0px";
             stage.style.paddingBottom = "0px";
 
@@ -896,7 +896,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!changed && measuredMaxH > 0) return;
 
                 measuredMaxH = nextMax;
-                entryOffset = Math.min(220, Math.round(measuredMaxH * 0.35));
+                entryOffset = 80;
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -943,34 +943,26 @@ if (!window.__cmGsapSectionsLoaded) {
             tl.addLabel("sc-0", 0);
             for (var i = 1; i < cards.length; i++) {
                 var stepStart = i - 1;
-                tl.fromTo(
-                    cards[i],
-                    { y: function () { return entryOffset; }, scale: 1 },
-                    { y: 0, scale: 1, duration: 1 },
-                    stepStart
-                );
-                tl.fromTo(cards[i], { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, stepStart);
                 for (var p = 0; p < i; p++) {
                     var depth = i - p;
                     tl.to(
                         cards[p],
                         {
-                            y: -(depth * 18),
-                            scale: Math.max(0.94, 1 - depth * 0.025),
-                            duration: 1
+                            y: -(depth * 20),
+                            scale: Math.max(0.95, 1 - depth * 0.025),
+                            opacity: 0,
+                            duration: 0.35,
+                            ease: "power1.out"
                         },
                         stepStart
                     );
-                    tl.to(
-                        cards[p],
-                        {
-                            opacity: 0,
-                            duration: 0.3,
-                            ease: "power1.out"
-                        },
-                        stepStart + 0.65
-                    );
                 }
+                tl.fromTo(
+                    cards[i],
+                    { y: function () { return entryOffset; }, scale: 1, opacity: 0 },
+                    { y: 0, scale: 1, opacity: 1, duration: 0.65, ease: "power2.out" },
+                    stepStart + 0.15
+                );
                 tl.addLabel("sc-" + i, i);
             }
             tl.to({}, { duration: 0.25 });
