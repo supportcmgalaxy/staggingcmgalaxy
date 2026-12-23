@@ -189,7 +189,25 @@
     }
 
     function initAll() {
-        document.querySelectorAll(".cm-rc-section").forEach(initResultsChart);
+        var sections = document.querySelectorAll(".cm-rc-section");
+        if (!sections.length) return;
+
+        if ("IntersectionObserver" in window) {
+            var lazyObs = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        initResultsChart(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: "200px 0px" });
+
+            sections.forEach(function (sec) {
+                lazyObs.observe(sec);
+            });
+        } else {
+            sections.forEach(initResultsChart);
+        }
     }
 
     if (document.readyState === "loading") {
