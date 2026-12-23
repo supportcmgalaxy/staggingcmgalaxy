@@ -89,6 +89,25 @@ if (!window.__cmGsapSectionsLoaded) {
                 wrapper.id = "smooth-wrapper";
                 content = document.createElement("div");
                 content.id = "smooth-content";
+
+                var headerOffset = 0;
+                children.forEach(function (el) {
+                    if (el !== wrapper && el.id !== "wpadminbar" && isFixedOrNonContentChild(el)) {
+                        var tag = el.tagName;
+                        if (tag !== "SCRIPT" && tag !== "STYLE" && tag !== "LINK" && tag !== "NOSCRIPT" && tag !== "TEMPLATE") {
+                            try {
+                                var cs = window.getComputedStyle(el);
+                                if (cs.position !== "fixed" && cs.position !== "absolute") {
+                                    headerOffset += Math.round(el.getBoundingClientRect().height || 0);
+                                }
+                            } catch (e) { }
+                        }
+                    }
+                });
+                if (headerOffset > 0) {
+                    content.style.paddingTop = headerOffset + "px";
+                }
+
                 wrapper.appendChild(content);
 
                 body.insertBefore(wrapper, moveTargets[0]);
