@@ -217,9 +217,18 @@ function cmg_insights_cta_shortcode( $atts ) {
 		.cmg-ic-cta-box {
 			position: relative;
 			border-radius: 24px;
-			overflow: hidden;
 			padding: 64px 32px <?php echo $has_image ? '0px' : '64px'; ?>;
 			text-align: center;
+			background: transparent;
+		}
+		.cmg-ic-cta-bg {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+			border-radius: 24px;
+			pointer-events: none;
+			will-change: transform;
+			transform: translateZ(0);
 			background: radial-gradient(80% 90% at 50% 105%, rgba(56, 189, 248, 0.55) 0%, rgba(59, 130, 246, 0.35) 35%, rgba(15, 23, 42, 0.96) 72%), linear-gradient(180deg, #1b1f2a 0%, #111827 100%);
 		}
 		.cmg-ic-cta-inner {
@@ -361,6 +370,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			</div>
 
 			<div class="cmg-ic-cta-box cmg-scroll-expand">
+				<div class="cmg-ic-cta-bg" aria-hidden="true"></div>
 				<div class="cmg-ic-cta-inner">
 					<h2><?php echo esc_html( $atts['cta_heading'] ); ?></h2>
 					<p><?php echo esc_html( $atts['cta_subtitle'] ); ?></p>

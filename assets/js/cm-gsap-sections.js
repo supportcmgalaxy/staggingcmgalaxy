@@ -1121,33 +1121,60 @@ window.addEventListener("load", function () {
 
             var rect = el.getBoundingClientRect();
             var winW = window.innerWidth || document.documentElement.clientWidth;
-            var computedRadius = window.getComputedStyle(el).borderRadius;
-            var startRadius = (computedRadius && computedRadius !== "0px") ? computedRadius : "24px";
+            var bgLayer = el.querySelector(".cmg-ic-cta-bg");
 
-            var insetX = (rect.width > 0 && rect.width < winW - 20)
-                ? Math.round((winW - rect.width) / 2)
-                : Math.round(winW * (winW <= 767 ? 0.04 : 0.07));
+            if (bgLayer) {
+                var targetScaleX = winW / Math.max(320, rect.width || winW);
+                gsap.fromTo(
+                    bgLayer,
+                    {
+                        scaleX: 1,
+                        transformOrigin: "center center"
+                    },
+                    {
+                        scaleX: targetScaleX,
+                        force3D: true,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 90%",
+                            end: "top 30%",
+                            scrub: 0.6,
+                            refreshPriority: -40,
+                            invalidateOnRefresh: true
+                        }
+                    }
+                );
+                return;
+            }
+
+            var startScale = (rect.width > 0 && rect.width < winW - 20)
+                ? Math.max(0.76, Math.min(0.96, rect.width / winW))
+                : (winW <= 767 ? 0.92 : 0.84);
 
             el.style.width = "100vw";
             el.style.maxWidth = "100vw";
             el.style.marginLeft = "calc(50% - 50vw)";
             el.style.marginRight = "calc(50% - 50vw)";
-            el.style.borderRadius = "0px";
-            el.style.willChange = "clip-path";
+            el.style.clipPath = "none";
+            el.style.willChange = "transform";
+            el.style.backfaceVisibility = "hidden";
 
             gsap.fromTo(
                 el,
                 {
-                    clipPath: "inset(0px " + insetX + "px round " + startRadius + ")"
+                    scale: startScale,
+                    transformOrigin: "center center"
                 },
                 {
-                    clipPath: "inset(0px 0px round 0px)",
+                    scale: 1,
+                    force3D: true,
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,
                         start: "top 90%",
                         end: "top 30%",
-                        scrub: 0.8,
+                        scrub: 0.6,
                         refreshPriority: -40,
                         invalidateOnRefresh: true
                     }
