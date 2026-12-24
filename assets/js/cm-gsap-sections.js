@@ -1708,50 +1708,71 @@ window.addEventListener("load", function () {
         var cue = section.querySelector(".scroll-cue");
         if (!stage || !field || !copy || !cue) return;
 
-        var outer = [
-            ["Analytics", "A", "#3158D9"], ["Campaigns", "C", "#0E9F9B"],
-            ["Reporting", "R", "#7D45D9"], ["Audience", "Au", "#EA638C"],
-            ["Commerce", "Co", "#E9A13B", "#25345B"], ["Automation", "At", "#2261AD"],
-            ["Data", "D", "#334155"], ["Insights", "I", "#24B3D1", "#142C43"]
-        ];
-        var inner = [
-            ["Email", "E", "#E65151"], ["Search", "S", "#4989F0"],
-            ["Social", "So", "#9174D6"], ["Cloud", "Cl", "#394766"],
-            ["CRM", "Cr", "#F39F63", "#20304C"], ["Conversion", "Cv", "#42B98B"],
-            ["Video", "V", "#D24D9B"], ["Ads", "Ad", "#F0CA58", "#20304C"]
-        ];
+        var existingNodes = Array.prototype.slice.call(field.querySelectorAll(".orbit-node"));
+        var rings;
 
-        var rings = [outer, inner].map(function (items, ring) {
-            return items.map(function (item, i) {
-                var name = item[0];
-                var abbr = item[1];
-                var fill = item[2];
-                var ink = item[3] || "#fff";
-                var image = item[4];
-
-                var node = document.createElement("div");
-                node.className = "orbit-node";
-                var tile = document.createElement("div");
-                tile.className = "orbit-tile";
-                tile.style.setProperty("--fill", fill);
-                tile.style.setProperty("--ink", ink);
-                if (image) {
-                    var img = document.createElement("img");
-                    img.src = image;
-                    img.alt = name || "";
-                    tile.appendChild(img);
-                } else {
-                    tile.textContent = abbr;
-                }
-                node.appendChild(tile);
-                field.appendChild(node);
-
-                return {
-                    node: node,
-                    angle: (i / items.length) * Math.PI * 2 + (ring === 0 ? -Math.PI * 0.37 : -Math.PI * 0.5)
-                };
+        if (existingNodes.length > 0) {
+            var outerNodes = existingNodes.filter(function (n) { return n.getAttribute("data-ring") !== "1"; });
+            var innerNodes = existingNodes.filter(function (n) { return n.getAttribute("data-ring") === "1"; });
+            if (!innerNodes.length) {
+                var half = Math.ceil(outerNodes.length / 2);
+                innerNodes = outerNodes.slice(half);
+                outerNodes = outerNodes.slice(0, half);
+            }
+            rings = [outerNodes, innerNodes].map(function (ringNodes, ring) {
+                return ringNodes.map(function (node, i) {
+                    return {
+                        node: node,
+                        angle: (i / ringNodes.length) * Math.PI * 2 + (ring === 0 ? -Math.PI * 0.37 : -Math.PI * 0.5)
+                    };
+                });
             });
-        });
+        } else {
+            var outer = [
+                ["Analytics", "A", "#3158D9"], ["Campaigns", "C", "#0E9F9B"],
+                ["Reporting", "R", "#7D45D9"], ["Audience", "Au", "#EA638C"],
+                ["Commerce", "Co", "#E9A13B", "#25345B"], ["Automation", "At", "#2261AD"],
+                ["Data", "D", "#334155"], ["Insights", "I", "#24B3D1", "#142C43"]
+            ];
+            var inner = [
+                ["Email", "E", "#E65151"], ["Search", "S", "#4989F0"],
+                ["Social", "So", "#9174D6"], ["Cloud", "Cl", "#394766"],
+                ["CRM", "Cr", "#F39F63", "#20304C"], ["Conversion", "Cv", "#42B98B"],
+                ["Video", "V", "#D24D9B"], ["Ads", "Ad", "#F0CA58", "#20304C"]
+            ];
+
+            rings = [outer, inner].map(function (items, ring) {
+                return items.map(function (item, i) {
+                    var name = item[0];
+                    var abbr = item[1];
+                    var fill = item[2];
+                    var ink = item[3] || "#fff";
+                    var image = item[4];
+
+                    var node = document.createElement("div");
+                    node.className = "orbit-node";
+                    var tile = document.createElement("div");
+                    tile.className = "orbit-tile";
+                    tile.style.setProperty("--fill", fill);
+                    tile.style.setProperty("--ink", ink);
+                    if (image) {
+                        var img = document.createElement("img");
+                        img.src = image;
+                        img.alt = name || "";
+                        tile.appendChild(img);
+                    } else {
+                        tile.textContent = abbr;
+                    }
+                    node.appendChild(tile);
+                    field.appendChild(node);
+
+                    return {
+                        node: node,
+                        angle: (i / items.length) * Math.PI * 2 + (ring === 0 ? -Math.PI * 0.37 : -Math.PI * 0.5)
+                    };
+                });
+            });
+        }
 
         var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
         var smooth = function (a, b, x) {
