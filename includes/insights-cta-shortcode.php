@@ -120,14 +120,14 @@ function cmg_insights_cta_shortcode( $atts ) {
 			flex-direction: column;
 			justify-content: space-between;
 			text-decoration: none !important;
-			border: 1px solid rgba(226, 232, 240, 0.85);
+			border: none;
 			box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 			box-sizing: border-box;
 			transition: transform 0.25s ease, box-shadow 0.25s ease;
 		}
 		.cmg-ic-card:hover {
 			transform: translateY(-3px);
-			box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+			box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
 		}
 		.cmg-ic-card-type {
 			font-size: 11px;
@@ -150,26 +150,55 @@ function cmg_insights_cta_shortcode( $atts ) {
 			line-height: 1.4;
 			color: #0f172a;
 			margin: 36px 0 0;
-			padding-right: 36px;
+			padding-right: 64px;
+		}
+		.cmg-ic-card-notch {
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			width: 66px;
+			height: 66px;
+			background: #e9f2ff;
+			border-top-left-radius: 26px;
+			display: flex;
+			align-items: flex-end;
+			justify-content: flex-end;
+			padding: 6px;
+			box-sizing: border-box;
+			opacity: 0;
+			pointer-events: none;
+			transition: opacity 0.22s ease;
+		}
+		.cmg-ic-card-notch::before,
+		.cmg-ic-card-notch::after {
+			content: "";
+			position: absolute;
+			width: 18px;
+			height: 18px;
+			background: radial-gradient(circle at 0 0, transparent 18px, #e9f2ff 18.5px);
+			pointer-events: none;
+		}
+		.cmg-ic-card-notch::before {
+			left: -18px;
+			bottom: 0;
+		}
+		.cmg-ic-card-notch::after {
+			right: 0;
+			top: -18px;
 		}
 		.cmg-ic-card-arrow {
-			position: absolute;
-			right: 16px;
-			bottom: 16px;
-			width: 36px;
-			height: 36px;
+			width: 46px;
+			height: 46px;
 			border-radius: 9999px;
-			background: #3b82f6;
+			background: #1682ff;
 			color: #ffffff;
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			font-size: 15px;
-			opacity: 0;
-			transition: opacity 0.2s ease;
-			box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+			font-size: 17px;
+			box-shadow: 0 4px 12px rgba(22, 130, 255, 0.3);
 		}
-		.cmg-ic-card:hover .cmg-ic-card-arrow {
+		.cmg-ic-card:hover .cmg-ic-card-notch {
 			opacity: 1;
 		}
 		.cmg-ic-cta-box {
@@ -309,7 +338,9 @@ function cmg_insights_cta_shortcode( $atts ) {
 								<div class="cmg-ic-card-date"><?php echo esc_html( strtoupper( get_the_date( 'F j, Y' ) ) ); ?></div>
 							</div>
 							<h3 class="cmg-ic-card-title"><?php the_title(); ?></h3>
-							<span class="cmg-ic-card-arrow" aria-hidden="true">&#8599;</span>
+							<span class="cmg-ic-card-notch" aria-hidden="true">
+								<span class="cmg-ic-card-arrow">&#8599;</span>
+							</span>
 						</a>
 					<?php endwhile; ?>
 					<?php wp_reset_postdata(); ?>
