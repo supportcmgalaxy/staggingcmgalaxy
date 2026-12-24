@@ -1781,7 +1781,7 @@ window.addEventListener("load", function () {
         };
         var mix = function (a, b, t) { return a + (b - a) * t; };
 
-        var state = { progress: 0 };
+        var state = { entrance: 0, progress: 0 };
         var w = stage.clientWidth || window.innerWidth;
         var h = stage.clientHeight || window.innerHeight;
         var resize = function () {
@@ -1794,11 +1794,12 @@ window.addEventListener("load", function () {
         var startTime = performance.now();
 
         function render(seconds) {
+            var e = state.entrance;
             var p = state.progress;
             var mobile = w < 600;
             var base = Math.min(w, h);
-            var entrance = 0.72 + 0.28 * smooth(0, 0.15, p);
-            var grow = smooth(0.08, 0.55, p);
+            var entrance = smooth(0, 1, e);
+            var grow = smooth(0.02, 0.55, p);
             var leave = smooth(0.82, 1, p);
             var r0 = Math.min(base * (mobile ? 0.30 : 0.26), 220);
             var outerTarget = Math.max(w * 0.48, h * 0.48);
@@ -1811,7 +1812,7 @@ window.addEventListener("load", function () {
                 mix((mobile ? 35 : 48) * entrance, mobile ? 72 : 96, grow),
                 mix((mobile ? 22 : 28) * entrance, mobile ? 48 : 64, grow)
             ];
-            var alpha = 0.92 + 0.08 * smooth(0, 0.08, p);
+            var alpha = smooth(0, 0.2, e);
             rings.forEach(function (nodes, ring) {
                 var spin = seconds * (ring === 0 ? 0.24 : -0.38) + (ring === 0 ? 0.8 : -0.65) * p;
                 nodes.forEach(function (item) {
@@ -1822,14 +1823,15 @@ window.addEventListener("load", function () {
                     item.node.style.opacity = alpha;
                 });
             });
-            var visibility = smooth(0.28, 0.48, p);
+            var visibility = smooth(0.22, 0.44, p);
             copy.style.opacity = visibility;
             copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
             copy.style.transform = "translate3d(0," + ((1 - visibility) * 24) + "px,0)";
-            cue.style.opacity = 1 - smooth(0.015, 0.18, p);
+            cue.style.opacity = Math.max(0, e * (1 - smooth(0.02, 0.2, p)));
         }
 
         if (reduced) {
+            state.entrance = 1;
             state.progress = 0.65;
             render(0);
             return;
@@ -1838,6 +1840,18 @@ window.addEventListener("load", function () {
         if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
             ScrollTrigger.addEventListener("refresh", resize);
+            gsap.to(state, {
+                entrance: 1,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 88%",
+                    end: "center center",
+                    refreshPriority: -31,
+                    scrub: 0.4,
+                    invalidateOnRefresh: true
+                }
+            });
             gsap.to(state, {
                 progress: 1,
                 ease: "none",
