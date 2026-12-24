@@ -1837,6 +1837,22 @@ window.addEventListener("load", function () {
         if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
             ScrollTrigger.addEventListener("refresh", resize);
+
+            var isTickerRunning = false;
+            function tickRender() {
+                render((performance.now() - startTime) / 1000);
+            }
+            function setOrbitActive(active) {
+                section.classList.toggle("is-orbit-active", active);
+                if (active && !isTickerRunning) {
+                    isTickerRunning = true;
+                    gsap.ticker.add(tickRender);
+                } else if (!active && isTickerRunning) {
+                    isTickerRunning = false;
+                    gsap.ticker.remove(tickRender);
+                }
+            }
+
             gsap.to(state, {
                 entrance: 1,
                 ease: "none",
@@ -1846,7 +1862,10 @@ window.addEventListener("load", function () {
                     end: "top top",
                     refreshPriority: -31,
                     scrub: 0.4,
-                    invalidateOnRefresh: true
+                    invalidateOnRefresh: true,
+                    onToggle: function (self) {
+                        if (self.isActive) setOrbitActive(true);
+                    }
                 }
             });
             var pinTween = gsap.to(state, {
@@ -1860,7 +1879,10 @@ window.addEventListener("load", function () {
                     pinSpacing: true,
                     refreshPriority: -32,
                     scrub: 0.65,
-                    invalidateOnRefresh: true
+                    invalidateOnRefresh: true,
+                    onToggle: function (self) {
+                        if (self.isActive) setOrbitActive(true);
+                    }
                 }
             });
             if (copy.classList.contains("cm-scroll-shrink")) {
@@ -1880,9 +1902,18 @@ window.addEventListener("load", function () {
                     }
                 });
             }
-            gsap.ticker.add(function () {
-                render((performance.now() - startTime) / 1000);
-            });
+
+            if ("IntersectionObserver" in window) {
+                var obs = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        setOrbitActive(entry.isIntersecting);
+                    });
+                }, { rootMargin: "200px 0px" });
+                obs.observe(section);
+            } else {
+                setOrbitActive(true);
+            }
+
             render(0);
         } else {
             var target = 0;

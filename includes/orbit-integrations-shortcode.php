@@ -71,6 +71,8 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			margin: -24px 0 0 -24px;
 			display: grid;
 			place-items: center;
+		}
+		.orbit-section.is-orbit-active .orbit-node {
 			will-change: transform, opacity;
 		}
 		.orbit-tile {
@@ -84,8 +86,9 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			font-size: 18px;
 			font-weight: 760;
 			letter-spacing: -0.06em;
-			border: 1px solid rgba(226, 232, 240, 0.9);
-			box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+			border: 1px solid #e2e8f0;
+			box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+			contain: layout style paint;
 		}
 		.orbit-tile img,
 		.orbit-tile svg {
