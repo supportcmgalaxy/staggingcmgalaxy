@@ -1797,21 +1797,21 @@ window.addEventListener("load", function () {
             var p = state.progress;
             var mobile = w < 600;
             var base = Math.min(w, h);
-            var entrance = smooth(0, 0.15, p);
-            var grow = smooth(0.15, 0.46, p);
-            var leave = smooth(0.77, 1, p);
+            var entrance = 0.72 + 0.28 * smooth(0, 0.15, p);
+            var grow = smooth(0.08, 0.55, p);
+            var leave = smooth(0.82, 1, p);
             var r0 = Math.min(base * (mobile ? 0.30 : 0.26), 220);
-            var outerTarget = Math.max(w * 0.57, h * 0.57);
-            var innerTarget = mobile ? Math.max(w * 0.62, h * 0.47) : Math.max(w * 0.31, h * 0.45);
+            var outerTarget = Math.max(w * 0.48, h * 0.48);
+            var innerTarget = mobile ? Math.max(w * 0.52, h * 0.42) : Math.max(w * 0.29, h * 0.40);
             var radii = [
-                mix(r0 * entrance, outerTarget, grow) * (1 + leave * 0.60),
-                mix(r0 * 0.41 * entrance, innerTarget, grow) * (1 + leave * 0.65)
+                mix(r0 * entrance, outerTarget, grow) * (1 + leave * 0.25),
+                mix(r0 * 0.48 * entrance, innerTarget, grow) * (1 + leave * 0.25)
             ];
             var size = [
-                mix((mobile ? 35 : 48) * entrance, mobile ? 77 : 110, grow) * (1 + leave * 0.24),
-                mix((mobile ? 15 : 20) * entrance, mobile ? 48 : 64, grow) * (1 + leave * 0.24)
+                mix((mobile ? 35 : 48) * entrance, mobile ? 72 : 96, grow),
+                mix((mobile ? 22 : 28) * entrance, mobile ? 48 : 64, grow)
             ];
-            var alpha = smooth(0, 0.05, p) * (1 - smooth(0.82, 1, p));
+            var alpha = 0.92 + 0.08 * smooth(0, 0.08, p);
             rings.forEach(function (nodes, ring) {
                 var spin = seconds * (ring === 0 ? 0.24 : -0.38) + (ring === 0 ? 0.8 : -0.65) * p;
                 nodes.forEach(function (item) {
@@ -1822,10 +1822,10 @@ window.addEventListener("load", function () {
                     item.node.style.opacity = alpha;
                 });
             });
-            var visibility = smooth(0.36, 0.53, p) * (1 - smooth(0.89, 1, p));
+            var visibility = 0.65 + 0.35 * smooth(0.05, 0.3, p);
             copy.style.opacity = visibility;
-            copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
-            copy.style.transform = "translate3d(0," + ((1 - smooth(0.36, 0.53, p)) * 24) + "px,0)";
+            copy.style.visibility = "visible";
+            copy.style.transform = "translate3d(0," + ((1 - smooth(0.05, 0.3, p)) * 16) + "px,0)";
             cue.style.opacity = 1 - smooth(0.015, 0.18, p);
         }
 
@@ -1844,7 +1844,7 @@ window.addEventListener("load", function () {
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
-                    end: "+=2000",
+                    end: "+=1100",
                     pin: true,
                     pinSpacing: true,
                     refreshPriority: -32,

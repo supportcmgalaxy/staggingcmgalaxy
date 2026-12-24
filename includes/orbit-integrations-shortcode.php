@@ -98,8 +98,8 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			text-align: center;
 			width: min(92%, 680px);
 			padding: 24px 10px;
-			visibility: hidden;
-			opacity: 0;
+			visibility: visible;
+			opacity: 1;
 		}
 		.orbit-copy p {
 			margin: 0 auto 14px;
