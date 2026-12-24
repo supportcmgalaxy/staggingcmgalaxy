@@ -1129,10 +1129,12 @@ window.addEventListener("load", function () {
                     bgLayer,
                     {
                         scaleX: 1,
+                        borderRadius: "24px",
                         transformOrigin: "center center"
                     },
                     {
                         scaleX: targetScaleX,
+                        borderRadius: "0px",
                         force3D: true,
                         ease: "none",
                         scrollTrigger: {
