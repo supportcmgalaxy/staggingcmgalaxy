@@ -1121,40 +1121,33 @@ window.addEventListener("load", function () {
 
             var rect = el.getBoundingClientRect();
             var winW = window.innerWidth || document.documentElement.clientWidth;
-            var startWidth = el.getAttribute("data-start-width");
-
-            if (!startWidth) {
-                if (rect.width > 0 && rect.width < winW - 20) {
-                    startWidth = Math.round(rect.width) + "px";
-                } else {
-                    startWidth = winW <= 767 ? "92%" : "86%";
-                }
-            }
-
             var computedRadius = window.getComputedStyle(el).borderRadius;
-            var startRadius = (computedRadius && computedRadius !== "0px") ? computedRadius : "28px";
+            var startRadius = (computedRadius && computedRadius !== "0px") ? computedRadius : "24px";
+
+            var insetX = (rect.width > 0 && rect.width < winW - 20)
+                ? Math.round((winW - rect.width) / 2)
+                : Math.round(winW * (winW <= 767 ? 0.04 : 0.07));
+
+            el.style.width = "100vw";
+            el.style.maxWidth = "100vw";
+            el.style.marginLeft = "calc(50% - 50vw)";
+            el.style.marginRight = "calc(50% - 50vw)";
+            el.style.borderRadius = "0px";
+            el.style.willChange = "clip-path";
 
             gsap.fromTo(
                 el,
                 {
-                    width: startWidth,
-                    maxWidth: "100vw",
-                    marginLeft: "auto",
-                    marginRight: "auto",
-                    borderRadius: startRadius
+                    clipPath: "inset(0px " + insetX + "px round " + startRadius + ")"
                 },
                 {
-                    width: "100vw",
-                    maxWidth: "100vw",
-                    marginLeft: "calc(50% - 50vw)",
-                    marginRight: "calc(50% - 50vw)",
-                    borderRadius: "0px",
+                    clipPath: "inset(0px 0px round 0px)",
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,
                         start: "top 90%",
                         end: "top 30%",
-                        scrub: 0.6,
+                        scrub: 0.8,
                         refreshPriority: -40,
                         invalidateOnRefresh: true
                     }
