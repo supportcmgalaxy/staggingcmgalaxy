@@ -1761,11 +1761,11 @@ window.addEventListener("load", function () {
         var mix = function (a, b, t) { return a + (b - a) * t; };
 
         var state = { progress: 0 };
-        var w = stage.clientWidth;
-        var h = stage.clientHeight;
+        var w = stage.clientWidth || window.innerWidth;
+        var h = stage.clientHeight || window.innerHeight;
         var resize = function () {
-            w = stage.clientWidth;
-            h = stage.clientHeight;
+            w = stage.clientWidth || window.innerWidth;
+            h = stage.clientHeight || window.innerHeight;
         };
         window.addEventListener("resize", resize);
 
@@ -1816,15 +1816,17 @@ window.addEventListener("load", function () {
 
         if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
             gsap.registerPlugin(ScrollTrigger);
+            ScrollTrigger.addEventListener("refresh", resize);
             gsap.to(state, {
                 progress: 1,
                 ease: "none",
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
-                    end: "bottom bottom",
-                    pin: stage,
-                    pinSpacing: false,
+                    end: "+=2000",
+                    pin: true,
+                    pinSpacing: true,
+                    refreshPriority: -32,
                     scrub: 0.65,
                     invalidateOnRefresh: true
                 }
@@ -1854,6 +1856,7 @@ window.addEventListener("load", function () {
     function initAllOrbitSections() {
         document.querySelectorAll(".orbit-section").forEach(initOrbitSection);
         if (typeof ScrollTrigger !== "undefined") {
+            ScrollTrigger.sort();
             ScrollTrigger.refresh();
         }
     }

@@ -38,8 +38,8 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 	?>
 	<style>
 		.orbit-section {
-			height: 320vh;
-			height: 320svh;
+			height: 100vh;
+			height: 100svh;
 			position: relative;
 			box-sizing: border-box;
 		}
