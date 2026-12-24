@@ -1822,10 +1822,10 @@ window.addEventListener("load", function () {
                     item.node.style.opacity = alpha;
                 });
             });
-            var visibility = 0.65 + 0.35 * smooth(0.05, 0.3, p);
+            var visibility = smooth(0.28, 0.48, p);
             copy.style.opacity = visibility;
-            copy.style.visibility = "visible";
-            copy.style.transform = "translate3d(0," + ((1 - smooth(0.05, 0.3, p)) * 16) + "px,0)";
+            copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
+            copy.style.transform = "translate3d(0," + ((1 - visibility) * 24) + "px,0)";
             cue.style.opacity = 1 - smooth(0.015, 0.18, p);
         }
 
@@ -1843,7 +1843,7 @@ window.addEventListener("load", function () {
                 ease: "none",
                 scrollTrigger: {
                     trigger: section,
-                    start: "top top",
+                    start: "center center",
                     end: "+=1100",
                     pin: true,
                     pinSpacing: true,
