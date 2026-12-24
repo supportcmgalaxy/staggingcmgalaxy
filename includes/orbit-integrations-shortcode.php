@@ -41,19 +41,17 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			height: 320vh;
 			height: 320svh;
 			position: relative;
-			width: 100%;
 			box-sizing: border-box;
 		}
 		.orbit-stage {
 			height: 100vh;
 			height: 100svh;
-			position: sticky;
-			top: 0;
+			position: relative;
 			overflow: hidden;
 			isolation: isolate;
 			display: grid;
 			place-items: center;
-			background: radial-gradient(ellipse at center, #fff 15%, #f5f7ff 100%);
+			background: transparent;
 			box-sizing: border-box;
 		}
 		.orbit-field {
@@ -181,7 +179,7 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 		}
 	</style>
 
-	<section class="orbit-section w-full" id="orbit">
+	<section class="orbit-section" id="orbit">
 		<div class="orbit-stage">
 			<div class="orbit-field" aria-hidden="true"></div>
 			<div class="orbit-copy">

@@ -1823,6 +1823,8 @@ window.addEventListener("load", function () {
                     trigger: section,
                     start: "top top",
                     end: "bottom bottom",
+                    pin: stage,
+                    pinSpacing: false,
                     scrub: 0.65,
                     invalidateOnRefresh: true
                 }
