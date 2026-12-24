@@ -1457,10 +1457,10 @@ window.addEventListener("load", function () {
                 ScrollTrigger.create({
                     trigger: section,
                     start: "center center",
-                    end: "+=450",
+                    end: "+=1100",
                     pin: true,
                     pinSpacing: true,
-                    scrub: 0.6,
+                    scrub: 1.0,
                     refreshPriority: -25,
                     invalidateOnRefresh: true,
                     onUpdate: function (self) {

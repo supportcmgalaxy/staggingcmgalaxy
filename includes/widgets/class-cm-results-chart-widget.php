@@ -172,7 +172,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		$s_url = ! empty( $s['btn_secondary_url']['url'] ) ? $s['btn_secondary_url']['url'] : '#';
 		?>
 		<div class="w-full bg-white">
-			<div class="cm-rc-section relative w-full overflow-hidden pt-4 md:pt-6 pb-10 md:pb-12 px-4 md:px-6">
+			<div class="cm-rc-section relative w-full overflow-hidden pt-4 md:pt-6 pb-10 md:pb-12 px-4 md:px-6" style="padding-bottom: 40px;">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
 				<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
 					<defs>
@@ -203,7 +203,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 				</div>
 			</div>
 
-			<div class="w-full px-4 md:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" style="border-top: 1px solid #e2e8f0;">
+			<div class="w-full px-4 md:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" style="border-top: 1px solid #e2e8f0; padding-top: 32px; padding-bottom: 32px;">
 				<div>
 					<h3 class="text-xl md:text-2xl font-semibold text-slate-900 mb-1"><?php echo esc_html( $s['cta_title'] ); ?></h3>
 					<p class="text-sm text-slate-600 m-0"><?php echo esc_html( $s['cta_subtitle'] ); ?></p>
