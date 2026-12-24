@@ -1781,7 +1781,7 @@ window.addEventListener("load", function () {
         };
         var mix = function (a, b, t) { return a + (b - a) * t; };
 
-        var state = { entrance: 0, progress: 0 };
+        var state = { entrance: 0, progress: 0, afterShrink: 0 };
         var w = stage.clientWidth || window.innerWidth;
         var h = stage.clientHeight || window.innerHeight;
         var resize = function () {
@@ -1824,7 +1824,7 @@ window.addEventListener("load", function () {
                 });
             });
             var visibility = smooth(0.22, 0.44, p);
-            var shrinkT = copy.classList.contains("cm-scroll-shrink") ? smooth(0.84, 1, p) : 0;
+            var shrinkT = copy.classList.contains("cm-scroll-shrink") ? state.afterShrink : 0;
             var copyScale = 1 - 0.15 * shrinkT;
             var copyFade = 1 - 0.5 * shrinkT;
             copy.style.opacity = visibility * copyFade;
@@ -1856,7 +1856,7 @@ window.addEventListener("load", function () {
                     invalidateOnRefresh: true
                 }
             });
-            gsap.to(state, {
+            var pinTween = gsap.to(state, {
                 progress: 1,
                 ease: "none",
                 scrollTrigger: {
@@ -1870,6 +1870,23 @@ window.addEventListener("load", function () {
                     invalidateOnRefresh: true
                 }
             });
+            if (copy.classList.contains("cm-scroll-shrink")) {
+                gsap.to(state, {
+                    afterShrink: 1,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: function () { return pinTween.scrollTrigger ? pinTween.scrollTrigger.end : "bottom 45%"; },
+                        end: function () {
+                            var s = pinTween.scrollTrigger ? pinTween.scrollTrigger.end : 0;
+                            return s + Math.round((section.offsetHeight || window.innerHeight) * 0.7);
+                        },
+                        refreshPriority: -33,
+                        scrub: 0.6,
+                        invalidateOnRefresh: true
+                    }
+                });
+            }
             gsap.ticker.add(function () {
                 render((performance.now() - startTime) / 1000);
             });

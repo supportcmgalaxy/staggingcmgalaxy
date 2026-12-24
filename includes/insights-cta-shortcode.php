@@ -166,8 +166,10 @@ function cmg_insights_cta_shortcode( $atts ) {
 			padding: 6px;
 			box-sizing: border-box;
 			opacity: 0;
+			transform: scale(0.85);
+			transform-origin: bottom right;
 			pointer-events: none;
-			transition: opacity 0.22s ease;
+			transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 		}
 		.cmg-ic-card-notch::before,
 		.cmg-ic-card-notch::after {
@@ -197,9 +199,16 @@ function cmg_insights_cta_shortcode( $atts ) {
 			justify-content: center;
 			font-size: 17px;
 			box-shadow: none;
+			transform: scale(0.75) translate(4px, 4px);
+			transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
 		}
 		.cmg-ic-card:hover .cmg-ic-card-notch {
 			opacity: 1;
+			transform: scale(1);
+		}
+		.cmg-ic-card:hover .cmg-ic-card-arrow {
+			transform: scale(1) translate(0, 0);
+			background: #0d6efd;
 		}
 		.cmg-ic-cta-box {
 			position: relative;
