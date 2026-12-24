@@ -223,7 +223,7 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 					</div>
 				<?php endforeach; ?>
 			</div>
-			<div class="orbit-copy">
+			<div class="orbit-copy cm-scroll-shrink">
 				<p><?php echo esc_html( $atts['subtitle'] ); ?></p>
 				<h1><?php echo esc_html( $atts['title_before'] ); ?> <span class="text-gradient"><?php echo esc_html( $atts['title_highlight'] ); ?></span></h1>
 				<a href="<?php echo esc_url( $atts['button_url'] ); ?>"><?php echo esc_html( $atts['button_text'] ); ?></a>
