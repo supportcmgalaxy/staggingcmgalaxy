@@ -38,15 +38,16 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 	?>
 	<style>
 		.orbit-section {
-			height: 76vh;
-			min-height: 580px;
-			margin-top: -40px;
+			height: 100vh;
+			height: 100svh;
+			margin-top: calc(-50vh + 210px);
 			position: relative;
+			pointer-events: none;
 			box-sizing: border-box;
 		}
 		.orbit-stage {
-			height: 76vh;
-			min-height: 580px;
+			height: 100vh;
+			height: 100svh;
 			position: relative;
 			overflow: hidden;
 			isolation: isolate;
@@ -101,6 +102,7 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			padding: 24px 10px;
 			visibility: hidden;
 			opacity: 0;
+			pointer-events: auto;
 		}
 		.orbit-copy p {
 			margin: 0 auto 14px;

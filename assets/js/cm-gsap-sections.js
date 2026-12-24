@@ -1846,7 +1846,7 @@ window.addEventListener("load", function () {
                 scrollTrigger: {
                     trigger: section,
                     start: "top 88%",
-                    end: "center center",
+                    end: "top top",
                     refreshPriority: -31,
                     scrub: 0.4,
                     invalidateOnRefresh: true
@@ -1857,7 +1857,7 @@ window.addEventListener("load", function () {
                 ease: "none",
                 scrollTrigger: {
                     trigger: section,
-                    start: "center center",
+                    start: "top top",
                     end: "+=1100",
                     pin: true,
                     pinSpacing: true,
