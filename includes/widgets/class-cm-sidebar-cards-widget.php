@@ -222,12 +222,26 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 
 						<div class="lg:col-span-6 flex justify-center lg:justify-end">
 							<?php if ( ! empty( $item['right_image_url'] ) ) : ?>
-								<img src="<?php echo esc_url( $item['right_image_url'] ); ?>"
-									 alt="<?php echo esc_attr( $item['title'] ); ?>"
-									 class="w-full max-w-[550px] h-auto rounded-2xl object-contain block">
+								<?php if ( preg_match( '/\.svg(\?.*)?$/i', $item['right_image_url'] ) ) : ?>
+									<object type="image/svg+xml"
+											data="<?php echo esc_url( $item['right_image_url'] ); ?>"
+											aria-label="<?php echo esc_attr( $item['title'] ); ?>"
+											class="w-full max-w-[550px] rounded-2xl block"
+											style="width:100%;max-width:550px;aspect-ratio:550/575;display:block;pointer-events:none;"></object>
+								<?php else : ?>
+									<img src="<?php echo esc_url( $item['right_image_url'] ); ?>"
+										 alt="<?php echo esc_attr( $item['title'] ); ?>"
+										 class="w-full max-w-[550px] h-auto rounded-2xl object-contain block">
+								<?php endif; ?>
 							<?php elseif ( ! empty( $item['right_svg_code'] ) ) : ?>
+								<?php
+								$svg_markup = trim( (string) $item['right_svg_code'] );
+								if ( preg_match( '/<img[^>]+src=["\']([^"\']+\.svg(?:\?[^"\']*)?)["\'][^>]*>/i', $svg_markup, $m ) ) {
+									$svg_markup = '<object type="image/svg+xml" data="' . esc_url( $m[1] ) . '" class="w-full max-w-[550px] rounded-2xl block" style="width:100%;max-width:550px;aspect-ratio:550/575;display:block;pointer-events:none;"></object>';
+								}
+								?>
 								<div class="cm-sc-svg-wrap w-full max-w-[550px]">
-									<?php echo $item['right_svg_code']; ?>
+									<?php echo $svg_markup; ?>
 								</div>
 							<?php endif; ?>
 						</div>
