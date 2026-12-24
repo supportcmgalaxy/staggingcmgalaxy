@@ -117,10 +117,6 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 		}
 		.orbit-copy h1 span {
 			display: block;
-			background: linear-gradient(90deg, #3b82f6 0%, #2dd4bf 100%);
-			-webkit-background-clip: text;
-			background-clip: text;
-			-webkit-text-fill-color: transparent;
 		}
 		.orbit-copy a {
 			display: inline-flex;
@@ -191,11 +187,22 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 				<?php
 				$ih_settings = function_exists( 'cmg_ih_get_settings' ) ? cmg_ih_get_settings() : array();
 				$ih_logos    = ! empty( $ih_settings['logos'] ) && is_array( $ih_settings['logos'] ) ? $ih_settings['logos'] : array();
+				if ( count( $ih_logos ) % 2 !== 0 ) {
+					$ih_logos[] = array(
+						'name'   => 'Google Analytics',
+						'preset' => 'ga4',
+						'image'  => '',
+					);
+				}
 				foreach ( $ih_logos as $idx => $logo ) :
 					$name   = isset( $logo['name'] ) ? trim( (string) $logo['name'] ) : '';
 					$preset = isset( $logo['preset'] ) ? trim( (string) $logo['preset'] ) : '';
 					$image  = isset( $logo['image'] ) ? trim( (string) $logo['image'] ) : '';
-					$svg    = ( '' !== $preset && function_exists( 'cmg_ih_get_preset_svg' ) ) ? cmg_ih_get_preset_svg( $preset ) : '';
+					if ( 'ga4' === $preset ) {
+						$svg = '<svg viewBox="0 0 24 24" fill="none"><rect x="15.5" y="3" width="4.5" height="18" rx="2.25" fill="#F9AB00"/><rect x="9.75" y="9.5" width="4.5" height="11.5" rx="2.25" fill="#E37400"/><circle cx="6.25" cy="18.75" r="2.25" fill="#E37400"/></svg>';
+					} else {
+						$svg = ( '' !== $preset && function_exists( 'cmg_ih_get_preset_svg' ) ) ? cmg_ih_get_preset_svg( $preset ) : '';
+					}
 					$ring   = ( 0 === $idx % 2 ) ? '0' : '1';
 					?>
 					<div class="orbit-node" data-ring="<?php echo esc_attr( $ring ); ?>">
@@ -213,7 +220,7 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			</div>
 			<div class="orbit-copy">
 				<p><?php echo esc_html( $atts['subtitle'] ); ?></p>
-				<h1><?php echo esc_html( $atts['title_before'] ); ?> <span><?php echo esc_html( $atts['title_highlight'] ); ?></span></h1>
+				<h1><?php echo esc_html( $atts['title_before'] ); ?> <span class="text-gradient"><?php echo esc_html( $atts['title_highlight'] ); ?></span></h1>
 				<a href="<?php echo esc_url( $atts['button_url'] ); ?>"><?php echo esc_html( $atts['button_text'] ); ?></a>
 			</div>
 			<div class="scroll-cue" aria-hidden="true"><span class="cue-line"></span> Scroll to explore</div>

@@ -121,13 +121,13 @@ function cmg_insights_cta_shortcode( $atts ) {
 			justify-content: space-between;
 			text-decoration: none !important;
 			border: none;
-			box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+			box-shadow: none;
 			box-sizing: border-box;
-			transition: transform 0.25s ease, box-shadow 0.25s ease;
+			transition: transform 0.25s ease;
 		}
 		.cmg-ic-card:hover {
 			transform: translateY(-3px);
-			box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+			box-shadow: none;
 		}
 		.cmg-ic-card-type {
 			font-size: 11px;
@@ -196,7 +196,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			align-items: center;
 			justify-content: center;
 			font-size: 17px;
-			box-shadow: 0 4px 12px rgba(22, 130, 255, 0.3);
+			box-shadow: none;
 		}
 		.cmg-ic-card:hover .cmg-ic-card-notch {
 			opacity: 1;
