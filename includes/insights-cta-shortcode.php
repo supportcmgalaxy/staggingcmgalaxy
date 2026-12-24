@@ -31,7 +31,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			'primary_url'    => '#',
 			'secondary_text' => 'Start free trial',
 			'secondary_url'  => '#',
-			'image'          => '',
+			'image'          => 'https://y9xt93xns6.onrocket.site/wp-content/uploads/2026/svg/welcom-screen.svg',
 		),
 		$atts,
 		'cmg_insights_cta'
@@ -48,8 +48,12 @@ function cmg_insights_cta_shortcode( $atts ) {
 	}
 
 	$blog_query = new WP_Query( $query_args );
-	$image_url  = trim( (string) $atts['image'] );
-	$has_image  = ( '' !== $image_url && false === strpos( $image_url, 'YOUR_' ) && filter_var( $image_url, FILTER_VALIDATE_URL ) );
+	$default_img = 'https://y9xt93xns6.onrocket.site/wp-content/uploads/2026/svg/welcom-screen.svg';
+	$image_url   = trim( (string) $atts['image'] );
+	if ( '' === $image_url || false !== strpos( $image_url, 'YOUR_' ) ) {
+		$image_url = $default_img;
+	}
+	$has_image = ( false !== filter_var( $image_url, FILTER_VALIDATE_URL ) );
 
 	if ( function_exists( 'cmg_se_enqueue_scripts' ) ) {
 		cmg_se_enqueue_scripts();
@@ -392,7 +396,14 @@ function cmg_insights_cta_shortcode( $atts ) {
 
 				<?php if ( $has_image ) : ?>
 					<div class="cmg-ic-cta-img-wrap">
-						<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $atts['cta_heading'] ); ?>" />
+						<?php if ( preg_match( '/\.svg(\?.*)?$/i', $image_url ) ) : ?>
+							<object type="image/svg+xml"
+									data="<?php echo esc_url( $image_url ); ?>"
+									aria-label="<?php echo esc_attr( $atts['cta_heading'] ); ?>"
+									style="width:100%;height:auto;display:block;pointer-events:none;border-radius:16px 16px 0 0;"></object>
+						<?php else : ?>
+							<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $atts['cta_heading'] ); ?>" />
+						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 			</div>
