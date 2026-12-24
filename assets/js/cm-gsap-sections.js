@@ -1189,7 +1189,7 @@ window.addEventListener("load", function () {
         if (!items.length) return;
 
         items.forEach(function (el) {
-            if (el.dataset.cmShrinkInit === "1") return;
+            if (el.classList.contains("orbit-copy") || el.dataset.cmShrinkInit === "1") return;
             el.dataset.cmShrinkInit = "1";
 
             gsap.fromTo(
@@ -1824,9 +1824,13 @@ window.addEventListener("load", function () {
                 });
             });
             var visibility = smooth(0.22, 0.44, p);
-            copy.style.opacity = visibility;
+            var shrinkT = copy.classList.contains("cm-scroll-shrink") ? smooth(0.84, 1, p) : 0;
+            var copyScale = 1 - 0.15 * shrinkT;
+            var copyFade = 1 - 0.5 * shrinkT;
+            copy.style.opacity = visibility * copyFade;
             copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
-            copy.style.transform = "translate3d(0," + ((1 - visibility) * 24) + "px,0)";
+            copy.style.transformOrigin = "center bottom";
+            copy.style.transform = "translate3d(0," + ((1 - visibility) * 24) + "px,0) scale(" + copyScale + ")";
             cue.style.opacity = Math.max(0, e * (1 - smooth(0.02, 0.2, p)));
         }
 
