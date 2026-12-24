@@ -1691,3 +1691,180 @@ window.addEventListener("load", function () {
         });
     }
 })();
+
+/* =========================================================================
+   7. ORBITAL INTEGRATIONS SCROLL (cmg_orbit_integrations shortcode)
+   ========================================================================= */
+(function () {
+    "use strict";
+
+    function initOrbitSection(section) {
+        if (!section || section.dataset.cmOrbitInit === "1") return;
+        section.dataset.cmOrbitInit = "1";
+
+        var stage = section.querySelector(".orbit-stage");
+        var field = section.querySelector(".orbit-field");
+        var copy = section.querySelector(".orbit-copy");
+        var cue = section.querySelector(".scroll-cue");
+        if (!stage || !field || !copy || !cue) return;
+
+        var outer = [
+            ["Analytics", "A", "#3158D9"], ["Campaigns", "C", "#0E9F9B"],
+            ["Reporting", "R", "#7D45D9"], ["Audience", "Au", "#EA638C"],
+            ["Commerce", "Co", "#E9A13B", "#25345B"], ["Automation", "At", "#2261AD"],
+            ["Data", "D", "#334155"], ["Insights", "I", "#24B3D1", "#142C43"]
+        ];
+        var inner = [
+            ["Email", "E", "#E65151"], ["Search", "S", "#4989F0"],
+            ["Social", "So", "#9174D6"], ["Cloud", "Cl", "#394766"],
+            ["CRM", "Cr", "#F39F63", "#20304C"], ["Conversion", "Cv", "#42B98B"],
+            ["Video", "V", "#D24D9B"], ["Ads", "Ad", "#F0CA58", "#20304C"]
+        ];
+
+        var rings = [outer, inner].map(function (items, ring) {
+            return items.map(function (item, i) {
+                var name = item[0];
+                var abbr = item[1];
+                var fill = item[2];
+                var ink = item[3] || "#fff";
+                var image = item[4];
+
+                var node = document.createElement("div");
+                node.className = "orbit-node";
+                var tile = document.createElement("div");
+                tile.className = "orbit-tile";
+                tile.style.setProperty("--fill", fill);
+                tile.style.setProperty("--ink", ink);
+                if (image) {
+                    var img = document.createElement("img");
+                    img.src = image;
+                    img.alt = name || "";
+                    tile.appendChild(img);
+                } else {
+                    tile.textContent = abbr;
+                }
+                node.appendChild(tile);
+                field.appendChild(node);
+
+                return {
+                    node: node,
+                    angle: (i / items.length) * Math.PI * 2 + (ring === 0 ? -Math.PI * 0.37 : -Math.PI * 0.5)
+                };
+            });
+        });
+
+        var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
+        var smooth = function (a, b, x) {
+            var t = clamp((x - a) / (b - a));
+            return t * t * (3 - 2 * t);
+        };
+        var mix = function (a, b, t) { return a + (b - a) * t; };
+
+        var state = { progress: 0 };
+        var w = stage.clientWidth;
+        var h = stage.clientHeight;
+        var resize = function () {
+            w = stage.clientWidth;
+            h = stage.clientHeight;
+        };
+        window.addEventListener("resize", resize);
+
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var startTime = performance.now();
+
+        function render(seconds) {
+            var p = state.progress;
+            var mobile = w < 600;
+            var base = Math.min(w, h);
+            var entrance = smooth(0, 0.15, p);
+            var grow = smooth(0.15, 0.46, p);
+            var leave = smooth(0.77, 1, p);
+            var r0 = Math.min(base * (mobile ? 0.30 : 0.26), 220);
+            var outerTarget = Math.max(w * 0.57, h * 0.57);
+            var innerTarget = mobile ? Math.max(w * 0.62, h * 0.47) : Math.max(w * 0.31, h * 0.45);
+            var radii = [
+                mix(r0 * entrance, outerTarget, grow) * (1 + leave * 0.60),
+                mix(r0 * 0.41 * entrance, innerTarget, grow) * (1 + leave * 0.65)
+            ];
+            var size = [
+                mix((mobile ? 35 : 48) * entrance, mobile ? 77 : 110, grow) * (1 + leave * 0.24),
+                mix((mobile ? 15 : 20) * entrance, mobile ? 48 : 64, grow) * (1 + leave * 0.24)
+            ];
+            var alpha = smooth(0, 0.05, p) * (1 - smooth(0.82, 1, p));
+            rings.forEach(function (nodes, ring) {
+                var spin = seconds * (ring === 0 ? 0.24 : -0.38) + (ring === 0 ? 0.8 : -0.65) * p;
+                nodes.forEach(function (item) {
+                    var a = item.angle + spin;
+                    var x = Math.cos(a) * radii[ring];
+                    var y = Math.sin(a) * radii[ring];
+                    item.node.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + (size[ring] / 48) + ")";
+                    item.node.style.opacity = alpha;
+                });
+            });
+            var visibility = smooth(0.36, 0.53, p) * (1 - smooth(0.89, 1, p));
+            copy.style.opacity = visibility;
+            copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
+            copy.style.transform = "translate3d(0," + ((1 - smooth(0.36, 0.53, p)) * 24) + "px,0)";
+            cue.style.opacity = 1 - smooth(0.015, 0.18, p);
+        }
+
+        if (reduced) {
+            state.progress = 0.65;
+            render(0);
+            return;
+        }
+
+        if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.to(state, {
+                progress: 1,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 0.65,
+                    invalidateOnRefresh: true
+                }
+            });
+            gsap.ticker.add(function () {
+                render((performance.now() - startTime) / 1000);
+            });
+            render(0);
+        } else {
+            var target = 0;
+            var update = function () {
+                var rect = section.getBoundingClientRect();
+                target = clamp(-rect.top / Math.max(1, section.offsetHeight - stage.offsetHeight));
+            };
+            window.addEventListener("scroll", update, { passive: true });
+            window.addEventListener("resize", update);
+            update();
+            function tick(now) {
+                state.progress += (target - state.progress) * 0.09;
+                render((now - startTime) / 1000);
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+    }
+
+    function initAllOrbitSections() {
+        document.querySelectorAll(".orbit-section").forEach(initOrbitSection);
+        if (typeof ScrollTrigger !== "undefined") {
+            ScrollTrigger.refresh();
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAllOrbitSections);
+    } else {
+        initAllOrbitSections();
+    }
+
+    if (window.elementorFrontend && window.elementorFrontend.hooks) {
+        window.elementorFrontend.hooks.addAction("frontend/element_ready/shortcode.default", function () {
+            setTimeout(initAllOrbitSections, 120);
+        });
+    }
+})();

@@ -55,10 +55,12 @@
 .e-con:has(.cm-cc-section),
 .e-con:has(.cm-cs-section),
 .e-con:has(.cm-sc-wrapper),
+.e-con:has(.orbit-section),
 .elementor-widget:has(.cm-sd-wrapper),
 .elementor-widget:has(.cm-cc-section),
 .elementor-widget:has(.cm-cs-section),
-.elementor-widget:has(.cm-sc-wrapper) {
+.elementor-widget:has(.cm-sc-wrapper),
+.elementor-widget:has(.orbit-section) {
     overflow: visible !important;
     transform: none !important;
 }
