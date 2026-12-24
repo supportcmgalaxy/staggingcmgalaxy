@@ -1799,20 +1799,20 @@ window.addEventListener("load", function () {
             var mobile = w < 600;
             var base = Math.min(w, h);
             var entrance = smooth(0, 1, e);
-            var grow = smooth(0.02, 0.55, p);
-            var leave = smooth(0.82, 1, p);
+            var grow = smooth(0.02, 0.48, p);
+            var leave = smooth(0.58, 0.92, p);
             var r0 = Math.min(base * (mobile ? 0.30 : 0.26), 220);
-            var outerTarget = Math.max(w * 0.48, h * 0.48);
-            var innerTarget = mobile ? Math.max(w * 0.52, h * 0.42) : Math.max(w * 0.29, h * 0.40);
+            var outerTarget = Math.max(w * 0.50, h * 0.50);
+            var innerTarget = mobile ? Math.max(w * 0.54, h * 0.44) : Math.max(w * 0.31, h * 0.42);
             var radii = [
-                mix(r0 * entrance, outerTarget, grow) * (1 + leave * 0.25),
-                mix(r0 * 0.48 * entrance, innerTarget, grow) * (1 + leave * 0.25)
+                mix(r0 * entrance, outerTarget, grow) * (1 + leave * 0.95),
+                mix(r0 * 0.48 * entrance, innerTarget, grow) * (1 + leave * 1.15)
             ];
             var size = [
-                mix((mobile ? 35 : 48) * entrance, mobile ? 72 : 96, grow),
-                mix((mobile ? 22 : 28) * entrance, mobile ? 48 : 64, grow)
+                mix((mobile ? 36 : 48) * entrance, mobile ? 80 : 116, grow) * (1 + leave * 0.25),
+                mix((mobile ? 22 : 28) * entrance, mobile ? 56 : 78, grow) * (1 + leave * 0.25)
             ];
-            var alpha = smooth(0, 0.2, e);
+            var alpha = smooth(0, 0.2, e) * (1 - smooth(0.75, 0.94, p));
             rings.forEach(function (nodes, ring) {
                 var spin = seconds * (ring === 0 ? 0.24 : -0.38) + (ring === 0 ? 0.8 : -0.65) * p;
                 nodes.forEach(function (item) {
@@ -1858,7 +1858,7 @@ window.addEventListener("load", function () {
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
-                    end: "+=1100",
+                    end: "+=1400",
                     pin: true,
                     pinSpacing: true,
                     refreshPriority: -32,
