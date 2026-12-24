@@ -1152,10 +1152,10 @@ window.addEventListener("load", function () {
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,
-                        start: "top 85%",
-                        end: "top 15%",
+                        start: "top 90%",
+                        end: "top 30%",
                         scrub: 0.6,
-                        refreshPriority: -30,
+                        refreshPriority: -40,
                         invalidateOnRefresh: true
                     }
                 }
