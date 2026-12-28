@@ -876,6 +876,9 @@ if (!window.__cmGsapSectionsLoaded) {
             wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
             wrapper.style.alignItems = "center";
+            wrapper.style.height = "100vh";
+            wrapper.style.minHeight = "100vh";
+            wrapper.style.marginTop = "-100px";
             wrapper.style.overflow = "hidden";
             wrapper.style.boxSizing = "border-box";
 
@@ -889,11 +892,11 @@ if (!window.__cmGsapSectionsLoaded) {
             stage.style.flex = "1 1 0%";
             stage.style.minWidth = "0";
             stage.style.position = "relative";
-            stage.style.overflow = "hidden";
+            stage.style.overflow = "visible";
             stage.style.gap = "0px";
             stage.style.paddingBottom = "0px";
 
-            var topBuffer = 24;
+            var topBuffer = 16;
             var measuredMaxH = 0;
             var entryOffset = 720;
 
@@ -915,7 +918,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!changed && measuredMaxH > 0) return;
 
                 measuredMaxH = nextMax;
-                entryOffset = measuredMaxH;
+                entryOffset = Math.max(window.innerHeight, measuredMaxH + 120);
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -988,7 +991,7 @@ if (!window.__cmGsapSectionsLoaded) {
             var totalScroll = Math.max(450, (cards.length - 1) * 450);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
-                start: "center center",
+                start: "top top",
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
