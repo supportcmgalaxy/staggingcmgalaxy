@@ -369,7 +369,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 				display: none;
 			}
 			.cmg-ic-card {
-				flex: 0 0 calc(100% - 46px);
+				flex: 0 0 calc(100% - 20px);
 				scroll-snap-align: center;
 				padding: 22px 16px 24px;
 			}
