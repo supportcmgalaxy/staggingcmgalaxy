@@ -172,9 +172,24 @@ class CM_Results_Chart_Widget extends Widget_Base {
 		$s_url = ! empty( $s['btn_secondary_url']['url'] ) ? $s['btn_secondary_url']['url'] : '#';
 		?>
 		<div class="w-full bg-white">
-			<div class="cm-rc-section relative w-full overflow-hidden pt-4 md:pt-6 pb-10 md:pb-12 px-4 md:px-6" style="padding-bottom: 40px;">
-				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none"></canvas>
-				<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
+			<div class="cm-rc-section relative w-full overflow-hidden pt-6 md:pt-6 pb-6 md:pb-12 px-4 md:px-6">
+				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none opacity-45 md:opacity-100"></canvas>
+				<div class="relative z-10">
+					<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 md:mb-10 leading-tight">
+						<?php echo esc_html( $s['heading_before'] ); ?><span class="text-blue-500"><?php echo esc_html( $s['heading_highlight'] ); ?></span><?php echo esc_html( $s['heading_after'] ); ?>
+					</h2>
+					<div class="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-5 md:gap-6 md:max-w-xs">
+						<?php if ( ! empty( $s['metrics'] ) ) : ?>
+							<?php foreach ( $s['metrics'] as $m ) : ?>
+								<div class="cm-rc-metric" style="opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+									<div class="text-slate-600 mb-1 text-xs sm:text-sm md:text-[16px] font-medium"><?php echo esc_html( $m['label'] ); ?></div>
+									<div class="text-slate-900 tracking-tight text-4xl sm:text-5xl md:text-[56px] font-normal leading-[1.1]"><?php echo esc_html( $m['value'] ); ?></div>
+								</div>
+							<?php endforeach; ?>
+						<?php endif; ?>
+					</div>
+				</div>
+				<svg class="relative mt-4 h-36 w-full md:mt-0 md:absolute md:inset-0 md:h-full pointer-events-none" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="none">
 					<defs>
 						<linearGradient id="cm-rc-line-grad" x1="0%" y1="100%" x2="100%" y2="0%">
 							<stop offset="0%" stop-color="#dbeafe"/>
@@ -186,21 +201,6 @@ class CM_Results_Chart_Widget extends Widget_Base {
 					<path d="M 145 478 L 220 462 L 295 458 L 370 422 L 445 408 L 520 365 L 585 380 L 645 345 L 700 305 L 755 320 L 810 270 L 865 275 L 920 225 L 975 200 L 1030 210 L 1095 155 L 1165 95"
 						  stroke="url(#cm-rc-line-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
-				<div class="relative z-10">
-					<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-10">
-						<?php echo esc_html( $s['heading_before'] ); ?><span class="text-blue-500"><?php echo esc_html( $s['heading_highlight'] ); ?></span><?php echo esc_html( $s['heading_after'] ); ?>
-					</h2>
-					<div class="flex flex-col gap-6 max-w-xs">
-						<?php if ( ! empty( $s['metrics'] ) ) : ?>
-							<?php foreach ( $s['metrics'] as $m ) : ?>
-								<div class="cm-rc-metric" style="opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
-									<div class="text-slate-600 mb-1" style="font-size: 16px; font-weight: 500;"><?php echo esc_html( $m['label'] ); ?></div>
-									<div class="text-slate-900 tracking-tight" style="font-size: 56px; font-weight: 400; line-height: 1.1;"><?php echo esc_html( $m['value'] ); ?></div>
-								</div>
-							<?php endforeach; ?>
-						<?php endif; ?>
-					</div>
-				</div>
 			</div>
 
 			<div class="w-full px-4 md:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6" style="border-top: 1px solid #e2e8f0; padding-top: 32px; padding-bottom: 32px;">
