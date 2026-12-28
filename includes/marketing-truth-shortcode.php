@@ -68,6 +68,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			'subtitle'         => 'The platform performance marketers love. Improve ROAS by 20% with accuracy, first-party data (cookie-loss resilient), automated reports and AI powered recommendations.',
 			'image'            => $default_img,
 			'image_alt'        => 'CMGalaxy Dashboard and Lex AI Assistant',
+			'interactive'      => '0',
 			'avatar_left'      => '',
 			'avatar_top_right' => '',
 			'avatar_bot_right' => '',
@@ -186,21 +187,25 @@ function cmg_marketing_truth_shortcode( $atts ) {
 				</p>
 			</div>
 
-			<!-- Dashboard Mockup (Image from cmg_insights_cta) -->
+			<!-- Dashboard Mockup (Interactive or Image from cmg_insights_cta) -->
 			<div class="relative mt-8 sm:mt-10 lg:mt-12 w-full">
-				<div class="cmg-mt-obj-frame rounded-b-2xl">
-					<?php if ( $is_svg ) : ?>
-						<object type="image/svg+xml"
-								data="<?php echo esc_url( $image_url ); ?>"
-								aria-label="<?php echo esc_attr( $atts['image_alt'] ); ?>"></object>
-					<?php else : ?>
-						<img src="<?php echo esc_url( $image_url ); ?>"
-							 alt="<?php echo esc_attr( $atts['image_alt'] ); ?>"
-							 class="rounded-xl sm:rounded-2xl shadow-2xl"
-							 loading="lazy"
-							 decoding="async" />
-					<?php endif; ?>
-				</div>
+				<?php if ( in_array( strtolower( (string) $atts['interactive'] ), array( '1', 'true', 'yes' ), true ) && function_exists( 'cmg_interactive_dashboard_shortcode' ) ) : ?>
+					<?php echo cmg_interactive_dashboard_shortcode( array( 'wrapped' => '1' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php else : ?>
+					<div class="cmg-mt-obj-frame rounded-b-2xl">
+						<?php if ( $is_svg ) : ?>
+							<object type="image/svg+xml"
+									data="<?php echo esc_url( $image_url ); ?>"
+									aria-label="<?php echo esc_attr( $atts['image_alt'] ); ?>"></object>
+						<?php else : ?>
+							<img src="<?php echo esc_url( $image_url ); ?>"
+								 alt="<?php echo esc_attr( $atts['image_alt'] ); ?>"
+								 class="rounded-xl sm:rounded-2xl shadow-2xl"
+								 loading="lazy"
+								 decoding="async" />
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
 
 				<!-- Floating Avatar Left -->
 				<div class="hidden md:block absolute top-[28%] -left-8 lg:-left-11 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
