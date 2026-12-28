@@ -334,7 +334,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 		.cmg-ic-nav-btn {
 			width: 40px;
 			height: 40px;
-			border-radius: 10px;
+			border-radius: 9999px;
 			border: none;
 			background: #1682ff;
 			color: #ffffff;
@@ -351,22 +351,30 @@ function cmg_insights_cta_shortcode( $atts ) {
 			cursor: default;
 		}
 		@media (max-width: 900px) {
+			.cmg-ic-container {
+				padding: 0 16px;
+			}
 			.cmg-ic-grid {
 				display: flex;
 				flex-wrap: nowrap;
 				overflow-x: auto;
 				scroll-snap-type: x mandatory;
 				-webkit-overflow-scrolling: touch;
-				gap: 16px;
-				margin-bottom: 18px;
+				gap: 12px;
+				margin: 0 -16px 18px;
+				padding: 0 16px;
 				scrollbar-width: none;
 			}
 			.cmg-ic-grid::-webkit-scrollbar {
 				display: none;
 			}
 			.cmg-ic-card {
-				flex: 0 0 85%;
-				scroll-snap-align: start;
+				flex: 0 0 82%;
+				scroll-snap-align: center;
+				padding: 22px 16px 24px;
+			}
+			.cmg-ic-card-title {
+				padding-right: 48px;
 			}
 			.cmg-ic-card-notch {
 				opacity: 1;
@@ -374,7 +382,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			}
 			.cmg-ic-card-arrow {
 				transform: scale(1) translate(0, 0);
-				border-radius: 12px;
+				border-radius: 9999px;
 			}
 			.cmg-ic-mobile-nav {
 				display: flex;
