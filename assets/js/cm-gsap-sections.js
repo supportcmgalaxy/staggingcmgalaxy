@@ -893,7 +893,7 @@ if (!window.__cmGsapSectionsLoaded) {
             stage.style.gap = "0px";
             stage.style.paddingBottom = "0px";
 
-            var topBuffer = 12;
+            var topBuffer = 28;
             var measuredMaxH = 0;
             var entryOffset = 720;
 
@@ -915,7 +915,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!changed && measuredMaxH > 0) return;
 
                 measuredMaxH = nextMax;
-                entryOffset = 80;
+                entryOffset = measuredMaxH;
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -962,26 +962,26 @@ if (!window.__cmGsapSectionsLoaded) {
             tl.addLabel("sc-0", 0);
             for (var i = 1; i < cards.length; i++) {
                 var stepStart = i - 1;
+                tl.fromTo(
+                    cards[i],
+                    { y: function () { return entryOffset; }, scale: 1, opacity: 1 },
+                    { y: 0, scale: 1, opacity: 1, duration: 1, ease: "none" },
+                    stepStart
+                );
                 for (var p = 0; p < i; p++) {
                     var depth = i - p;
                     tl.to(
                         cards[p],
                         {
-                            y: -(depth * 20),
-                            scale: Math.max(0.95, 1 - depth * 0.025),
-                            opacity: 0,
-                            duration: 0.35,
-                            ease: "power1.out"
+                            y: -(depth * 14),
+                            scale: Math.max(0.92, 1 - depth * 0.03),
+                            opacity: Math.max(0.35, 1 - depth * 0.3),
+                            duration: 1,
+                            ease: "none"
                         },
                         stepStart
                     );
                 }
-                tl.fromTo(
-                    cards[i],
-                    { y: function () { return entryOffset; }, scale: 1, opacity: 0 },
-                    { y: 0, scale: 1, opacity: 1, duration: 0.65, ease: "power2.out" },
-                    stepStart + 0.15
-                );
                 tl.addLabel("sc-" + i, i);
             }
             tl.to({}, { duration: 0.25 });
