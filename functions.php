@@ -7810,6 +7810,7 @@ require_once get_template_directory() . '/includes/results-chart.php';
 require_once get_template_directory() . '/includes/insights-cta-shortcode.php';
 require_once get_template_directory() . '/includes/marketing-truth-shortcode.php';
 require_once get_template_directory() . '/includes/interactive-dashboard-shortcode.php';
+require_once get_template_directory() . '/includes/story-hero-shortcode.php';
 require_once get_template_directory() . '/includes/orbit-integrations-shortcode.php';
 
 add_action( 'wp_enqueue_scripts', function () {
