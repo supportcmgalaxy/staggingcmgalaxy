@@ -328,14 +328,65 @@ function cmg_insights_cta_shortcode( $atts ) {
 			display: block;
 			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 		}
+		.cmg-ic-mobile-nav {
+			display: none;
+		}
+		.cmg-ic-nav-btn {
+			width: 40px;
+			height: 40px;
+			border-radius: 10px;
+			border: none;
+			background: #1682ff;
+			color: #ffffff;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 16px;
+			cursor: pointer;
+			transition: background 0.2s ease, opacity 0.2s ease;
+		}
+		.cmg-ic-nav-btn:disabled {
+			background: #d5dee8;
+			color: #64748b;
+			cursor: default;
+		}
 		@media (max-width: 900px) {
 			.cmg-ic-grid {
-				grid-template-columns: 1fr;
+				display: flex;
+				flex-wrap: nowrap;
+				overflow-x: auto;
+				scroll-snap-type: x mandatory;
+				-webkit-overflow-scrolling: touch;
+				gap: 16px;
+				margin-bottom: 18px;
+				scrollbar-width: none;
+			}
+			.cmg-ic-grid::-webkit-scrollbar {
+				display: none;
+			}
+			.cmg-ic-card {
+				flex: 0 0 85%;
+				scroll-snap-align: start;
+			}
+			.cmg-ic-card-notch {
+				opacity: 1;
+				transform: scale(1);
+			}
+			.cmg-ic-card-arrow {
+				transform: scale(1) translate(0, 0);
+				border-radius: 12px;
+			}
+			.cmg-ic-mobile-nav {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 10px;
+				margin-bottom: 32px;
 			}
 		}
 		@media (max-width: 767px) {
 			.cmg-ic-section {
-				padding: 0;
+				padding: 36px 0 24px;
 			}
 		}
 	</style>
@@ -351,7 +402,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 				</a>
 			</div>
 
-			<div class="cmg-ic-grid">
+			<div class="cmg-ic-grid" data-cmg-ic-slider>
 				<?php if ( $blog_query->have_posts() ) : ?>
 					<?php while ( $blog_query->have_posts() ) : $blog_query->the_post(); ?>
 						<a href="<?php the_permalink(); ?>" class="cmg-ic-card">
@@ -367,6 +418,11 @@ function cmg_insights_cta_shortcode( $atts ) {
 					<?php endwhile; ?>
 					<?php wp_reset_postdata(); ?>
 				<?php endif; ?>
+			</div>
+
+			<div class="cmg-ic-mobile-nav" data-cmg-ic-nav>
+				<button type="button" class="cmg-ic-nav-btn" data-cmg-ic-prev aria-label="Previous article" disabled>&#8592;</button>
+				<button type="button" class="cmg-ic-nav-btn" data-cmg-ic-next aria-label="Next article">&#8594;</button>
 			</div>
 
 			<div class="cmg-ic-cta-box cmg-scroll-expand">
@@ -419,6 +475,39 @@ function cmg_insights_cta_shortcode( $atts ) {
 			</div>
 		</div>
 	</section>
+	<script>
+		(function () {
+			var sliders = document.querySelectorAll('[data-cmg-ic-slider]');
+			sliders.forEach(function (track) {
+				if (track.dataset.cmgSliderInit === '1') return;
+				track.dataset.cmgSliderInit = '1';
+				var nav = track.nextElementSibling;
+				if (!nav || !nav.hasAttribute('data-cmg-ic-nav')) return;
+				var prevBtn = nav.querySelector('[data-cmg-ic-prev]');
+				var nextBtn = nav.querySelector('[data-cmg-ic-next]');
+				if (!prevBtn || !nextBtn) return;
+
+				function updateBtns() {
+					var maxScroll = track.scrollWidth - track.clientWidth;
+					prevBtn.disabled = track.scrollLeft <= 4;
+					nextBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+				}
+				function stepAmount() {
+					var card = track.querySelector('.cmg-ic-card');
+					return card ? card.getBoundingClientRect().width + 16 : 300;
+				}
+				prevBtn.addEventListener('click', function () {
+					track.scrollBy({ left: -stepAmount(), behavior: 'smooth' });
+				});
+				nextBtn.addEventListener('click', function () {
+					track.scrollBy({ left: stepAmount(), behavior: 'smooth' });
+				});
+				track.addEventListener('scroll', updateBtns, { passive: true });
+				window.addEventListener('resize', updateBtns);
+				updateBtns();
+			});
+		})();
+	</script>
 	<?php
 	return ob_get_clean();
 }
