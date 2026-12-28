@@ -209,6 +209,10 @@ function cmg_interactive_dashboard_shortcode( $atts ) {
 					</div>
 				</div>
 
+				<!-- Camera Pan/Zoom Viewport for Dashboard Views -->
+				<div class="flex-1 min-w-0 relative overflow-hidden">
+					<div data-cmg-pan-stage class="w-full h-full flex flex-col" style="transform-origin: 0 0;">
+
 				<!-- VIEW 1: Overall / Performance Analytics View -->
 				<div data-cmg-view="analytics" class="p-3.5 sm:p-5 flex flex-col gap-3.5 flex-1">
 
@@ -621,6 +625,9 @@ function cmg_interactive_dashboard_shortcode( $atts ) {
 								</div>
 							</div>
 						</div>
+					</div>
+				</div>
+
 					</div>
 				</div>
 

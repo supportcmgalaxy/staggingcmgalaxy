@@ -325,15 +325,33 @@
 			});
 		}
 
-		// Built-in Auto Demo / Product Tour (spotlights inside the dashboard + shows Ads & Creatives view)
+		// Built-in Auto Demo / Product Tour (Camera Pan/Zoom + Spotlights + Ads & Creatives inside Dashboard)
 		var demoTimer = null;
 		var demoRunning = false;
+		var panStage = root.querySelector('[data-cmg-pan-stage]');
 		var spotEls = {
 			kpis: root.querySelector('[data-cmg-spot="kpis"]'),
 			comparison: root.querySelector('[data-cmg-spot="comparison"]'),
 			gap: root.querySelector('[data-cmg-spot="gap"]'),
 			donuts: root.querySelector('[data-cmg-spot="donuts"]')
 		};
+
+		function zoomTo(x, y, scale) {
+			if (!panStage || !hasGsap) return;
+			var isDesktop = (window.innerWidth || document.documentElement.clientWidth) >= 768;
+			if (!isDesktop) {
+				window.gsap.to(panStage, { x: 0, y: 0, scale: 1, duration: 0.5, ease: 'power2.out', overwrite: 'auto' });
+				return;
+			}
+			window.gsap.to(panStage, {
+				x: x,
+				y: y,
+				scale: scale,
+				duration: 0.95,
+				ease: 'power3.inOut',
+				overwrite: 'auto'
+			});
+		}
 
 		function clearSpots() {
 			Object.keys(spotEls).forEach(function (k) {
@@ -348,6 +366,7 @@
 				demoTimer = null;
 			}
 			clearSpots();
+			zoomTo(0, 0, 1);
 			if (demoLabelEl) demoLabelEl.textContent = 'Auto Demo';
 		}
 
@@ -360,25 +379,33 @@
 			function runNext() {
 				if (!demoRunning) return;
 				clearSpots();
+				var stageW = panStage ? panStage.getBoundingClientRect().width : 900;
 
 				if (step === 0) {
 					setChannel('overall', true);
+					zoomTo(0, 0, 1);
 					if (spotEls.kpis) spotEls.kpis.classList.add('cmg-id-focus-ring');
 				} else if (step === 1) {
 					if (spotEls.comparison) spotEls.comparison.classList.add('cmg-id-focus-ring');
 					setGapMode('revenue');
+					zoomTo(-12, -145, 1.24);
 				} else if (step === 2) {
 					if (spotEls.gap) spotEls.gap.classList.add('cmg-id-focus-ring');
 					setGapMode('orders');
+					zoomTo(-Math.round(stageW * 0.22), -145, 1.25);
 				} else if (step === 3) {
 					if (spotEls.donuts) spotEls.donuts.classList.add('cmg-id-focus-ring');
+					zoomTo(-Math.round(stageW * 0.12), -290, 1.2);
 				} else if (step === 4) {
 					setApprovedState(false, false);
 					setChannel('ads', true);
+					zoomTo(0, 0, 1);
 				} else if (step === 5) {
 					setApprovedState(true, true);
+					zoomTo(-Math.round(stageW * 0.18), -45, 1.22);
 				} else {
 					setChannel('google', true);
+					zoomTo(0, 0, 1);
 				}
 
 				step = (step + 1) % 7;
