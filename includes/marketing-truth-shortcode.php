@@ -89,15 +89,15 @@ function cmg_marketing_truth_shortcode( $atts ) {
 	$features = array(
 		array(
 			'text' => $atts['feature_1_text'],
-			'icon' => '<svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9l4.5 4.5v13a2 2 0 0 1-2 2h-11.5a2 2 0 0 1-2-2v-15.5a2 2 0 0 1 2-2z"/><path d="M16.5 4.5v4.5h4.5"/><path d="M10 13.5h8l-3 3.3v2.7l-2 1v-3.7l-3-3.3z"/></svg>',
+			'icon' => '<svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5h8.5l-3.1 3.7v3l-2.3 1.1v-4.1L5.5 7.5z"/><path d="M14.5 7.5H19a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-1.5"/><path d="M11.5 14.5h6M11.5 18h4.5"/></svg>',
 		),
 		array(
 			'text' => $atts['feature_2_text'],
-			'icon' => '<svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 10h9l-3.2 3.8v3.1l-2.6 1.2v-4.3L9.5 10z"/><rect x="5" y="4.5" width="18" height="19" rx="2.5"/><path d="M9.5 19.5h9"/></svg>',
+			'icon' => '<svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5h8.5l-3.1 3.7v3l-2.3 1.1v-4.1L5.5 7.5z"/><path d="M14.5 7.5H19a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-1.5"/><path d="M11.5 14.5h6M11.5 18h4.5"/></svg>',
 		),
 		array(
 			'text' => $atts['feature_3_text'],
-			'icon' => '<svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9l4.5 4.5v13a2 2 0 0 1-2 2h-11.5a2 2 0 0 1-2-2v-15.5a2 2 0 0 1 2-2z"/><path d="M16.5 4.5v4.5h4.5"/><path d="M10 13.5h8l-3 3.3v2.7l-2 1v-3.7l-3-3.3z"/></svg>',
+			'icon' => '<svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5h8.5l-3.1 3.7v3l-2.3 1.1v-4.1L5.5 7.5z"/><path d="M14.5 7.5H19a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-1.5"/><path d="M11.5 14.5h6M11.5 18h4.5"/></svg>',
 		),
 	);
 
@@ -136,12 +136,12 @@ function cmg_marketing_truth_shortcode( $atts ) {
 		}
 	</style>
 
-	<section class="cmg-mt-section relative w-full overflow-hidden py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 text-white">
-		<div class="mx-auto w-full max-w-6xl">
+	<section class="cmg-mt-section relative w-full overflow-hidden py-14 sm:py-16 lg:py-24 text-white">
+		<div class="mx-auto w-full px-[6%] box-border">
 
 			<!-- Top Rating Pill -->
 			<div class="flex justify-center mb-5 sm:mb-6">
-				<div class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
+				<div class="inline-flex items-center gap-2.5 rounded-full border border-solid border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
 					<div class="flex items-center -space-x-2">
 						<span class="inline-block h-6 w-6 rounded-full overflow-hidden ring-2 ring-[#071238]">
 							<?php echo cmg_mt_avatar_svg( '#dbeafe', '#93c5fd', '#f1c27d', '#3b2f2f', '#1e3a8a', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -167,7 +167,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			</div>
 
 			<!-- Heading & Subtitle -->
-			<div class="mx-auto max-w-5xl text-center">
+			<div class="w-full text-center">
 				<h2 class="m-0 text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.18] text-white">
 					<?php echo esc_html( $atts['title_before'] ); ?>
 					<span class="cmg-mt-gradient">
@@ -181,7 +181,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			</div>
 
 			<!-- Dashboard Mockup (Image from cmg_insights_cta) -->
-			<div class="relative mx-auto mt-8 sm:mt-10 lg:mt-12 w-full max-w-5xl">
+			<div class="relative mt-8 sm:mt-10 lg:mt-12 w-full">
 				<div class="cmg-mt-obj-frame rounded-b-2xl">
 					<?php if ( $is_svg ) : ?>
 						<object type="image/svg+xml"
@@ -234,14 +234,14 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			</div>
 
 			<!-- Features Subheading & 3-Column Unified Card Grid -->
-			<div class="mx-auto mt-10 sm:mt-12 lg:mt-14 w-full max-w-5xl">
+			<div class="mt-10 sm:mt-12 lg:mt-14 w-full">
 				<p class="mb-4 sm:mb-5 text-base sm:text-lg font-medium text-white">
 					<?php echo esc_html( $atts['features_heading'] ); ?>
 				</p>
 
-				<div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md divide-y md:divide-y-0 md:divide-x divide-white/15 overflow-hidden">
+				<div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-solid border-white/20 bg-transparent overflow-hidden">
 					<?php foreach ( $features as $feature ) : ?>
-						<div class="p-6 sm:p-8 flex flex-col gap-6 sm:gap-8">
+						<div class="p-6 sm:p-8 flex flex-col gap-6 sm:gap-8 border-0 border-t md:border-t-0 md:border-l first:border-t-0 md:first:border-l-0 border-solid border-white/15">
 							<div>
 								<?php echo $feature['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</div>
