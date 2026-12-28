@@ -11,6 +11,45 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Helper: Return crisp inline SVG portrait avatar for badge/pill fallback.
+ *
+ * @param string $bg_from Gradient start color.
+ * @param string $bg_to   Gradient end color.
+ * @param string $skin    Skin fill color.
+ * @param string $hair    Hair fill color.
+ * @param string $shirt   Shirt fill color.
+ * @param bool   $long_hair Whether to render longer hair silhouette.
+ * @return string
+ */
+function cmg_mt_avatar_svg( $bg_from, $bg_to, $skin, $hair, $shirt, $long_hair = false ) {
+	$uid = wp_unique_id( 'cmg_av_' );
+	ob_start();
+	?>
+	<svg class="w-full h-full block rounded-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<defs>
+			<linearGradient id="<?php echo esc_attr( $uid ); ?>" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+				<stop offset="0%" stop-color="<?php echo esc_attr( $bg_from ); ?>"/>
+				<stop offset="100%" stop-color="<?php echo esc_attr( $bg_to ); ?>"/>
+			</linearGradient>
+		</defs>
+		<rect width="64" height="64" rx="32" fill="url(#<?php echo esc_attr( $uid ); ?>)"/>
+		<?php if ( $long_hair ) : ?>
+			<path d="M17 34c0-10.5 6.7-18 15-18s15 7.5 15 18v15H17V34z" fill="<?php echo esc_attr( $hair ); ?>"/>
+		<?php endif; ?>
+		<path d="M12 64c2.2-11.2 9.8-17 20-17s17.8 5.8 20 17H12z" fill="<?php echo esc_attr( $shirt ); ?>"/>
+		<rect x="27" y="38" width="10" height="10" rx="4" fill="<?php echo esc_attr( $skin ); ?>"/>
+		<circle cx="32" cy="30" r="11.5" fill="<?php echo esc_attr( $skin ); ?>"/>
+		<?php if ( $long_hair ) : ?>
+			<path d="M20.5 29.5c0-7.2 5.1-13 11.5-13s11.5 5.8 11.5 13c-2.5-3.8-6.4-5.5-11.5-5.5s-9 1.7-11.5 5.5z" fill="<?php echo esc_attr( $hair ); ?>"/>
+		<?php else : ?>
+			<path d="M20.5 28c0-6.8 5.1-12.5 11.5-12.5S43.5 21.2 43.5 28c-1.8-3.4-5.5-5-11.5-5s-9.7 1.6-11.5 5z" fill="<?php echo esc_attr( $hair ); ?>"/>
+		<?php endif; ?>
+	</svg>
+	<?php
+	return ob_get_clean();
+}
+
+/**
  * Render [cmg_marketing_truth] shortcode.
  *
  * @param array $atts Shortcode attributes.
@@ -21,18 +60,21 @@ function cmg_marketing_truth_shortcode( $atts ) {
 
 	$atts = shortcode_atts(
 		array(
-			'rating'             => '5.0',
-			'rating_label'       => 'Rated By Users',
-			'title_before'       => 'CMGalaxy: Your Single Source of',
-			'title_highlight'    => 'Marketing',
-			'title_after'        => 'Truth',
-			'subtitle'           => 'The platform performance marketers love. Improve ROAS by 20% with accuracy, first-party data (cookie-loss resilient), automated reports and AI powered recommendations.',
-			'image'              => $default_img,
-			'image_alt'          => 'CMGalaxy Dashboard and Lex AI Assistant',
-			'features_heading'   => 'Simple to set up. Impossible to go back from.',
-			'feature_1_text'     => 'See the whole picture, not just the last click. Every touchpoint, from first click to final sale, unified into one clear customer journey.',
-			'feature_2_text'     => 'Know what to scale. Reach who matters. See exactly which creative earned the sale, and deliver the right message to the right customer.',
-			'feature_3_text'     => 'Know who to target. Know what to do next. Real customers, grouped by real behavior. Every next move backed by data, not a hunch.',
+			'rating'           => '5.0',
+			'rating_label'     => 'Rated By Users',
+			'title_before'     => 'CMGalaxy: Your Single Source of',
+			'title_highlight'  => 'Marketing',
+			'title_after'      => 'Truth',
+			'subtitle'         => 'The platform performance marketers love. Improve ROAS by 20% with accuracy, first-party data (cookie-loss resilient), automated reports and AI powered recommendations.',
+			'image'            => $default_img,
+			'image_alt'        => 'CMGalaxy Dashboard and Lex AI Assistant',
+			'avatar_left'      => '',
+			'avatar_top_right' => '',
+			'avatar_bot_right' => '',
+			'features_heading' => 'Simple to set up. Impossible to go back from.',
+			'feature_1_text'   => 'See the whole picture, not just the last click. Every touchpoint, from first click to final sale, unified into one clear customer journey.',
+			'feature_2_text'   => 'Know what to scale. Reach who matters. See exactly which creative earned the sale, and deliver the right message to the right customer.',
+			'feature_3_text'   => 'Know who to target. Know what to do next. Real customers, grouped by real behavior. Every next move backed by data, not a hunch.',
 		),
 		$atts,
 		'cmg_marketing_truth'
@@ -42,19 +84,20 @@ function cmg_marketing_truth_shortcode( $atts ) {
 	if ( '' === $image_url || false === filter_var( $image_url, FILTER_VALIDATE_URL ) ) {
 		$image_url = $default_img;
 	}
+	$is_svg = (bool) preg_match( '/\.svg(\?.*)?$/i', $image_url );
 
 	$features = array(
 		array(
 			'text' => $atts['feature_1_text'],
-			'icon' => '<svg class="w-7 h-7 text-white/90 shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h9l5 5v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M17 4v5h5"/><path d="M10.5 14h7l-2.6 3.1v2.6l-1.8.9v-3.5L10.5 14z"/></svg>',
+			'icon' => '<svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9l4.5 4.5v13a2 2 0 0 1-2 2h-11.5a2 2 0 0 1-2-2v-15.5a2 2 0 0 1 2-2z"/><path d="M16.5 4.5v4.5h4.5"/><path d="M10 13.5h8l-3 3.3v2.7l-2 1v-3.7l-3-3.3z"/></svg>',
 		),
 		array(
 			'text' => $atts['feature_2_text'],
-			'icon' => '<svg class="w-7 h-7 text-white/90 shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h8l-2.8 3.6v2.8l-2.4 1.2V9.6L10 6z"/><rect x="5" y="4" width="18" height="20" rx="2.5"/><path d="M9.5 17.5h9M9.5 20.5h6"/></svg>',
+			'icon' => '<svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 10h9l-3.2 3.8v3.1l-2.6 1.2v-4.3L9.5 10z"/><rect x="5" y="4.5" width="18" height="19" rx="2.5"/><path d="M9.5 19.5h9"/></svg>',
 		),
 		array(
 			'text' => $atts['feature_3_text'],
-			'icon' => '<svg class="w-7 h-7 text-white/90 shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h9l5 5v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M17 4v5h5"/><path d="M10 13.5h8l-3 3.4v2.6l-2 1v-3.6l-3-3.4z"/></svg>',
+			'icon' => '<svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9l4.5 4.5v13a2 2 0 0 1-2 2h-11.5a2 2 0 0 1-2-2v-15.5a2 2 0 0 1 2-2z"/><path d="M16.5 4.5v4.5h4.5"/><path d="M10 13.5h8l-3 3.3v2.7l-2 1v-3.7l-3-3.3z"/></svg>',
 		),
 	);
 
@@ -63,27 +106,58 @@ function cmg_marketing_truth_shortcode( $atts ) {
 	<style>
 		.cmg-mt-section {
 			background:
-				radial-gradient(65% 55% at 15% 88%, rgba(29, 78, 216, 0.55) 0%, rgba(15, 38, 122, 0) 70%),
-				radial-gradient(55% 45% at 88% 12%, rgba(30, 64, 175, 0.35) 0%, rgba(10, 22, 70, 0) 70%),
-				linear-gradient(180deg, #060b22 0%, #09133a 48%, #0f2573 100%);
+				radial-gradient(62% 52% at 12% 72%, rgba(28, 86, 224, 0.72) 0%, rgba(16, 52, 160, 0.28) 46%, rgba(5, 11, 36, 0) 78%),
+				radial-gradient(50% 42% at 88% 14%, rgba(30, 64, 175, 0.34) 0%, rgba(5, 11, 36, 0) 70%),
+				linear-gradient(180deg, #04091e 0%, #071238 48%, #0a1f66 100%);
 			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		}
+		.cmg-mt-gradient {
+			background: linear-gradient(90deg, #4b8bff 0%, #38bdf8 50%, #34d399 100%);
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+			color: transparent;
+			display: inline-block;
+		}
+		.cmg-mt-obj-frame {
+			position: relative;
+			width: 100%;
+			overflow: hidden;
+		}
+		.cmg-mt-obj-frame object,
+		.cmg-mt-obj-frame img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+		.cmg-mt-obj-frame object {
+			aspect-ratio: 1053 / 395;
+			pointer-events: none;
 		}
 	</style>
 
 	<section class="cmg-mt-section relative w-full overflow-hidden py-14 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 text-white">
-		<div class="mx-auto w-full max-w-5xl">
+		<div class="mx-auto w-full max-w-6xl">
 
 			<!-- Top Rating Pill -->
 			<div class="flex justify-center mb-5 sm:mb-6">
 				<div class="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
 					<div class="flex items-center -space-x-2">
-						<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-500 text-[10px] font-semibold text-white ring-2 ring-[#0b1538]">A</span>
-						<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-500 text-[10px] font-semibold text-white ring-2 ring-[#0b1538]">M</span>
-						<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-[10px] font-semibold text-white ring-2 ring-[#0b1538]">R</span>
-						<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-violet-500 text-[10px] font-semibold text-white ring-2 ring-[#0b1538]">S</span>
+						<span class="inline-block h-6 w-6 rounded-full overflow-hidden ring-2 ring-[#071238]">
+							<?php echo cmg_mt_avatar_svg( '#dbeafe', '#93c5fd', '#f1c27d', '#3b2f2f', '#1e3a8a', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</span>
+						<span class="inline-block h-6 w-6 rounded-full overflow-hidden ring-2 ring-[#071238]">
+							<?php echo cmg_mt_avatar_svg( '#fce7f3', '#fbcfe8', '#e0ac69', '#4a2c2a', '#0f766e', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</span>
+						<span class="inline-block h-6 w-6 rounded-full overflow-hidden ring-2 ring-[#071238]">
+							<?php echo cmg_mt_avatar_svg( '#e0e7ff', '#a5b4fc', '#8d5524', '#1f1b24', '#1e293b', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</span>
+						<span class="inline-block h-6 w-6 rounded-full overflow-hidden ring-2 ring-[#071238]">
+							<?php echo cmg_mt_avatar_svg( '#dcfce7', '#86efac', '#f5cba7', '#2c1e16', '#334155', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</span>
 					</div>
 					<div class="flex items-center gap-1.5 text-xs sm:text-sm text-white/90">
-						<svg class="h-3.5 w-3.5 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+						<svg class="h-3.5 w-3.5 text-white shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
 							<path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
 						</svg>
 						<span class="font-semibold text-white"><?php echo esc_html( $atts['rating'] ); ?></span>
@@ -93,67 +167,85 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			</div>
 
 			<!-- Heading & Subtitle -->
-			<div class="mx-auto max-w-4xl text-center">
-				<h2 class="m-0 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-white">
+			<div class="mx-auto max-w-5xl text-center">
+				<h2 class="m-0 text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.18] text-white">
 					<?php echo esc_html( $atts['title_before'] ); ?>
-					<span class="bg-gradient-to-r from-[#4b8bff] via-[#38bdf8] to-[#34d399] bg-clip-text text-transparent">
+					<span class="cmg-mt-gradient">
 						<?php echo esc_html( $atts['title_highlight'] ); ?>
 					</span>
 					<?php echo esc_html( $atts['title_after'] ); ?>
 				</h2>
-				<p class="mx-auto mt-4 max-w-3xl text-sm sm:text-base lg:text-lg leading-relaxed text-slate-300">
+				<p class="mx-auto mt-3.5 sm:mt-4 max-w-2xl text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-300">
 					<?php echo esc_html( $atts['subtitle'] ); ?>
 				</p>
 			</div>
 
 			<!-- Dashboard Mockup (Image from cmg_insights_cta) -->
-			<div class="relative mx-auto mt-10 sm:mt-12 lg:mt-14 w-full max-w-5xl">
-				<img
-					src="<?php echo esc_url( $image_url ); ?>"
-					alt="<?php echo esc_attr( $atts['image_alt'] ); ?>"
-					class="block w-full h-auto rounded-xl sm:rounded-2xl shadow-2xl"
-					loading="lazy"
-					decoding="async"
-				/>
+			<div class="relative mx-auto mt-8 sm:mt-10 lg:mt-12 w-full max-w-5xl">
+				<div class="cmg-mt-obj-frame rounded-b-2xl">
+					<?php if ( $is_svg ) : ?>
+						<object type="image/svg+xml"
+								data="<?php echo esc_url( $image_url ); ?>"
+								aria-label="<?php echo esc_attr( $atts['image_alt'] ); ?>"></object>
+					<?php else : ?>
+						<img src="<?php echo esc_url( $image_url ); ?>"
+							 alt="<?php echo esc_attr( $atts['image_alt'] ); ?>"
+							 class="rounded-xl sm:rounded-2xl shadow-2xl"
+							 loading="lazy"
+							 decoding="async" />
+					<?php endif; ?>
+				</div>
 
-				<!-- Floating Badge Left -->
-				<div class="hidden md:flex items-center justify-center absolute top-[26%] -left-5 w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-amber-300 text-slate-950 font-bold text-xs shadow-lg ring-2 ring-white/25" aria-hidden="true">
-					<span>EK</span>
-					<span class="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-white ring-2 ring-[#0b1538]">
-						<svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M2 12h2V7H2v5zm5 0h2V4H7v8zm5 0h2V9h-2v3z"/></svg>
+				<!-- Floating Avatar Left -->
+				<div class="hidden md:block absolute top-[28%] -left-5 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+					<?php if ( ! empty( $atts['avatar_left'] ) && filter_var( $atts['avatar_left'], FILTER_VALIDATE_URL ) ) : ?>
+						<img src="<?php echo esc_url( $atts['avatar_left'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+					<?php else : ?>
+						<?php echo cmg_mt_avatar_svg( '#fde68a', '#f59e0b', '#e6b89c', '#5c3a21', '#1e3a8a', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endif; ?>
+					<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#3b82f6] text-white shadow ring-2 ring-[#071238]">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M3 12h2V8H3v4zm4 0h2V4H7v8zm4 0h2V6h-2v6z"/></svg>
 					</span>
 				</div>
 
-				<!-- Floating Badge Top-Right -->
-				<div class="hidden md:flex items-center justify-center absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-white font-bold text-xs shadow-lg ring-2 ring-white/25" aria-hidden="true">
-					<span>JD</span>
-					<span class="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-800 text-emerald-400 ring-2 ring-[#0b1538]">
-						<svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.8 4.2L14 7l-4.2 1.8L8 13l-1.8-4.2L2 7l4.2-1.8L8 1z"/></svg>
+				<!-- Floating Avatar Top-Right -->
+				<div class="hidden md:block absolute top-1 -right-4 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+					<?php if ( ! empty( $atts['avatar_top_right'] ) && filter_var( $atts['avatar_top_right'], FILTER_VALIDATE_URL ) ) : ?>
+						<img src="<?php echo esc_url( $atts['avatar_top_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+					<?php else : ?>
+						<?php echo cmg_mt_avatar_svg( '#c7d2fe', '#6366f1', '#8d5524', '#1f1b24', '#0f172a', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endif; ?>
+					<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-[#071238]">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.5 3.6L13 6.6l-3.5 1.5L8 11.7 6.5 8.1 3 6.6l3.5-1.5L8 1.5z"/></svg>
 					</span>
 				</div>
 
-				<!-- Floating Badge Bottom-Right -->
-				<div class="hidden md:flex items-center justify-center absolute -bottom-4 right-20 lg:right-28 w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-bold text-xs shadow-lg ring-2 ring-white/25" aria-hidden="true">
-					<span>SR</span>
-					<span class="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-700 text-white ring-2 ring-[#0b1538]">
-						<svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><circle cx="4.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.5" cy="8" r="1.2"/></svg>
+				<!-- Floating Avatar Bottom-Right -->
+				<div class="hidden md:block absolute -bottom-5 right-24 lg:right-40 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+					<?php if ( ! empty( $atts['avatar_bot_right'] ) && filter_var( $atts['avatar_bot_right'], FILTER_VALIDATE_URL ) ) : ?>
+						<img src="<?php echo esc_url( $atts['avatar_bot_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+					<?php else : ?>
+						<?php echo cmg_mt_avatar_svg( '#d1fae5', '#34d399', '#f1c27d', '#3e2723', '#1e293b', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endif; ?>
+					<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-[#071238]">
+						<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><circle cx="4.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.5" cy="8" r="1.2"/></svg>
 					</span>
 				</div>
 			</div>
 
 			<!-- Features Subheading & 3-Column Unified Card Grid -->
-			<div class="mt-10 sm:mt-12 lg:mt-14">
+			<div class="mx-auto mt-10 sm:mt-12 lg:mt-14 w-full max-w-5xl">
 				<p class="mb-4 sm:mb-5 text-base sm:text-lg font-medium text-white">
 					<?php echo esc_html( $atts['features_heading'] ); ?>
 				</p>
 
-				<div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm divide-y md:divide-y-0 md:divide-x divide-white/15 overflow-hidden">
+				<div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md divide-y md:divide-y-0 md:divide-x divide-white/15 overflow-hidden">
 					<?php foreach ( $features as $feature ) : ?>
-						<div class="p-6 sm:p-7 lg:p-8 flex flex-col gap-5">
+						<div class="p-6 sm:p-8 flex flex-col gap-6 sm:gap-8">
 							<div>
 								<?php echo $feature['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</div>
-							<p class="m-0 text-sm sm:text-[15px] leading-relaxed text-slate-200">
+							<p class="m-0 text-sm sm:text-[15px] leading-relaxed text-white/90">
 								<?php echo esc_html( $feature['text'] ); ?>
 							</p>
 						</div>
