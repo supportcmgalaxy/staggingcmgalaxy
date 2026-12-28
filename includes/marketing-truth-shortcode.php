@@ -137,7 +137,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 	</style>
 
 	<section class="cmg-mt-section relative w-full overflow-hidden py-14 sm:py-16 lg:py-24 text-white">
-		<div class="mx-auto w-full px-[6%] box-border">
+		<div class="mx-auto w-full px-[8%] box-border">
 
 			<!-- Top Rating Pill -->
 			<div class="flex justify-center mb-5 sm:mb-6">
