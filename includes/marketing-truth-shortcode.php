@@ -86,18 +86,20 @@ function cmg_marketing_truth_shortcode( $atts ) {
 	}
 	$is_svg = (bool) preg_match( '/\.svg(\?.*)?$/i', $image_url );
 
+	$feature_icon = '<svg class="w-8 h-8 shrink-0" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.44035 21.4657C8.96035 21.4657 8.48036 21.3457 8.04036 21.0924C7.14703 20.5857 6.61369 19.679 6.61369 18.6657V13.9057C6.61369 13.559 6.38702 12.9724 6.10702 12.639L2.74699 9.10567C2.12032 8.49234 1.66699 7.42568 1.66699 6.61235V4.5457C1.66699 2.93236 2.89363 1.65234 4.46696 1.65234H16.3337C17.8803 1.65234 19.1336 2.90569 19.1336 4.45235V6.4257C19.1336 7.4657 18.5337 8.61235 17.947 9.19902L14.0404 12.6523C13.7337 12.9057 13.4803 13.519 13.4803 13.9724V17.839C13.4803 18.759 12.9203 19.7857 12.187 20.2257L10.9603 21.0257C10.4803 21.319 9.96035 21.4657 9.44035 21.4657ZM4.46696 3.66569C4.01363 3.66569 3.66699 4.05237 3.66699 4.55904V6.62569C3.66699 6.85236 3.89368 7.4257 4.18701 7.71904L7.62695 11.3324C8.13362 11.959 8.62695 12.9857 8.62695 13.9057V18.6657C8.62695 19.0657 8.88036 19.2657 9.04036 19.3457C9.2537 19.4657 9.6003 19.5324 9.89364 19.3457L11.1336 18.5457C11.2936 18.4524 11.4803 18.079 11.4803 17.8524V13.9857C11.4803 12.9323 12.0003 11.7723 12.7336 11.1457L16.5736 7.74569C16.8136 7.50569 17.1336 6.85237 17.1336 6.4257V4.45235C17.1336 4.01235 16.7737 3.65234 16.3337 3.65234H4.46696V3.66569Z" fill="white"/><path d="M20.0003 30.332H12.0003C4.76033 30.332 1.66699 27.2387 1.66699 19.9987V15.9987C1.66699 15.452 2.12033 14.9987 2.66699 14.9987C3.21366 14.9987 3.66699 15.452 3.66699 15.9987V19.9987C3.66699 26.1454 5.85366 28.332 12.0003 28.332H20.0003C26.147 28.332 28.3337 26.1454 28.3337 19.9987V11.9987C28.3337 8.13202 27.427 5.892 25.387 4.732C25.1736 4.612 24.467 4.29203 22.4403 3.97203C21.8937 3.89203 21.5204 3.37201 21.6137 2.82534C21.707 2.27868 22.227 1.90535 22.7603 1.99868C24.507 2.27868 25.6937 2.59867 26.3737 2.98534C29.067 4.51867 30.3337 7.38535 30.3337 11.9987V19.9987C30.3337 27.2387 27.2403 30.332 20.0003 30.332Z" fill="white"/><path d="M23.9997 18.332H17.333C16.7863 18.332 16.333 17.8787 16.333 17.332C16.333 16.7854 16.7863 16.332 17.333 16.332H23.9997C24.5463 16.332 24.9997 16.7854 24.9997 17.332C24.9997 17.8787 24.5463 18.332 23.9997 18.332Z" fill="white"/><path d="M24.0003 23.668H14.667C14.1203 23.668 13.667 23.2146 13.667 22.668C13.667 22.1213 14.1203 21.668 14.667 21.668H24.0003C24.547 21.668 25.0003 22.1213 25.0003 22.668C25.0003 23.2146 24.547 23.668 24.0003 23.668Z" fill="white"/></svg>';
+
 	$features = array(
 		array(
 			'text' => $atts['feature_1_text'],
-			'icon' => '<svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5h8.5l-3.1 3.7v3l-2.3 1.1v-4.1L5.5 7.5z"/><path d="M14.5 7.5H19a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-1.5"/><path d="M11.5 14.5h6M11.5 18h4.5"/></svg>',
+			'icon' => $feature_icon,
 		),
 		array(
 			'text' => $atts['feature_2_text'],
-			'icon' => '<svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5h8.5l-3.1 3.7v3l-2.3 1.1v-4.1L5.5 7.5z"/><path d="M14.5 7.5H19a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-1.5"/><path d="M11.5 14.5h6M11.5 18h4.5"/></svg>',
+			'icon' => $feature_icon,
 		),
 		array(
 			'text' => $atts['feature_3_text'],
-			'icon' => '<svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 7.5h8.5l-3.1 3.7v3l-2.3 1.1v-4.1L5.5 7.5z"/><path d="M14.5 7.5H19a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3v-1.5"/><path d="M11.5 14.5h6M11.5 18h4.5"/></svg>',
+			'icon' => $feature_icon,
 		),
 	);
 
@@ -118,6 +120,10 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			-webkit-text-fill-color: transparent;
 			color: transparent;
 			display: inline-block;
+			padding-top: 0.04em;
+			margin-top: -0.04em;
+			padding-bottom: 0.14em;
+			margin-bottom: -0.14em;
 		}
 		.cmg-mt-obj-frame {
 			position: relative;
@@ -140,7 +146,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 		<div class="mx-auto w-full px-[8%] box-border">
 
 			<!-- Top Rating Pill -->
-			<div class="flex justify-center mb-5 sm:mb-6">
+			<div class="flex justify-center mb-5 sm:mb-7">
 				<div class="inline-flex items-center gap-2.5 rounded-full border border-solid border-white/15 bg-white/5 px-3.5 py-1.5 backdrop-blur-sm">
 					<div class="flex items-center -space-x-2">
 						<span class="inline-block h-6 w-6 rounded-full overflow-hidden ring-2 ring-[#071238]">
@@ -168,14 +174,14 @@ function cmg_marketing_truth_shortcode( $atts ) {
 
 			<!-- Heading & Subtitle -->
 			<div class="w-full text-center">
-				<h2 class="m-0 text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.18] text-white">
+				<h2 class="m-0 text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.24] text-white">
 					<?php echo esc_html( $atts['title_before'] ); ?>
 					<span class="cmg-mt-gradient">
 						<?php echo esc_html( $atts['title_highlight'] ); ?>
 					</span>
 					<?php echo esc_html( $atts['title_after'] ); ?>
 				</h2>
-				<p class="mx-auto mt-3.5 sm:mt-4 max-w-2xl text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-300">
+				<p class="mx-auto mt-4 sm:mt-5 max-w-4xl text-[15px] sm:text-[18px] lg:text-[20px] font-normal leading-relaxed text-slate-300">
 					<?php echo esc_html( $atts['subtitle'] ); ?>
 				</p>
 			</div>
@@ -197,7 +203,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 				</div>
 
 				<!-- Floating Avatar Left -->
-				<div class="hidden md:block absolute top-[28%] -left-5 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+				<div class="hidden md:block absolute top-[28%] -left-8 lg:-left-11 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
 					<?php if ( ! empty( $atts['avatar_left'] ) && filter_var( $atts['avatar_left'], FILTER_VALIDATE_URL ) ) : ?>
 						<img src="<?php echo esc_url( $atts['avatar_left'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
 					<?php else : ?>
@@ -209,7 +215,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 				</div>
 
 				<!-- Floating Avatar Top-Right -->
-				<div class="hidden md:block absolute top-1 -right-4 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+				<div class="hidden md:block absolute top-2 -right-8 lg:-right-10 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
 					<?php if ( ! empty( $atts['avatar_top_right'] ) && filter_var( $atts['avatar_top_right'], FILTER_VALIDATE_URL ) ) : ?>
 						<img src="<?php echo esc_url( $atts['avatar_top_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
 					<?php else : ?>
@@ -221,7 +227,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 				</div>
 
 				<!-- Floating Avatar Bottom-Right -->
-				<div class="hidden md:block absolute -bottom-5 right-24 lg:right-40 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+				<div class="hidden md:block absolute -bottom-6 right-16 lg:right-28 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
 					<?php if ( ! empty( $atts['avatar_bot_right'] ) && filter_var( $atts['avatar_bot_right'], FILTER_VALIDATE_URL ) ) : ?>
 						<img src="<?php echo esc_url( $atts['avatar_bot_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
 					<?php else : ?>
@@ -235,7 +241,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 
 			<!-- Features Subheading & 3-Column Unified Card Grid -->
 			<div class="mt-10 sm:mt-12 lg:mt-14 w-full">
-				<p class="mb-4 sm:mb-5 text-base sm:text-lg font-medium text-white">
+				<p class="mb-4 sm:mb-5 text-[17px] sm:text-[20px] font-semibold text-white">
 					<?php echo esc_html( $atts['features_heading'] ); ?>
 				</p>
 
@@ -245,7 +251,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 							<div>
 								<?php echo $feature['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</div>
-							<p class="m-0 text-sm sm:text-[15px] leading-relaxed text-white/90">
+							<p class="m-0 text-[15px] sm:text-[16px] font-normal leading-relaxed text-white/90">
 								<?php echo esc_html( $feature['text'] ); ?>
 							</p>
 						</div>
