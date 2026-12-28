@@ -125,10 +125,12 @@ body.cm-nav-scroll-hide .cm-navbar.is-scrolled {
 .cm-sc-cards-stage.cm-sc-gsap-active {
     gap: 0 !important;
     padding-bottom: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
 }
 
 .cm-sc-wrapper.cm-sc-gsap-pinned {
+    height: 100vh !important;
+    min-height: 100vh !important;
     overflow: hidden !important;
 }
 
@@ -188,11 +190,11 @@ p, a, li, button, input, textarea, select {
 }
 
 .cm-sc-right-card {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: transparent;
+    border: none;
     border-radius: 24px;
-    padding: 14px;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    padding: 0;
+    box-shadow: none;
     box-sizing: border-box;
     overflow: hidden;
 }

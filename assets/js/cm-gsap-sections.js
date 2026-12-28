@@ -876,6 +876,8 @@ if (!window.__cmGsapSectionsLoaded) {
             wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
             wrapper.style.alignItems = "center";
+            wrapper.style.height = "100vh";
+            wrapper.style.minHeight = "100vh";
             wrapper.style.overflow = "hidden";
             wrapper.style.boxSizing = "border-box";
 
@@ -889,11 +891,11 @@ if (!window.__cmGsapSectionsLoaded) {
             stage.style.flex = "1 1 0%";
             stage.style.minWidth = "0";
             stage.style.position = "relative";
-            stage.style.overflow = "hidden";
+            stage.style.overflow = "visible";
             stage.style.gap = "0px";
             stage.style.paddingBottom = "0px";
 
-            var topBuffer = 28;
+            var topBuffer = 16;
             var measuredMaxH = 0;
             var entryOffset = 720;
 
@@ -915,7 +917,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!changed && measuredMaxH > 0) return;
 
                 measuredMaxH = nextMax;
-                entryOffset = measuredMaxH;
+                entryOffset = Math.max(window.innerHeight, measuredMaxH + 120);
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -962,26 +964,26 @@ if (!window.__cmGsapSectionsLoaded) {
             tl.addLabel("sc-0", 0);
             for (var i = 1; i < cards.length; i++) {
                 var stepStart = i - 1;
+                for (var p = 0; p < i; p++) {
+                    var depth = i - p;
+                    tl.to(
+                        cards[p],
+                        {
+                            y: -(depth * 24),
+                            scale: Math.max(0.92, 1 - depth * 0.03),
+                            opacity: 0,
+                            duration: 0.45,
+                            ease: "power1.out"
+                        },
+                        stepStart
+                    );
+                }
                 tl.fromTo(
                     cards[i],
                     { y: function () { return entryOffset; }, scale: 1, opacity: 1 },
                     { y: 0, scale: 1, opacity: 1, duration: 1, ease: "none" },
                     stepStart
                 );
-                for (var p = 0; p < i; p++) {
-                    var depth = i - p;
-                    tl.to(
-                        cards[p],
-                        {
-                            y: -(depth * 14),
-                            scale: Math.max(0.92, 1 - depth * 0.03),
-                            opacity: Math.max(0.35, 1 - depth * 0.3),
-                            duration: 1,
-                            ease: "none"
-                        },
-                        stepStart
-                    );
-                }
                 tl.addLabel("sc-" + i, i);
             }
             tl.to({}, { duration: 0.25 });
@@ -989,7 +991,7 @@ if (!window.__cmGsapSectionsLoaded) {
             var totalScroll = Math.max(450, (cards.length - 1) * 450);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
-                start: "center center",
+                start: "top top",
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
