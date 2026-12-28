@@ -876,8 +876,6 @@ if (!window.__cmGsapSectionsLoaded) {
             wrapper.style.flexDirection = "row";
             wrapper.style.flexWrap = "nowrap";
             wrapper.style.alignItems = "center";
-            wrapper.style.height = "100vh";
-            wrapper.style.minHeight = "100vh";
             wrapper.style.overflow = "hidden";
             wrapper.style.boxSizing = "border-box";
 
@@ -891,11 +889,11 @@ if (!window.__cmGsapSectionsLoaded) {
             stage.style.flex = "1 1 0%";
             stage.style.minWidth = "0";
             stage.style.position = "relative";
-            stage.style.overflow = "visible";
+            stage.style.overflow = "hidden";
             stage.style.gap = "0px";
             stage.style.paddingBottom = "0px";
 
-            var topBuffer = 16;
+            var topBuffer = 24;
             var measuredMaxH = 0;
             var entryOffset = 720;
 
@@ -917,7 +915,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!changed && measuredMaxH > 0) return;
 
                 measuredMaxH = nextMax;
-                entryOffset = Math.max(window.innerHeight, measuredMaxH + 120);
+                entryOffset = measuredMaxH;
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -969,11 +967,10 @@ if (!window.__cmGsapSectionsLoaded) {
                     tl.to(
                         cards[p],
                         {
-                            y: -(depth * 24),
+                            y: -(depth * 14),
                             scale: Math.max(0.92, 1 - depth * 0.03),
-                            opacity: 0,
-                            duration: 0.45,
-                            ease: "power1.out"
+                            duration: 1,
+                            ease: "none"
                         },
                         stepStart
                     );
@@ -991,7 +988,7 @@ if (!window.__cmGsapSectionsLoaded) {
             var totalScroll = Math.max(450, (cards.length - 1) * 450);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
-                start: "top top",
+                start: "center center",
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
