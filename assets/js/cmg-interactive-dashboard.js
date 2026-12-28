@@ -1,8 +1,9 @@
 /**
- * CMGalaxy Interactive Overall Dashboard + Hightouch Story Overlay ([cmg_interactive_dashboard])
- * Powers channel switching, live KPI counters, interactive Platform Comparison,
- * Attribution Gap Orders/Revenue toggle, Top 10 Products SVG donut, Scroll-to-Fullscreen,
- * and Hightouch-style GSAP Pan/Zoom + Approval Morph + Radial Dissolve.
+ * CMGalaxy Interactive Overall Dashboard ([cmg_interactive_dashboard])
+ * - Live channel switching & GSAP KPI counters
+ * - Interactive Platform Comparison, Attribution Gap Orders/Revenue, Top 10 Products
+ * - Integrated Ads & Creatives studio inside the same dashboard
+ * - Auto Demo & Product Tour spotlighting inside the dashboard + Scroll-to-Fullscreen
  */
 (function () {
 	'use strict';
@@ -97,6 +98,18 @@
 		var filterSelects = root.querySelectorAll('[data-cmg-filter]');
 		var searchBtn = root.querySelector('[data-cmg-search]');
 
+		var analyticsView = root.querySelector('[data-cmg-view="analytics"]');
+		var adsView = root.querySelector('[data-cmg-view="ads"]');
+		var openAdsBtn = root.querySelector('[data-cmg-open-ads]');
+		var backOverallBtn = root.querySelector('[data-cmg-back-overall]');
+		var approveAllBtn = root.querySelector('[data-cmg-approve-all]');
+		var reviewBadges = root.querySelectorAll('[data-sh-status="review"]');
+		var approvedBadges = root.querySelectorAll('[data-sh-status="approved"]');
+
+		var autoDemoBtn = root.querySelector('[data-cmg-auto-demo]');
+		var demoLabelEl = root.querySelector('[data-cmg-demo-label]');
+		var tourBtn = root.querySelector('[data-cmg-tour-btn]');
+
 		var kpiEls = {
 			spends: root.querySelector('[data-kpi="spends"]'),
 			impressions: root.querySelector('[data-kpi="impressions"]'),
@@ -108,7 +121,6 @@
 			ordersValue: root.querySelector('[data-kpi="ordersValue"]')
 		};
 
-		// Paint KPI text
 		function paintKpis(v) {
 			if (kpiEls.spends) kpiEls.spends.textContent = fmtMoney(v.spends);
 			if (kpiEls.impressions) kpiEls.impressions.textContent = fmtInt(v.impressions);
@@ -120,21 +132,55 @@
 			if (kpiEls.ordersValue) kpiEls.ordersValue.textContent = fmtMoney(v.ordersValue);
 		}
 
+		function showView(viewName) {
+			if (!analyticsView || !adsView) return;
+			if (viewName === 'ads') {
+				analyticsView.classList.add('hidden');
+				adsView.classList.remove('hidden');
+				adsView.classList.add('flex');
+			} else {
+				adsView.classList.add('hidden');
+				adsView.classList.remove('flex');
+				analyticsView.classList.remove('hidden');
+			}
+		}
+
+		function setApprovedState(isApproved, animatePop) {
+			reviewBadges.forEach(function (el) { el.classList.toggle('hidden', isApproved); });
+			approvedBadges.forEach(function (el, idx) {
+				if (isApproved) {
+					el.classList.remove('hidden');
+					if (animatePop && hasGsap) {
+						window.gsap.fromTo(el, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, delay: idx * 0.08, ease: 'back.out(2)' });
+					}
+				} else {
+					el.classList.add('hidden');
+				}
+			});
+		}
+
 		function setChannel(key, animate) {
-			var base = CHANNEL_DATA[key] || CHANNEL_DATA.overall;
 			state.channel = key;
-			if (viewTitleEl) viewTitleEl.textContent = base.title;
 
 			navBtns.forEach(function (btn) {
 				var active = btn.getAttribute('data-cmg-channel') === key;
 				if (active) {
-					btn.classList.add('bg-[#3A7DFF]', 'text-white', 'font-medium');
+					btn.classList.add('bg-[#1D6BFF]', 'text-white', 'font-medium');
 					btn.classList.remove('bg-transparent', 'text-[#475569]', 'hover:bg-slate-50');
 				} else {
-					btn.classList.remove('bg-[#3A7DFF]', 'text-white', 'font-medium');
+					btn.classList.remove('bg-[#1D6BFF]', 'text-white', 'font-medium');
 					btn.classList.add('bg-transparent', 'text-[#475569]', 'hover:bg-slate-50');
 				}
 			});
+
+			if (key === 'ads') {
+				showView('ads');
+				return;
+			}
+
+			showView('analytics');
+			var base = CHANNEL_DATA[key] || CHANNEL_DATA.overall;
+			if (viewTitleEl) viewTitleEl.textContent = base.title;
 
 			var m = state.multiplier;
 			var target = {
@@ -172,9 +218,14 @@
 
 		navBtns.forEach(function (btn) {
 			btn.addEventListener('click', function () {
+				stopAutoDemo();
 				setChannel(btn.getAttribute('data-cmg-channel'), true);
 			});
 		});
+
+		if (openAdsBtn) openAdsBtn.addEventListener('click', function () { stopAutoDemo(); setChannel('ads', true); });
+		if (backOverallBtn) backOverallBtn.addEventListener('click', function () { stopAutoDemo(); setChannel('overall', true); });
+		if (approveAllBtn) approveAllBtn.addEventListener('click', function () { setApprovedState(true, true); });
 
 		function applyFilters() {
 			var score = 1;
@@ -182,7 +233,7 @@
 				if (sel.value && sel.value !== 'all') score *= 0.84;
 			});
 			state.multiplier = Math.max(0.45, Math.min(1.15, score));
-			setChannel(state.channel, true);
+			setChannel(state.channel === 'ads' ? 'overall' : state.channel, true);
 		}
 		filterSelects.forEach(function (sel) { sel.addEventListener('change', applyFilters); });
 		if (searchBtn) searchBtn.addEventListener('click', applyFilters);
@@ -210,31 +261,33 @@
 			last: root.querySelector('[data-gap-val="last"]'),
 			total: root.querySelector('[data-gap-val="total"]')
 		};
+		function setGapMode(mode) {
+			gapTabs.forEach(function (t) {
+				var on = t.getAttribute('data-cmg-gap-tab') === mode;
+				t.classList.toggle('bg-white', on);
+				t.classList.toggle('text-slate-900', on);
+				t.classList.toggle('font-medium', on);
+				t.classList.toggle('shadow-sm', on);
+				t.classList.toggle('bg-transparent', !on);
+				t.classList.toggle('text-slate-500', !on);
+			});
+			if (mode === 'revenue') {
+				if (gapVals.google) gapVals.google.textContent = '$118,400';
+				if (gapVals.meta) gapVals.meta.textContent = '$264,120';
+				if (gapVals.agg) gapVals.agg.textContent = '$382,520';
+				if (gapVals.last) gapVals.last.textContent = '$314,900';
+				if (gapVals.total) gapVals.total.textContent = '$1,079,940';
+			} else {
+				if (gapVals.google) gapVals.google.textContent = '80 Orders';
+				if (gapVals.meta) gapVals.meta.textContent = '178 Orders';
+				if (gapVals.agg) gapVals.agg.textContent = '250 Orders';
+				if (gapVals.last) gapVals.last.textContent = '212 Orders';
+				if (gapVals.total) gapVals.total.textContent = '720 Orders';
+			}
+		}
 		gapTabs.forEach(function (tab) {
 			tab.addEventListener('click', function () {
-				var mode = tab.getAttribute('data-cmg-gap-tab');
-				gapTabs.forEach(function (t) {
-					var on = t.getAttribute('data-cmg-gap-tab') === mode;
-					t.classList.toggle('bg-white', on);
-					t.classList.toggle('text-slate-900', on);
-					t.classList.toggle('font-medium', on);
-					t.classList.toggle('shadow-sm', on);
-					t.classList.toggle('bg-transparent', !on);
-					t.classList.toggle('text-slate-500', !on);
-				});
-				if (mode === 'revenue') {
-					if (gapVals.google) gapVals.google.textContent = '$118,400';
-					if (gapVals.meta) gapVals.meta.textContent = '$264,120';
-					if (gapVals.agg) gapVals.agg.textContent = '$382,520';
-					if (gapVals.last) gapVals.last.textContent = '$314,900';
-					if (gapVals.total) gapVals.total.textContent = '$1,079,940';
-				} else {
-					if (gapVals.google) gapVals.google.textContent = '80 Orders';
-					if (gapVals.meta) gapVals.meta.textContent = '178 Orders';
-					if (gapVals.agg) gapVals.agg.textContent = '250 Orders';
-					if (gapVals.last) gapVals.last.textContent = '212 Orders';
-					if (gapVals.total) gapVals.total.textContent = '720 Orders';
-				}
+				setGapMode(tab.getAttribute('data-cmg-gap-tab'));
 			});
 		});
 
@@ -272,6 +325,81 @@
 			});
 		}
 
+		// Built-in Auto Demo / Product Tour (spotlights inside the dashboard + shows Ads & Creatives view)
+		var demoTimer = null;
+		var demoRunning = false;
+		var spotEls = {
+			kpis: root.querySelector('[data-cmg-spot="kpis"]'),
+			comparison: root.querySelector('[data-cmg-spot="comparison"]'),
+			gap: root.querySelector('[data-cmg-spot="gap"]'),
+			donuts: root.querySelector('[data-cmg-spot="donuts"]')
+		};
+
+		function clearSpots() {
+			Object.keys(spotEls).forEach(function (k) {
+				if (spotEls[k]) spotEls[k].classList.remove('cmg-id-focus-ring');
+			});
+		}
+
+		function stopAutoDemo() {
+			demoRunning = false;
+			if (demoTimer) {
+				clearTimeout(demoTimer);
+				demoTimer = null;
+			}
+			clearSpots();
+			if (demoLabelEl) demoLabelEl.textContent = 'Auto Demo';
+		}
+
+		function startAutoDemo() {
+			stopAutoDemo();
+			demoRunning = true;
+			if (demoLabelEl) demoLabelEl.textContent = 'Demo Running';
+
+			var step = 0;
+			function runNext() {
+				if (!demoRunning) return;
+				clearSpots();
+
+				if (step === 0) {
+					setChannel('overall', true);
+					if (spotEls.kpis) spotEls.kpis.classList.add('cmg-id-focus-ring');
+				} else if (step === 1) {
+					if (spotEls.comparison) spotEls.comparison.classList.add('cmg-id-focus-ring');
+					setGapMode('revenue');
+				} else if (step === 2) {
+					if (spotEls.gap) spotEls.gap.classList.add('cmg-id-focus-ring');
+					setGapMode('orders');
+				} else if (step === 3) {
+					if (spotEls.donuts) spotEls.donuts.classList.add('cmg-id-focus-ring');
+				} else if (step === 4) {
+					setApprovedState(false, false);
+					setChannel('ads', true);
+				} else if (step === 5) {
+					setApprovedState(true, true);
+				} else {
+					setChannel('google', true);
+				}
+
+				step = (step + 1) % 7;
+				demoTimer = setTimeout(runNext, 2600);
+			}
+
+			runNext();
+		}
+
+		if (autoDemoBtn) {
+			autoDemoBtn.addEventListener('click', function () {
+				if (demoRunning) stopAutoDemo();
+				else startAutoDemo();
+			});
+		}
+		if (tourBtn) {
+			tourBtn.addEventListener('click', function () {
+				startAutoDemo();
+			});
+		}
+
 		// Scroll-to-Fullscreen Expand (GSAP ScrollTrigger)
 		if (hasGsap && typeof window.ScrollTrigger !== 'undefined') {
 			window.gsap.registerPlugin(window.ScrollTrigger);
@@ -294,7 +422,7 @@
 
 				window.gsap.fromTo(
 					expandStage,
-					{ scale: startScale, borderRadius: '22px', transformOrigin: 'center center' },
+					{ scale: startScale, borderRadius: '20px', transformOrigin: 'center center' },
 					{
 						scale: 1,
 						borderRadius: '0px',
@@ -311,173 +439,15 @@
 					}
 				);
 			}
-		}
 
-		// Hightouch-style Story Overlay (Pan/Zoom + Approval Morph + Radial Dissolve)
-		if (hasGsap && root.dataset.story !== '0') {
-			initStoryOverlay(root);
-		}
-	}
-
-	function initStoryOverlay(root) {
-		var gsap = window.gsap;
-		var canvasLayer = root.querySelector('[data-cmg-story-canvas]');
-		var panStage = root.querySelector('[data-cmg-pan-stage]');
-		var pulseRing = root.querySelector('[data-cmg-pulse-ring]');
-		var launchBtn = root.querySelector('[data-launch-button]');
-		var stepBtns = root.querySelectorAll('[data-story-step]');
-		var toggleBtn = root.querySelector('[data-story-toggle]');
-		var toggleLabel = root.querySelector('[data-story-toggle-label]');
-		var replayBtn = root.querySelector('[data-story-replay]');
-		var reviewBadges = root.querySelectorAll('[data-sh-status="review"]');
-		var approvedBadges = root.querySelectorAll('[data-sh-status="approved"]');
-
-		if (!canvasLayer || !panStage) return;
-
-		var isPaused = false;
-		var tl = null;
-
-		function setStepUi(activeIdx) {
-			stepBtns.forEach(function (btn, idx) {
-				if (idx === activeIdx) {
-					btn.classList.add('bg-white', 'text-slate-900');
-					btn.classList.remove('bg-white/10', 'text-white');
-				} else {
-					btn.classList.remove('bg-white', 'text-slate-900');
-					btn.classList.add('bg-white/10', 'text-white');
-				}
-			});
-		}
-
-		function setApprovedState(isApproved, animatePop) {
-			reviewBadges.forEach(function (el) { el.classList.toggle('hidden', isApproved); });
-			approvedBadges.forEach(function (el, idx) {
-				if (isApproved) {
-					el.classList.remove('hidden');
-					if (animatePop) {
-						gsap.fromTo(el, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, delay: idx * 0.08, ease: 'back.out(2)' });
-					} else {
-						gsap.set(el, { scale: 1, opacity: 1 });
-					}
-				} else {
-					el.classList.add('hidden');
-				}
-			});
-		}
-
-		function buildTimeline() {
-			if (tl) tl.kill();
-			var winW = canvasLayer.getBoundingClientRect().width || 1000;
-			var isDesktop = winW >= 768;
-			var maxDissolve = Math.round(winW * 1.45) + 360;
-
-			setApprovedState(false, false);
-			canvasLayer.style.setProperty('--dissolve', '0px');
-			canvasLayer.style.pointerEvents = 'auto';
-
-			tl = gsap.timeline({ repeat: -1, repeatDelay: 0.8, paused: true });
-
-			tl.addLabel('step0')
-				.call(function () {
-					setStepUi(0);
-					setApprovedState(false, false);
-					canvasLayer.style.pointerEvents = 'auto';
-				})
-				.set(canvasLayer, { '--dissolve': '0px', opacity: 1 })
-				.to(panStage, { x: 0, y: 0, scale: 1, duration: 0.65, ease: 'power3.inOut' })
-				.to({}, { duration: 1.4 })
-
-				.addLabel('step1')
-				.call(function () { setStepUi(1); })
-				.to(panStage, {
-					x: isDesktop ? -Math.round(winW * 0.27) : 0,
-					y: isDesktop ? -10 : 0,
-					scale: isDesktop ? 1.32 : 1.03,
-					duration: 0.95,
-					ease: 'power3.inOut'
-				})
-				.to({}, { duration: 1.2 })
-
-				.addLabel('step2')
-				.call(function () {
-					setStepUi(2);
-					setApprovedState(true, true);
-				})
-				.to({}, { duration: 1.0 })
-				.to(panStage, { x: 0, y: 0, scale: 1, duration: 0.75, ease: 'power3.inOut' })
-				.to(launchBtn, { scale: 1.07, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.inOut' })
-
-				.addLabel('step3')
-				.call(function () {
-					setStepUi(3);
-					canvasLayer.style.pointerEvents = 'none';
-				})
-				.fromTo(pulseRing, { opacity: 0.85, scale: 0.2 }, { opacity: 0, scale: 26, duration: 1.25, ease: 'power2.out' }, 'step3')
-				.to(canvasLayer, { '--dissolve': maxDissolve + 'px', duration: 1.35, ease: 'power2.inOut' }, 'step3')
-				.to({}, { duration: 3.8 })
-				.set(canvasLayer, { opacity: 0, '--dissolve': '0px' })
-				.to(canvasLayer, { opacity: 1, duration: 0.55, ease: 'power2.out' });
-		}
-
-		buildTimeline();
-
-		stepBtns.forEach(function (btn) {
-			btn.addEventListener('click', function () {
-				var idx = parseInt(btn.getAttribute('data-story-step'), 10);
-				if (!tl) return;
-				tl.seek('step' + idx);
-				if (isPaused) tl.pause();
-				else tl.play();
-			});
-		});
-
-		if (toggleBtn) {
-			toggleBtn.addEventListener('click', function () {
-				if (!tl) return;
-				isPaused = !isPaused;
-				if (isPaused) {
-					tl.pause();
-					if (toggleLabel) toggleLabel.textContent = 'Play';
-				} else {
-					tl.play();
-					if (toggleLabel) toggleLabel.textContent = 'Pause';
-				}
-			});
-		}
-
-		if (replayBtn) {
-			replayBtn.addEventListener('click', function () {
-				isPaused = false;
-				if (toggleLabel) toggleLabel.textContent = 'Pause';
-				buildTimeline();
-				if (tl) tl.play(0);
-			});
-		}
-
-		if (launchBtn) {
-			launchBtn.addEventListener('click', function () {
-				if (!tl) return;
-				isPaused = false;
-				if (toggleLabel) toggleLabel.textContent = 'Pause';
-				tl.play('step2');
-			});
-		}
-
-		var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!reduced) {
-			if (typeof window.ScrollTrigger !== 'undefined') {
-				gsap.registerPlugin(window.ScrollTrigger);
+			if (root.dataset.autoDemo !== '0' && !reducedMotion) {
 				window.ScrollTrigger.create({
 					trigger: root,
-					start: 'top 82%',
+					start: 'top 75%',
 					once: true,
-					onEnter: function () { if (tl && !isPaused) tl.play(0); }
+					onEnter: startAutoDemo
 				});
-			} else if (tl) {
-				tl.play(0);
 			}
-		} else if (tl) {
-			tl.seek('step3');
 		}
 	}
 
