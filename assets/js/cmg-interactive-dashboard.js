@@ -662,6 +662,47 @@
 
 			if (typeof window.ScrollTrigger !== 'undefined') {
 				window.gsap.registerPlugin(window.ScrollTrigger);
+
+				var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				var expandStage = root.querySelector('[data-cmg-expand-stage]');
+				if (expandStage && root.dataset.scrollExpand !== '0' && !reducedMotion) {
+					var rect = root.getBoundingClientRect();
+					var winW = document.documentElement.clientWidth || window.innerWidth;
+					var startScale = (rect.width > 0 && rect.width < winW - 20)
+						? Math.max(0.76, Math.min(0.95, rect.width / winW))
+						: (winW <= 767 ? 0.92 : 0.84);
+
+					expandStage.style.width = winW + 'px';
+					expandStage.style.maxWidth = winW + 'px';
+					expandStage.style.marginLeft = 'calc(50% - ' + (winW / 2) + 'px)';
+					expandStage.style.marginRight = 'calc(50% - ' + (winW / 2) + 'px)';
+					expandStage.style.willChange = 'transform, border-radius';
+					expandStage.style.backfaceVisibility = 'hidden';
+
+					window.gsap.fromTo(
+						expandStage,
+						{
+							scale: startScale,
+							borderRadius: '22px',
+							transformOrigin: 'center center'
+						},
+						{
+							scale: 1,
+							borderRadius: '0px',
+							force3D: true,
+							ease: 'none',
+							scrollTrigger: {
+								trigger: root,
+								start: 'top 90%',
+								end: 'top 15%',
+								scrub: 0.6,
+								refreshPriority: -40,
+								invalidateOnRefresh: true
+							}
+						}
+					);
+				}
+
 				var kpis = root.querySelectorAll('[data-cmg-kpi-card]');
 				if (kpis.length) {
 					window.gsap.from(kpis, {

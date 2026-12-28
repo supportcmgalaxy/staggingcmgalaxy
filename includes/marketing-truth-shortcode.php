@@ -143,7 +143,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 		}
 	</style>
 
-	<section class="cmg-mt-section relative w-full overflow-hidden py-14 sm:py-16 lg:py-24 text-white">
+	<section class="cmg-mt-section relative w-full overflow-x-clip py-14 sm:py-16 lg:py-24 text-white">
 		<div class="mx-auto w-full px-[8%] box-border">
 
 			<!-- Top Rating Pill -->
@@ -188,8 +188,9 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			</div>
 
 			<!-- Dashboard Mockup (Interactive or Image from cmg_insights_cta) -->
+			<?php $is_interactive = in_array( strtolower( (string) $atts['interactive'] ), array( '1', 'true', 'yes' ), true ); ?>
 			<div class="relative mt-8 sm:mt-10 lg:mt-12 w-full">
-				<?php if ( in_array( strtolower( (string) $atts['interactive'] ), array( '1', 'true', 'yes' ), true ) && function_exists( 'cmg_interactive_dashboard_shortcode' ) ) : ?>
+				<?php if ( $is_interactive && function_exists( 'cmg_interactive_dashboard_shortcode' ) ) : ?>
 					<?php echo cmg_interactive_dashboard_shortcode( array( 'wrapped' => '1' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
 					<div class="cmg-mt-obj-frame rounded-b-2xl">
@@ -205,43 +206,43 @@ function cmg_marketing_truth_shortcode( $atts ) {
 								 decoding="async" />
 						<?php endif; ?>
 					</div>
+
+					<!-- Floating Avatar Left -->
+					<div class="hidden md:block absolute top-[28%] -left-8 lg:-left-11 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+						<?php if ( ! empty( $atts['avatar_left'] ) && filter_var( $atts['avatar_left'], FILTER_VALIDATE_URL ) ) : ?>
+							<img src="<?php echo esc_url( $atts['avatar_left'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+						<?php else : ?>
+							<?php echo cmg_mt_avatar_svg( '#fde68a', '#f59e0b', '#e6b89c', '#5c3a21', '#1e3a8a', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php endif; ?>
+						<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#3b82f6] text-white shadow ring-2 ring-[#071238]">
+							<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M3 12h2V8H3v4zm4 0h2V4H7v8zm4 0h2V6h-2v6z"/></svg>
+						</span>
+					</div>
+
+					<!-- Floating Avatar Top-Right -->
+					<div class="hidden md:block absolute top-2 -right-8 lg:-right-10 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+						<?php if ( ! empty( $atts['avatar_top_right'] ) && filter_var( $atts['avatar_top_right'], FILTER_VALIDATE_URL ) ) : ?>
+							<img src="<?php echo esc_url( $atts['avatar_top_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+						<?php else : ?>
+							<?php echo cmg_mt_avatar_svg( '#c7d2fe', '#6366f1', '#8d5524', '#1f1b24', '#0f172a', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php endif; ?>
+						<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-[#071238]">
+							<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.5 3.6L13 6.6l-3.5 1.5L8 11.7 6.5 8.1 3 6.6l3.5-1.5L8 1.5z"/></svg>
+						</span>
+					</div>
+
+					<!-- Floating Avatar Bottom-Right -->
+					<div class="hidden md:block absolute -bottom-6 right-16 lg:right-28 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+						<?php if ( ! empty( $atts['avatar_bot_right'] ) && filter_var( $atts['avatar_bot_right'], FILTER_VALIDATE_URL ) ) : ?>
+							<img src="<?php echo esc_url( $atts['avatar_bot_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+						<?php else : ?>
+							<?php echo cmg_mt_avatar_svg( '#d1fae5', '#34d399', '#f1c27d', '#3e2723', '#1e293b', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php endif; ?>
+						<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-[#071238]">
+							<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><circle cx="4.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.5" cy="8" r="1.2"/></svg>
+						</span>
+					</div>
 				<?php endif; ?>
-
-				<!-- Floating Avatar Left -->
-				<div class="hidden md:block absolute top-[28%] -left-8 lg:-left-11 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
-					<?php if ( ! empty( $atts['avatar_left'] ) && filter_var( $atts['avatar_left'], FILTER_VALIDATE_URL ) ) : ?>
-						<img src="<?php echo esc_url( $atts['avatar_left'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
-					<?php else : ?>
-						<?php echo cmg_mt_avatar_svg( '#fde68a', '#f59e0b', '#e6b89c', '#5c3a21', '#1e3a8a', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php endif; ?>
-					<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#3b82f6] text-white shadow ring-2 ring-[#071238]">
-						<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M3 12h2V8H3v4zm4 0h2V4H7v8zm4 0h2V6h-2v6z"/></svg>
-					</span>
-				</div>
-
-				<!-- Floating Avatar Top-Right -->
-				<div class="hidden md:block absolute top-2 -right-8 lg:-right-10 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
-					<?php if ( ! empty( $atts['avatar_top_right'] ) && filter_var( $atts['avatar_top_right'], FILTER_VALIDATE_URL ) ) : ?>
-						<img src="<?php echo esc_url( $atts['avatar_top_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
-					<?php else : ?>
-						<?php echo cmg_mt_avatar_svg( '#c7d2fe', '#6366f1', '#8d5524', '#1f1b24', '#0f172a', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php endif; ?>
-					<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-[#071238]">
-						<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.5 3.6L13 6.6l-3.5 1.5L8 11.7 6.5 8.1 3 6.6l3.5-1.5L8 1.5z"/></svg>
-					</span>
-				</div>
-
-				<!-- Floating Avatar Bottom-Right -->
-				<div class="hidden md:block absolute -bottom-6 right-16 lg:right-28 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
-					<?php if ( ! empty( $atts['avatar_bot_right'] ) && filter_var( $atts['avatar_bot_right'], FILTER_VALIDATE_URL ) ) : ?>
-						<img src="<?php echo esc_url( $atts['avatar_bot_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
-					<?php else : ?>
-						<?php echo cmg_mt_avatar_svg( '#d1fae5', '#34d399', '#f1c27d', '#3e2723', '#1e293b', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php endif; ?>
-					<span class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-white shadow ring-2 ring-[#071238]">
-						<svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><circle cx="4.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="11.5" cy="8" r="1.2"/></svg>
-					</span>
-				</div>
 			</div>
 
 			<!-- Features Subheading & 3-Column Unified Card Grid -->

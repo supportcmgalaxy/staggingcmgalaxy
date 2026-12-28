@@ -49,6 +49,7 @@ function cmg_interactive_dashboard_shortcode( $atts ) {
 			'lex_title'    => "Hello, I'm Lex",
 			'lex_subtitle' => 'Your AI Assistant, Ready to help you with your marketing data analysis needs!',
 			'wrapped'      => '1',
+			'scroll_expand'=> '1',
 		),
 		$atts,
 		'cmg_interactive_dashboard'
@@ -56,8 +57,9 @@ function cmg_interactive_dashboard_shortcode( $atts ) {
 
 	cmg_enqueue_interactive_dashboard_assets();
 
-	$logo_url = get_template_directory_uri() . '/assets/images/cmg-dashboard-logo.png';
-	$is_wrap  = ( '0' !== (string) $atts['wrapped'] && 'false' !== strtolower( (string) $atts['wrapped'] ) );
+	$logo_url  = get_template_directory_uri() . '/assets/images/cmg-dashboard-logo.png';
+	$is_wrap   = ( '0' !== (string) $atts['wrapped'] && 'false' !== strtolower( (string) $atts['wrapped'] ) );
+	$is_expand = ( '0' !== (string) $atts['scroll_expand'] && 'false' !== strtolower( (string) $atts['scroll_expand'] ) );
 
 	$nav_items = array(
 		array( 'key' => 'dashboard', 'label' => 'Dashboard', 'icon' => '<path d="M3 10.5L10 4l7 6.5V17a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1v-6.5z"/>' ),
@@ -106,8 +108,8 @@ function cmg_interactive_dashboard_shortcode( $atts ) {
 		}
 	</style>
 
-	<div class="cmg-id-root w-full" data-cmg-interactive-dashboard>
-		<div class="<?php echo $is_wrap ? 'rounded-[22px] p-1.5 sm:p-2.5 bg-white/15 border border-solid border-white/25 shadow-2xl backdrop-blur-sm' : ''; ?> flex flex-col lg:flex-row gap-3 items-stretch">
+	<div class="cmg-id-root w-full" data-cmg-interactive-dashboard data-scroll-expand="<?php echo $is_expand ? '1' : '0'; ?>">
+		<div data-cmg-expand-stage class="<?php echo $is_wrap ? 'rounded-[22px] p-1.5 sm:p-2.5 lg:p-4 bg-white/15 border border-solid border-white/25 shadow-2xl backdrop-blur-sm' : ''; ?> <?php echo $is_expand ? 'lg:min-h-[88vh]' : ''; ?> flex flex-col lg:flex-row gap-3 items-stretch box-border">
 
 			<!-- LEFT: Main CMGalaxy Dashboard Card -->
 			<div class="flex-1 min-w-0 bg-white rounded-[17px] border border-solid border-[#E0E9F9] overflow-hidden flex flex-col lg:flex-row text-[#0F172A] shadow-sm">
