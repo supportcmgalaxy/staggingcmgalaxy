@@ -114,8 +114,8 @@ function cmg_orbit_integrations_shortcode( $atts ) {
 			font-weight: 400;
 		}
 		.orbit-copy h1 {
-			font-size: clamp(32px, 4.6vw, 56px);
-			font-weight: 600;
+			font-size: clamp(32px, 4.6vw, 44px);
+			font-weight: 500;
 			letter-spacing: -0.03em;
 			line-height: 1.12;
 			margin: 0 0 28px;

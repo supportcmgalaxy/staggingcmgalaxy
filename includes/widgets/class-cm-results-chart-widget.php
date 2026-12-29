@@ -175,7 +175,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 			<div class="cm-rc-section relative w-full overflow-hidden pt-6 md:pt-6 pb-6 md:pb-12 px-4 md:px-6">
 				<canvas class="cm-rc-canvas absolute inset-0 w-full h-full pointer-events-none opacity-45 md:opacity-100"></canvas>
 				<div class="relative z-10">
-					<h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 md:mb-10 leading-tight">
+					<h2 class="text-3xl md:text-[44px] font-medium text-slate-900 mb-6 md:mb-10 leading-tight">
 						<?php echo esc_html( $s['heading_before'] ); ?><span class="text-blue-500"><?php echo esc_html( $s['heading_highlight'] ); ?></span><?php echo esc_html( $s['heading_after'] ); ?>
 					</h2>
 					<div class="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-5 md:gap-6 md:max-w-xs">

@@ -1562,7 +1562,7 @@ if (!function_exists('cmg_glossary_shortcode')) {
         ?>
         <style>
           .wd-glossary-wrapper {
-            font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Onest', sans-serif;
             max-width: 1200px;
             margin: 0 auto;
             padding: 40px 20px;

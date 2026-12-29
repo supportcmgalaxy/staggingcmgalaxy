@@ -99,7 +99,7 @@ function cmg_interactive_dashboard_shortcode( $atts ) {
 	?>
 	<style>
 		.cmg-id-root {
-			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			font-family: 'Onest', sans-serif;
 		}
 		.cmg-id-nav-scroll::-webkit-scrollbar {
 			height: 4px;

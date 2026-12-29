@@ -112,7 +112,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 				radial-gradient(62% 52% at 12% 72%, rgba(28, 86, 224, 0.72) 0%, rgba(16, 52, 160, 0.28) 46%, rgba(5, 11, 36, 0) 78%),
 				radial-gradient(50% 42% at 88% 14%, rgba(30, 64, 175, 0.34) 0%, rgba(5, 11, 36, 0) 70%),
 				linear-gradient(180deg, #04091e 0%, #071238 48%, #0a1f66 100%);
-			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			font-family: 'Onest', sans-serif;
 		}
 		.cmg-mt-gradient {
 			background: linear-gradient(90deg, #4b8bff 0%, #38bdf8 50%, #34d399 100%);
@@ -175,7 +175,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 
 			<!-- Heading & Subtitle -->
 			<div class="w-full text-center">
-				<h2 class="m-0 text-[26px] sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.24] text-white">
+				<h2 class="m-0 text-[26px] sm:text-4xl lg:text-[44px] font-medium tracking-tight leading-[1.24] text-white">
 					<?php echo esc_html( $atts['title_before'] ); ?>
 					<span class="cmg-mt-gradient">
 						<?php echo esc_html( $atts['title_highlight'] ); ?>

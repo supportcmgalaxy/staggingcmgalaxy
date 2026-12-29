@@ -68,7 +68,7 @@ function cmg_insights_cta_shortcode( $atts ) {
 			box-sizing: border-box;
 			overflow-x: clip;
 			background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 38%, #e4f0ff 72%, #ffffff 100%);
-			font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			font-family: 'Onest', sans-serif;
 		}
 		.cmg-ic-container {
 			/* max-width: 1140px; */
