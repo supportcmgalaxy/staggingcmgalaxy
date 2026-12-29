@@ -1,5 +1,11 @@
 if (!window.__cmGsapSectionsLoaded) {
     window.__cmGsapSectionsLoaded = true;
+    if (typeof gsap !== "undefined" && gsap.ticker && typeof gsap.ticker.lagSmoothing === "function") {
+        gsap.ticker.lagSmoothing(500, 33);
+    }
+    if (typeof ScrollTrigger !== "undefined" && typeof ScrollTrigger.config === "function") {
+        ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+    }
     (function () {
         "use strict";
 
@@ -122,7 +128,7 @@ if (!window.__cmGsapSectionsLoaded) {
             ScrollSmoother.create({
                 wrapper: "#smooth-wrapper",
                 content: "#smooth-content",
-                smooth: 1.0,
+                smooth: 0.65,
                 effects: false,
                 smoothTouch: false,
                 ignoreMobileResize: true
@@ -142,6 +148,17 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (targetEl) {
                     e.preventDefault();
                     smoother.scrollTo(targetEl, true, "top top");
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key !== "Home") return;
+                var tag = e.target && e.target.tagName;
+                if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+                var smoother = ScrollSmoother.get();
+                if (smoother) {
+                    e.preventDefault();
+                    smoother.scrollTo(0, true);
                 }
             });
         }
@@ -378,8 +395,9 @@ if (!window.__cmGsapSectionsLoaded) {
                     end: "+=" + totalScroll,
                     pin: pinTarget,
                     pinSpacing: true,
+                    anticipatePin: 1,
                     refreshPriority: 10,
-                    scrub: 0.45,
+                    scrub: 0.35,
                     animation: tl,
                     invalidateOnRefresh: true,
                     onUpdate: function () {
@@ -772,7 +790,7 @@ if (!window.__cmGsapSectionsLoaded) {
             var scrollEnabled = section.getAttribute("data-scroll") !== "false";
             var stInstance = null;
 
-            if (scrollEnabled && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+            if (window.innerWidth > 767 && scrollEnabled && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
                 gsap.registerPlugin(ScrollTrigger);
 
                 var scrollDistance = Math.max(450, (total - 1) * 450);
@@ -783,6 +801,7 @@ if (!window.__cmGsapSectionsLoaded) {
                     end: "+=" + scrollDistance,
                     pin: true,
                     pinSpacing: true,
+                    anticipatePin: 1,
                     fastScrollEnd: true,
                     refreshPriority: -10,
                     invalidateOnRefresh: true,
@@ -1011,8 +1030,9 @@ if (!window.__cmGsapSectionsLoaded) {
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
+                anticipatePin: 1,
                 refreshPriority: 5,
-                scrub: 0.5,
+                scrub: 0.35,
                 animation: tl,
                 invalidateOnRefresh: true,
                 onUpdate: syncActiveFromTimeline,
@@ -1220,6 +1240,7 @@ window.addEventListener("load", function () {
     "use strict";
 
     function initScrollShrink() {
+        if (window.innerWidth <= 767) return;
         if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
             return;
         }
@@ -1289,7 +1310,6 @@ window.addEventListener("load", function () {
                 parentEl.dataset.cmTrGrad = "1";
                 parentEl.classList.add("cm-tr-word");
                 parentEl.style.opacity = "0.22";
-                parentEl.style.filter = "grayscale(1)";
                 wordSpans.push(parentEl);
                 return;
             }
@@ -1316,6 +1336,7 @@ window.addEventListener("load", function () {
     }
 
     function initTextReveal() {
+        if (window.innerWidth <= 767) return;
         if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
             return;
         }
@@ -1333,14 +1354,13 @@ window.addEventListener("load", function () {
 
             gsap.to(words, {
                 opacity: 1,
-                filter: "grayscale(0)",
                 stagger: 0.08,
                 ease: "none",
                 scrollTrigger: {
                     trigger: el,
                     start: "top 80%",
                     end: "bottom 45%",
-                    scrub: 0.5,
+                    scrub: 0.35,
                     refreshPriority: -30,
                     invalidateOnRefresh: true
                 }
@@ -1376,7 +1396,7 @@ window.addEventListener("load", function () {
         camera.position.z = 10;
 
         var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(width, height, false);
 
         var halfH = Math.tan((45 * Math.PI) / 360) * 10;
@@ -1434,7 +1454,7 @@ window.addEventListener("load", function () {
         dotGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
         dotGeo.setAttribute("aAlpha", new THREE.BufferAttribute(currFades, 1));
 
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         var dotMat = new THREE.ShaderMaterial({
             transparent: true,
             depthWrite: false,
@@ -1550,13 +1570,15 @@ window.addEventListener("load", function () {
 
             if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
                 gsap.registerPlugin(ScrollTrigger);
+                var isMobileRc = window.innerWidth <= 767;
                 ScrollTrigger.create({
                     trigger: section,
-                    start: "center center",
-                    end: "+=1100",
-                    pin: true,
-                    pinSpacing: true,
-                    scrub: 1.0,
+                    start: isMobileRc ? "top 85%" : "center center",
+                    end: isMobileRc ? "center 45%" : "+=1100",
+                    pin: !isMobileRc,
+                    pinSpacing: !isMobileRc,
+                    anticipatePin: isMobileRc ? 0 : 1,
+                    scrub: 0.45,
                     refreshPriority: -25,
                     invalidateOnRefresh: true,
                     onUpdate: function (self) {
@@ -1676,7 +1698,8 @@ window.addEventListener("load", function () {
                 end: "+=1000",
                 pin: true,
                 pinSpacing: true,
-                scrub: 1.2,
+                anticipatePin: 1,
+                scrub: 0.45,
                 refreshPriority: -35,
                 invalidateOnRefresh: true,
                 onLeave: function () {
@@ -2025,24 +2048,26 @@ window.addEventListener("load", function () {
                     }
                 }
             });
+            var isMobileOrbit = window.innerWidth <= 767;
             var pinTween = gsap.to(state, {
                 progress: 1,
                 ease: "none",
                 scrollTrigger: {
                     trigger: section,
-                    start: "top top",
-                    end: "+=1150",
-                    pin: true,
-                    pinSpacing: true,
+                    start: isMobileOrbit ? "top 85%" : "top top",
+                    end: isMobileOrbit ? "bottom 20%" : "+=1150",
+                    pin: !isMobileOrbit,
+                    pinSpacing: !isMobileOrbit,
+                    anticipatePin: isMobileOrbit ? 0 : 1,
                     refreshPriority: -32,
-                    scrub: 0.65,
+                    scrub: 0.4,
                     invalidateOnRefresh: true,
                     onToggle: function (self) {
                         if (self.isActive) setOrbitActive(true);
                     }
                 }
             });
-            if (copy.classList.contains("cm-scroll-shrink")) {
+            if (!isMobileOrbit && copy.classList.contains("cm-scroll-shrink")) {
                 gsap.to(state, {
                     afterShrink: 1,
                     ease: "none",
@@ -2065,7 +2090,7 @@ window.addEventListener("load", function () {
                     entries.forEach(function (entry) {
                         setOrbitActive(entry.isIntersecting);
                     });
-                }, { rootMargin: "200px 0px" });
+                }, { rootMargin: "50px 0px" });
                 obs.observe(section);
             } else {
                 setOrbitActive(true);

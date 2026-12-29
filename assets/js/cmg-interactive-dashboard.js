@@ -487,7 +487,7 @@
 							trigger: root,
 							start: 'top 90%',
 							end: 'top 15%',
-							scrub: 0.6,
+							scrub: 0.35,
 							refreshPriority: -40,
 							invalidateOnRefresh: true
 						}
@@ -508,12 +508,25 @@
 			}
 
 			if (root.dataset.autoDemo !== '0' && !reducedMotion) {
-				window.ScrollTrigger.create({
-					trigger: root,
-					start: 'top 75%',
-					once: true,
-					onEnter: startAutoDemo
-				});
+				if ('IntersectionObserver' in window) {
+					var demoObs = new IntersectionObserver(function (entries) {
+						entries.forEach(function (entry) {
+							if (entry.isIntersecting) {
+								if (!demoRunning) startAutoDemo();
+							} else if (demoRunning) {
+								stopAutoDemo();
+							}
+						});
+					}, { threshold: 0.15 });
+					demoObs.observe(root);
+				} else {
+					window.ScrollTrigger.create({
+						trigger: root,
+						start: 'top 75%',
+						once: true,
+						onEnter: startAutoDemo
+					});
+				}
 			}
 		}
 	}

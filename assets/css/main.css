@@ -152,6 +152,11 @@ body.cm-has-scrollsmoother {
     will-change: transform;
 }
 
+.cm-has-scrollsmoother #smooth-content *,
+.cm-has-scrollsmoother #smooth-content *::before {
+    background-attachment: scroll !important;
+}
+
 /* Global Onest Font (preserving icon fonts) */
 body,
 h1, h2, h3, h4, h5, h6,
