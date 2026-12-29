@@ -1880,54 +1880,107 @@ window.addEventListener("load", function () {
         var state = { entrance: 0, progress: 0, afterShrink: 0 };
         var w = stage.clientWidth || window.innerWidth;
         var h = stage.clientHeight || window.innerHeight;
+        var ptr = { x: 0, y: 0, active: false };
         var resize = function () {
             w = stage.clientWidth || window.innerWidth;
             h = stage.clientHeight || window.innerHeight;
         };
         window.addEventListener("resize", resize);
 
+        window.addEventListener("pointermove", function (ev) {
+            var rect = stage.getBoundingClientRect();
+            ptr.x = ev.clientX - (rect.left + rect.width * 0.5);
+            ptr.y = ev.clientY - (rect.top + rect.height * 0.5);
+            ptr.active = ev.clientY >= rect.top - 100 && ev.clientY <= rect.bottom + 100;
+        }, { passive: true });
+        section.addEventListener("pointerleave", function () {
+            ptr.active = false;
+        });
+
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var startTime = performance.now();
+
+        function easeInOutPower(t, power) {
+            return t < 0.5
+                ? Math.pow(2, power - 1) * Math.pow(t, power)
+                : 1 - Math.pow(-2 * t + 2, power) / 2;
+        }
 
         function render(seconds) {
             var e = state.entrance;
             var p = state.progress;
             var mobile = w < 600;
+            var unit = Math.max(0.68, w / 1440);
             var base = Math.min(w, h);
             var entrance = smooth(0, 1, e);
-            var grow = smooth(0.02, 0.50, p);
-            var leave = smooth(0.58, 1.0, p);
-            var r0 = Math.min(base * (mobile ? 0.30 : 0.26), 220);
-            var outerTarget = Math.max(w * 0.50, h * 0.50);
-            var innerTarget = mobile ? Math.max(w * 0.54, h * 0.44) : Math.max(w * 0.31, h * 0.42);
-            var radii = [
-                mix(r0 * entrance, outerTarget, grow) * (1 + leave * 0.95),
-                mix(r0 * 0.48 * entrance, innerTarget, grow) * (1 + leave * 1.15)
+
+            // slush.dust.tt exact 2-phase ring expansion (0 -> 0.56) & exit (0.56 -> 1.0)
+            var expandT = clamp(p / 0.56);
+            var exitT = clamp((p - 0.56) / 0.44);
+            var outerExpand = easeInOutPower(expandT, 2);
+            var innerExpand = easeInOutPower(expandT, 4);
+            var exitScale = 1 + 1.5 * Math.pow(exitT, 1.4);
+
+            var r0 = Math.min(base * (mobile ? 0.28 : 0.24), 210);
+            var outerRadius = mix(r0 * entrance, 750 * unit, outerExpand) * exitScale;
+            var innerRadius = mix(r0 * 0.48 * entrance, 400 * unit, innerExpand) * exitScale;
+            var radii = [outerRadius, innerRadius];
+
+            var revealScale = smooth(0, 0.18, Math.max(e * 0.35, p));
+            var outerSize = mix(42 * entrance, (mobile ? 108 : 176) * unit, outerExpand) * (0.4 + 0.6 * revealScale) * (1 + exitT * 0.18);
+            var innerSize = mix(26 * entrance, (mobile ? 68 : 100) * unit, innerExpand) * (0.4 + 0.6 * revealScale) * (1 + exitT * 0.18);
+            var size = [outerSize, innerSize];
+
+            var ringAlphas = [
+                smooth(0, 0.2, e) * (1 - smooth(0.68, 0.96, p)),
+                smooth(0, 0.2, e) * (1 - smooth(0.76, 1.0, p))
             ];
-            var size = [
-                mix((mobile ? 36 : 48) * entrance, mobile ? 104 : 168, grow) * (1 + leave * (mobile ? 0.25 : 0.32)),
-                mix((mobile ? 22 : 28) * entrance, mobile ? 74 : 114, grow) * (1 + leave * (mobile ? 0.25 : 0.32))
-            ];
-            var alpha = smooth(0, 0.2, e) * (1 - smooth(0.92, 1.0, p));
+
+            var magRadius = mobile ? 240 : 600;
             rings.forEach(function (nodes, ring) {
-                var spin = seconds * (ring === 0 ? 0.24 : -0.38) + (ring === 0 ? 0.8 : -0.65) * p;
+                var ambient = seconds * ((Math.PI * 2) / 42) * (ring === 0 ? 1 : -1);
+                var scrollRot = (ring === 0 ? Math.PI : -Math.PI) * p;
+                var spin = ambient + scrollRot;
                 nodes.forEach(function (item) {
+                    if (typeof item.mx !== "number") {
+                        item.mx = 0;
+                        item.my = 0;
+                    }
                     var a = item.angle + spin;
-                    var x = Math.cos(a) * radii[ring];
-                    var y = Math.sin(a) * radii[ring];
-                    item.node.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + (size[ring] / 48) + ")";
-                    item.node.style.opacity = alpha;
+                    var bx = Math.cos(a) * radii[ring];
+                    var by = Math.sin(a) * radii[ring];
+
+                    var targetMx = 0;
+                    var targetMy = 0;
+                    if (ptr.active && p > 0.01 && p < 0.98) {
+                        var dx = ptr.x - bx;
+                        var dy = ptr.y - by;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < magRadius && dist > 1) {
+                            var falloff = Math.pow(Math.max(0, 1 - dist / magRadius), 2) * 0.45;
+                            targetMx = dx * falloff;
+                            targetMy = dy * falloff;
+                        }
+                    }
+                    item.mx += (targetMx - item.mx) * 0.06;
+                    item.my += (targetMy - item.my) * 0.06;
+
+                    var fx = bx + item.mx;
+                    var fy = by + item.my;
+                    item.node.style.transform = "translate3d(" + fx + "px," + fy + "px,0) scale(" + (size[ring] / 48) + ")";
+                    item.node.style.opacity = ringAlphas[ring];
                 });
             });
-            var visibility = smooth(0.22, 0.44, p);
-            var exitShrink = smooth(0.76, 1.0, p);
+
+            var visibility = smooth(0.20, 0.42, p);
+            var exitShrink = smooth(0.72, 1.0, p);
             var shrinkT = copy.classList.contains("cm-scroll-shrink") ? Math.max(exitShrink, state.afterShrink) : exitShrink;
-            var copyScale = 1 - 0.14 * shrinkT;
-            var copyFade = 1 - 0.55 * shrinkT;
+            var copyY = (1 - visibility) * 24 - shrinkT * 85;
+            var copyFade = 1 - 0.72 * shrinkT;
             copy.style.opacity = visibility * copyFade;
             copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
-            copy.style.transformOrigin = "center bottom";
-            copy.style.transform = "translate3d(0," + ((1 - visibility) * 24) + "px,0) scale(" + copyScale + ")";
+            copy.style.transformOrigin = "center center";
+            copy.style.transform = "translate3d(0," + copyY + "px,0)";
             cue.style.opacity = Math.max(0, e * (1 - smooth(0.02, 0.2, p)));
         }
 
