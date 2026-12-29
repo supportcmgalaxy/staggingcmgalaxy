@@ -151,6 +151,22 @@ if (!window.__cmGsapSectionsLoaded) {
         } else {
             initScrollSmoother();
         }
+
+        var smootherResizeTimer = null;
+        var lastSmootherW = window.innerWidth;
+        window.addEventListener("resize", function () {
+            if (Math.abs(window.innerWidth - lastSmootherW) < 4) return;
+            lastSmootherW = window.innerWidth;
+            if (smootherResizeTimer) clearTimeout(smootherResizeTimer);
+            smootherResizeTimer = setTimeout(function () {
+                if (window.innerWidth > 767) {
+                    initScrollSmoother();
+                }
+                if (typeof ScrollTrigger !== "undefined") {
+                    ScrollTrigger.refresh();
+                }
+            }, 180);
+        });
     })();
     (function () {
         "use strict";

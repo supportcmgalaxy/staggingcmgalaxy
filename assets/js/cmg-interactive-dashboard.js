@@ -434,22 +434,50 @@
 			var expandStage = root.querySelector('[data-cmg-expand-stage]');
 
 			if (expandStage && root.dataset.scrollExpand !== '0' && !reducedMotion) {
-				var rect = root.getBoundingClientRect();
-				var winW = document.documentElement.clientWidth || window.innerWidth;
-				var startScale = (rect.width > 0 && rect.width < winW - 20)
-					? Math.max(0.76, Math.min(0.95, rect.width / winW))
-					: (winW <= 767 ? 0.92 : 0.84);
+				function getWinW() {
+					return document.documentElement.clientWidth || window.innerWidth;
+				}
 
-				expandStage.style.width = winW + 'px';
-				expandStage.style.maxWidth = winW + 'px';
-				expandStage.style.marginLeft = 'calc(50% - ' + (winW / 2) + 'px)';
-				expandStage.style.marginRight = 'calc(50% - ' + (winW / 2) + 'px)';
-				expandStage.style.willChange = 'transform, border-radius';
-				expandStage.style.backfaceVisibility = 'hidden';
+				function getStartScale() {
+					var winW = getWinW();
+					var rect = root.getBoundingClientRect();
+					if (winW <= 767) return 0.96;
+					return (rect.width > 0 && rect.width < winW - 20)
+						? Math.max(0.76, Math.min(0.95, rect.width / winW))
+						: 0.84;
+				}
+
+				function syncExpandBounds() {
+					var winW = getWinW();
+					expandStage.style.willChange = 'transform, border-radius';
+					expandStage.style.backfaceVisibility = 'hidden';
+
+					if (winW <= 767) {
+						expandStage.style.width = '100%';
+						expandStage.style.maxWidth = '100%';
+						expandStage.style.marginLeft = '0px';
+						expandStage.style.marginRight = '0px';
+						return;
+					}
+
+					expandStage.style.width = winW + 'px';
+					expandStage.style.maxWidth = winW + 'px';
+					expandStage.style.marginLeft = '0px';
+					expandStage.style.marginRight = '0px';
+					var leftOffset = root.getBoundingClientRect().left;
+					expandStage.style.marginLeft = (-leftOffset) + 'px';
+				}
+
+				syncExpandBounds();
+				window.ScrollTrigger.addEventListener('refreshInit', syncExpandBounds);
 
 				window.gsap.fromTo(
 					expandStage,
-					{ scale: startScale, borderRadius: '20px', transformOrigin: 'center center' },
+					{
+						scale: getStartScale,
+						borderRadius: '20px',
+						transformOrigin: 'center center'
+					},
 					{
 						scale: 1,
 						borderRadius: '0px',
@@ -465,6 +493,18 @@
 						}
 					}
 				);
+
+				var resizeTimer = null;
+				window.addEventListener('resize', function () {
+					if (resizeTimer) clearTimeout(resizeTimer);
+					resizeTimer = setTimeout(function () {
+						zoomTo(0, 0, 1);
+						syncExpandBounds();
+						if (typeof window.ScrollTrigger !== 'undefined') {
+							window.ScrollTrigger.refresh();
+						}
+					}, 140);
+				});
 			}
 
 			if (root.dataset.autoDemo !== '0' && !reducedMotion) {
