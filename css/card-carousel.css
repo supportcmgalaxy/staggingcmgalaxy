@@ -106,8 +106,8 @@
 
 .cm-cc-title {
     margin: 0 0 16px;
-    font-size: clamp(22px, 2.35vw, 32px);
-    font-weight: 700;
+    font-size: 32px;
+    font-weight: 500;
     line-height: 1.24;
     letter-spacing: -0.025em;
     color: #0f172a;
@@ -115,9 +115,9 @@
 
 .cm-cc-desc {
     margin: 0;
-    font-size: clamp(14px, 1.08vw, 16px);
+    font-size: 16px;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 26px;
     color: #475569;
 }
 
