@@ -1379,12 +1379,18 @@ window.addEventListener("load", function () {
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(width, height, false);
 
+        var halfH = Math.tan((45 * Math.PI) / 360) * 10;
+        var halfW = halfH * (width / height);
+
         var cols = 64;
         var rows = 32;
         var count = cols * rows;
         var positions = new Float32Array(count * 3);
         var basePositions = new Float32Array(count * 3);
         var colors = new Float32Array(count * 3);
+        var mixColors = new Float32Array(count * 3);
+        var baseFades = new Float32Array(count);
+        var currFades = new Float32Array(count);
 
         var cBlue = new THREE.Color("#5b8def");
         var cGreen = new THREE.Color("#36d462");
@@ -1394,8 +1400,8 @@ window.addEventListener("load", function () {
             for (var iy = 0; iy < rows; iy++) {
                 var u = ix / (cols - 1);
                 var v = iy / (rows - 1);
-                var x = (u - 0.5) * 16;
-                var y = (v - 0.5) * 8.5;
+                var x = (u - 0.5) * (halfW * 2);
+                var y = (v - 0.5) * (halfH * 2);
 
                 positions[idx * 3] = x;
                 positions[idx * 3 + 1] = y;
@@ -1406,9 +1412,16 @@ window.addEventListener("load", function () {
                 basePositions[idx * 3 + 2] = 0;
 
                 var mix = cBlue.clone().lerp(cGreen, u);
+                mixColors[idx * 3] = mix.r;
+                mixColors[idx * 3 + 1] = mix.g;
+                mixColors[idx * 3 + 2] = mix.b;
+
                 var diag = u * 0.8 + 0.04;
                 var distFromLine = Math.abs(v - diag);
-                var fade = Math.max(0, 1 - distFromLine / 0.16) * 0.45;
+                var fade = Math.max(0, 1 - distFromLine / 0.16) * 0.5;
+                baseFades[idx] = fade;
+                currFades[idx] = fade;
+
                 colors[idx * 3] = mix.r * fade + (1 - fade);
                 colors[idx * 3 + 1] = mix.g * fade + (1 - fade);
                 colors[idx * 3 + 2] = mix.b * fade + (1 - fade);
@@ -1416,15 +1429,29 @@ window.addEventListener("load", function () {
             }
         }
 
+        // Crisp circular dot sprite texture so dots never stretch into dashes
+        var spriteCanvas = document.createElement("canvas");
+        spriteCanvas.width = 32;
+        spriteCanvas.height = 32;
+        var sCtx = spriteCanvas.getContext("2d");
+        sCtx.beginPath();
+        sCtx.arc(16, 16, 13, 0, Math.PI * 2);
+        sCtx.fillStyle = "#ffffff";
+        sCtx.fill();
+        var dotTexture = new THREE.CanvasTexture(spriteCanvas);
+
         var dotGeo = new THREE.BufferGeometry();
         dotGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         dotGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
         var dotMat = new THREE.PointsMaterial({
-            size: 0.085,
+            size: 0.11,
+            map: dotTexture,
             vertexColors: true,
             transparent: true,
-            opacity: 0.9
+            alphaTest: 0.05,
+            depthWrite: false,
+            opacity: 0.95
         });
         var points = new THREE.Points(dotGeo, dotMat);
         scene.add(points);
@@ -1436,17 +1463,19 @@ window.addEventListener("load", function () {
 
         section.addEventListener("mousemove", function (e) {
             var rect = section.getBoundingClientRect();
-            mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
-            mouseY = -((e.clientY - rect.top) / rect.height - 0.5) * 8.5;
+            var curHalfH = Math.tan((45 * Math.PI) / 360) * 10;
+            var curHalfW = curHalfH * ((rect.width || 1) / (rect.height || 1));
+            mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * (curHalfW * 2);
+            mouseY = -((e.clientY - rect.top) / rect.height - 0.5) * (curHalfH * 2);
             isHovering = true;
-            settleFrames = 45;
+            settleFrames = 60;
             if (isVisible && !rafId) animate();
         });
         section.addEventListener("mouseleave", function () {
             mouseX = 999;
             mouseY = 999;
             isHovering = false;
-            settleFrames = 45;
+            settleFrames = 60;
             if (isVisible && !rafId) animate();
         });
 
@@ -1461,7 +1490,11 @@ window.addEventListener("load", function () {
             }
             if (!isHovering) settleFrames--;
             var posAttr = dotGeo.attributes.position;
+            var colAttr = dotGeo.attributes.color;
             var arr = posAttr.array;
+            var cArr = colAttr.array;
+            var hoverRadius = 2.6;
+
             for (var j = 0; j < count; j++) {
                 var bx = basePositions[j * 3];
                 var by = basePositions[j * 3 + 1];
@@ -1471,17 +1504,30 @@ window.addEventListener("load", function () {
                 var targetX = bx;
                 var targetY = by;
                 var targetZ = 0;
-                if (dist < 2.4 && dist > 0.001) {
-                    var force = (1 - dist / 2.4) * 0.45;
+                var hoverReveal = 0;
+
+                if (dist < hoverRadius && dist > 0.001) {
+                    var t = 1 - dist / hoverRadius;
+                    var force = t * 0.35;
                     targetX = bx + (dx / dist) * force;
                     targetY = by + (dy / dist) * force;
                     targetZ = force * 0.8;
+                    hoverReveal = Math.pow(t, 1.35) * 0.9;
                 }
-                arr[j * 3] += (targetX - arr[j * 3]) * 0.12;
-                arr[j * 3 + 1] += (targetY - arr[j * 3 + 1]) * 0.12;
-                arr[j * 3 + 2] += (targetZ - arr[j * 3 + 2]) * 0.12;
+
+                arr[j * 3] += (targetX - arr[j * 3]) * 0.14;
+                arr[j * 3 + 1] += (targetY - arr[j * 3 + 1]) * 0.14;
+                arr[j * 3 + 2] += (targetZ - arr[j * 3 + 2]) * 0.14;
+
+                var targetFade = Math.min(0.95, baseFades[j] + hoverReveal);
+                currFades[j] += (targetFade - currFades[j]) * 0.16;
+                var f = currFades[j];
+                cArr[j * 3] = mixColors[j * 3] * f + (1 - f);
+                cArr[j * 3 + 1] = mixColors[j * 3 + 1] * f + (1 - f);
+                cArr[j * 3 + 2] = mixColors[j * 3 + 2] * f + (1 - f);
             }
             posAttr.needsUpdate = true;
+            colAttr.needsUpdate = true;
             renderer.render(scene, camera);
             rafId = requestAnimationFrame(animate);
         }
