@@ -1418,40 +1418,55 @@ window.addEventListener("load", function () {
 
                 var diag = u * 0.8 + 0.04;
                 var distFromLine = Math.abs(v - diag);
-                var fade = Math.max(0, 1 - distFromLine / 0.16) * 0.5;
+                var fade = Math.max(0, 1 - distFromLine / 0.16) * 0.65;
                 baseFades[idx] = fade;
                 currFades[idx] = fade;
 
-                colors[idx * 3] = mix.r * fade + (1 - fade);
-                colors[idx * 3 + 1] = mix.g * fade + (1 - fade);
-                colors[idx * 3 + 2] = mix.b * fade + (1 - fade);
+                colors[idx * 3] = mix.r;
+                colors[idx * 3 + 1] = mix.g;
+                colors[idx * 3 + 2] = mix.b;
                 idx++;
             }
         }
 
-        // Crisp circular dot sprite texture so dots never stretch into dashes
-        var spriteCanvas = document.createElement("canvas");
-        spriteCanvas.width = 32;
-        spriteCanvas.height = 32;
-        var sCtx = spriteCanvas.getContext("2d");
-        sCtx.beginPath();
-        sCtx.arc(16, 16, 13, 0, Math.PI * 2);
-        sCtx.fillStyle = "#ffffff";
-        sCtx.fill();
-        var dotTexture = new THREE.CanvasTexture(spriteCanvas);
-
         var dotGeo = new THREE.BufferGeometry();
         dotGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         dotGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        dotGeo.setAttribute("aAlpha", new THREE.BufferAttribute(currFades, 1));
 
-        var dotMat = new THREE.PointsMaterial({
-            size: 0.11,
-            map: dotTexture,
-            vertexColors: true,
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var dotMat = new THREE.ShaderMaterial({
             transparent: true,
-            alphaTest: 0.05,
             depthWrite: false,
-            opacity: 0.95
+            uniforms: {
+                uSize: { value: 6.0 * dpr }
+            },
+            vertexShader: [
+                "attribute vec3 color;",
+                "attribute float aAlpha;",
+                "varying vec3 vColor;",
+                "varying float vAlpha;",
+                "uniform float uSize;",
+                "void main() {",
+                "  vColor = color;",
+                "  vAlpha = aAlpha;",
+                "  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);",
+                "  gl_PointSize = uSize * (10.0 / -mvPosition.z);",
+                "  gl_Position = projectionMatrix * mvPosition;",
+                "}"
+            ].join("\n"),
+            fragmentShader: [
+                "varying vec3 vColor;",
+                "varying float vAlpha;",
+                "void main() {",
+                "  if (vAlpha <= 0.005) discard;",
+                "  float d = length(gl_PointCoord - vec2(0.5));",
+                "  float circle = 1.0 - smoothstep(0.32, 0.5, d);",
+                "  if (circle <= 0.01) discard;",
+                "  vec3 srgb = pow(max(vColor, vec3(0.0)), vec3(0.4545));",
+                "  gl_FragColor = vec4(srgb, vAlpha * circle);",
+                "}"
+            ].join("\n")
         });
         var points = new THREE.Points(dotGeo, dotMat);
         scene.add(points);
@@ -1490,10 +1505,9 @@ window.addEventListener("load", function () {
             }
             if (!isHovering) settleFrames--;
             var posAttr = dotGeo.attributes.position;
-            var colAttr = dotGeo.attributes.color;
+            var alphaAttr = dotGeo.attributes.aAlpha;
             var arr = posAttr.array;
-            var cArr = colAttr.array;
-            var hoverRadius = 2.6;
+            var hoverRadius = 2.4;
 
             for (var j = 0; j < count; j++) {
                 var bx = basePositions[j * 3];
@@ -1512,22 +1526,18 @@ window.addEventListener("load", function () {
                     targetX = bx + (dx / dist) * force;
                     targetY = by + (dy / dist) * force;
                     targetZ = force * 0.8;
-                    hoverReveal = Math.pow(t, 1.35) * 0.9;
+                    hoverReveal = Math.pow(t, 1.35) * 0.85;
                 }
 
                 arr[j * 3] += (targetX - arr[j * 3]) * 0.14;
                 arr[j * 3 + 1] += (targetY - arr[j * 3 + 1]) * 0.14;
                 arr[j * 3 + 2] += (targetZ - arr[j * 3 + 2]) * 0.14;
 
-                var targetFade = Math.min(0.95, baseFades[j] + hoverReveal);
+                var targetFade = Math.min(0.9, baseFades[j] + hoverReveal);
                 currFades[j] += (targetFade - currFades[j]) * 0.16;
-                var f = currFades[j];
-                cArr[j * 3] = mixColors[j * 3] * f + (1 - f);
-                cArr[j * 3 + 1] = mixColors[j * 3 + 1] * f + (1 - f);
-                cArr[j * 3 + 2] = mixColors[j * 3 + 2] * f + (1 - f);
             }
             posAttr.needsUpdate = true;
-            colAttr.needsUpdate = true;
+            alphaAttr.needsUpdate = true;
             renderer.render(scene, camera);
             rafId = requestAnimationFrame(animate);
         }
