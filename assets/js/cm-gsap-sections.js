@@ -1895,8 +1895,8 @@ window.addEventListener("load", function () {
             var mobile = w < 600;
             var base = Math.min(w, h);
             var entrance = smooth(0, 1, e);
-            var grow = smooth(0.02, 0.48, p);
-            var leave = smooth(0.58, 0.92, p);
+            var grow = smooth(0.02, 0.50, p);
+            var leave = smooth(0.58, 1.0, p);
             var r0 = Math.min(base * (mobile ? 0.30 : 0.26), 220);
             var outerTarget = Math.max(w * 0.50, h * 0.50);
             var innerTarget = mobile ? Math.max(w * 0.54, h * 0.44) : Math.max(w * 0.31, h * 0.42);
@@ -1905,10 +1905,10 @@ window.addEventListener("load", function () {
                 mix(r0 * 0.48 * entrance, innerTarget, grow) * (1 + leave * 1.15)
             ];
             var size = [
-                mix((mobile ? 36 : 48) * entrance, mobile ? 80 : 116, grow) * (1 + leave * 0.25),
-                mix((mobile ? 22 : 28) * entrance, mobile ? 56 : 78, grow) * (1 + leave * 0.25)
+                mix((mobile ? 36 : 48) * entrance, mobile ? 104 : 168, grow) * (1 + leave * (mobile ? 0.25 : 0.32)),
+                mix((mobile ? 22 : 28) * entrance, mobile ? 74 : 114, grow) * (1 + leave * (mobile ? 0.25 : 0.32))
             ];
-            var alpha = smooth(0, 0.2, e) * (1 - smooth(0.75, 0.94, p));
+            var alpha = smooth(0, 0.2, e) * (1 - smooth(0.92, 1.0, p));
             rings.forEach(function (nodes, ring) {
                 var spin = seconds * (ring === 0 ? 0.24 : -0.38) + (ring === 0 ? 0.8 : -0.65) * p;
                 nodes.forEach(function (item) {
@@ -1920,9 +1920,10 @@ window.addEventListener("load", function () {
                 });
             });
             var visibility = smooth(0.22, 0.44, p);
-            var shrinkT = copy.classList.contains("cm-scroll-shrink") ? state.afterShrink : 0;
-            var copyScale = 1 - 0.15 * shrinkT;
-            var copyFade = 1 - 0.5 * shrinkT;
+            var exitShrink = smooth(0.76, 1.0, p);
+            var shrinkT = copy.classList.contains("cm-scroll-shrink") ? Math.max(exitShrink, state.afterShrink) : exitShrink;
+            var copyScale = 1 - 0.14 * shrinkT;
+            var copyFade = 1 - 0.55 * shrinkT;
             copy.style.opacity = visibility * copyFade;
             copy.style.visibility = visibility > 0.001 ? "visible" : "hidden";
             copy.style.transformOrigin = "center bottom";
@@ -1977,7 +1978,7 @@ window.addEventListener("load", function () {
                 scrollTrigger: {
                     trigger: section,
                     start: "top top",
-                    end: "+=1400",
+                    end: "+=1150",
                     pin: true,
                     pinSpacing: true,
                     refreshPriority: -32,
