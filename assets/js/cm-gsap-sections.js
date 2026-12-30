@@ -2312,3 +2312,33 @@ window.addEventListener("load", function () {
         });
     }
 })();
+
+/* =========================================================================
+   8. HERO (.acs-wrapper) OFFSCREEN PAUSE FOR SMOOTH SCROLLING
+   ========================================================================= */
+(function () {
+    "use strict";
+
+    function initHeroScrollOptimizer() {
+        var wrappers = document.querySelectorAll(".acs-wrapper");
+        if (!wrappers.length || !("IntersectionObserver" in window)) return;
+
+        var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                entry.target.classList.toggle("cm-acs-offscreen", !entry.isIntersecting);
+            });
+        }, { rootMargin: "150px 0px" });
+
+        wrappers.forEach(function (w) {
+            if (w.dataset.cmAcsObs === "1") return;
+            w.dataset.cmAcsObs = "1";
+            obs.observe(w);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initHeroScrollOptimizer);
+    } else {
+        initHeroScrollOptimizer();
+    }
+})();

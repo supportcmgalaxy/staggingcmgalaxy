@@ -231,3 +231,43 @@ p, a, li, button, input, textarea, select {
         line-height: 26px;
     }
 }
+
+/* Hero (.acs-wrapper) Scroll & GPU Layer Optimizations (design-preserving) */
+.acs-wrapper {
+    contain: layout style;
+}
+
+.acs-wrapper.acs-interactive .acs-bg-wrap {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    will-change: auto !important;
+}
+
+.acs-wrapper .acs-bg-mesh {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+}
+
+.acs-wrapper.acs-glass-cards .acs-card.is-hidden {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.acs-wrapper.acs-glass-cards .acs-card:not(.is-active):not(.is-hidden) {
+    backdrop-filter: blur(10px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
+}
+
+.acs-wrapper.cm-acs-offscreen *,
+.acs-wrapper.cm-acs-offscreen *::before,
+.acs-wrapper.cm-acs-offscreen *::after {
+    animation-play-state: paused !important;
+}
+
+.acs-wrapper.cm-acs-offscreen .acs-card,
+.acs-wrapper.cm-acs-offscreen .acs-ctx-card,
+.acs-wrapper.cm-acs-offscreen .acs-btn-playpause {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
