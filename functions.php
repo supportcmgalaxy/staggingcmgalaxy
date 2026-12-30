@@ -175,13 +175,6 @@ if ( ! function_exists( 'hello_elementor_scripts_styles' ) ) {
 			filemtime( HELLO_THEME_STYLE_PATH . 'main.css' )
 		);
 
-		wp_enqueue_style(
-			'cmg-google-font-onest',
-			'https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap',
-			[],
-			null
-		);
-
 		// Enqueue Font Awesome for custom HTML icons (using v4 for backward compatibility with 'fa' classes)
 		wp_enqueue_style(
 			'font-awesome',
@@ -198,7 +191,8 @@ add_action( 'wp_head', function() {
     ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
     <style id="cmg-primary-font-onest">
       :root {
         --primary-font: 'Onest', sans-serif;
@@ -966,47 +960,90 @@ if (!function_exists('cmg_site_wide_analytics_head')) {
         </script>
         <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1267004614826386&ev=PageView&noscript=1"/></noscript>
 
-        <!-- MS Clarity -->
-        <script type="text/javascript">
-            (function(c,l,a,r,i,t,y){
+        <!-- MS Clarity + Amplitude Browser SDK & Session Replay (deferred until interaction/idle after load) -->
+        <script>
+          (function() {
+            var booted = false;
+            var fallbackTimer = null;
+
+            function loadScript(src, cb) {
+              var s = document.createElement("script");
+              s.async = true;
+              s.src = src;
+              if (cb) s.onload = cb;
+              document.head.appendChild(s);
+            }
+
+            function initClarity() {
+              (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
                 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
                 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "sfpdpddt3k");
-        </script>
-
-        <!-- Amplitude Browser SDK & Session Replay -->
-        <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz"></script>
-        <script src="https://cdn.amplitude.com/libs/plugin-session-replay-browser-1.8.0-min.js.gz"></script>
-        <script>
-          document.addEventListener("DOMContentLoaded", function() {
-            if (window.amplitude && window.sessionReplay) {
-              try {
-                const replay = window.sessionReplay.plugin({
-                  sampleRate: 1,
-                  maskAllInputs: false,
-                  blockAllMedia: false
-                });
-                window.amplitude.add(replay);
-              } catch(e) { console.warn("Amplitude Session Replay warning:", e); }
-
-              window.amplitude.init(
-                "3abb5a02f6d1968cb3a120c0bf9b94bb",
-                {
-                  instanceName: "default",
-                  autocapture: { elementInteractions: false },
-                  flushQueueSize: 1,
-                  flushIntervalMillis: 1000,
-                  defaultTracking: {
-                    sessions: true,
-                    pageViews: true,
-                    formInteractions: true,
-                    fileDownloads: true
-                  }
-                }
-              );
+              })(window, document, "clarity", "script", "sfpdpddt3k");
             }
-          });
+
+            function initAmplitude() {
+              loadScript("https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz", function() {
+                loadScript("https://cdn.amplitude.com/libs/plugin-session-replay-browser-1.8.0-min.js.gz", function() {
+                  if (!window.amplitude) return;
+                  if (window.sessionReplay) {
+                    try {
+                      var replay = window.sessionReplay.plugin({
+                        sampleRate: 1,
+                        maskAllInputs: false,
+                        blockAllMedia: false
+                      });
+                      window.amplitude.add(replay);
+                    } catch(e) { console.warn("Amplitude Session Replay warning:", e); }
+                  }
+                  window.amplitude.init(
+                    "3abb5a02f6d1968cb3a120c0bf9b94bb",
+                    {
+                      instanceName: "default",
+                      autocapture: { elementInteractions: false },
+                      flushQueueSize: 1,
+                      flushIntervalMillis: 1000,
+                      defaultTracking: {
+                        sessions: true,
+                        pageViews: true,
+                        formInteractions: true,
+                        fileDownloads: true
+                      }
+                    }
+                  );
+                });
+              });
+            }
+
+            function bootTelemetry() {
+              if (booted) return;
+              booted = true;
+              if (fallbackTimer) {
+                clearTimeout(fallbackTimer);
+                fallbackTimer = null;
+              }
+              ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function(evt) {
+                window.removeEventListener(evt, bootTelemetry, true);
+              });
+              initClarity();
+              initAmplitude();
+            }
+
+            ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function(evt) {
+              window.addEventListener(evt, bootTelemetry, { once: true, passive: true, capture: true });
+            });
+
+            window.addEventListener("load", function() {
+              if (booted) return;
+              if ("requestIdleCallback" in window) {
+                requestIdleCallback(function() {
+                  fallbackTimer = setTimeout(bootTelemetry, 3500);
+                }, { timeout: 5000 });
+              } else {
+                fallbackTimer = setTimeout(bootTelemetry, 4500);
+              }
+            }, { once: true });
+          })();
         </script>
 
         <!-- CMGalaxy Pixel Tag -->
@@ -7813,12 +7850,6 @@ require_once get_template_directory() . '/includes/interactive-dashboard-shortco
 require_once get_template_directory() . '/includes/orbit-integrations-shortcode.php';
 
 add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_style(
-        'cmg-google-font-onest',
-        'https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap',
-        array(),
-        null
-    );
     $tw_path = get_template_directory() . '/assets/css/tailwind.css';
     if ( file_exists( $tw_path ) ) {
         wp_enqueue_style(
@@ -7829,4 +7860,89 @@ add_action( 'wp_enqueue_scripts', function () {
         );
     }
 }, 20 );
+
+/* Disable unnecessary frontend WP emoji scripts/styles */
+add_action( 'init', function () {
+    if ( is_admin() ) {
+        return;
+    }
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+} );
+
+/* Non-render-blocking CSS for non-critical icon packs */
+add_filter( 'style_loader_tag', function ( $html, $handle ) {
+    $async_handles = array( 'font-awesome', 'font-awesome-5-all', 'font-awesome-4-shim' );
+    if ( ! is_user_logged_in() ) {
+        $async_handles[] = 'dashicons';
+    }
+    if ( ! is_admin() && in_array( $handle, $async_handles, true ) && false === strpos( $html, 'onload=' ) ) {
+        $noscript = '<noscript>' . $html . '</noscript>';
+        $async_tag = preg_replace(
+            "/media=['\"][^'\"]*['\"]/i",
+            "media=\"print\" onload=\"this.onload=null;this.media='all'\"",
+            $html,
+            1
+        );
+        return $async_tag . $noscript;
+    }
+    return $html;
+}, 10, 2 );
+
+/* Defer theme footer scripts so parsing is never blocked */
+add_filter( 'script_loader_tag', function ( $tag, $handle ) {
+    $defer_handles = array(
+        'gsap',
+        'gsap-scrolltrigger',
+        'gsap-scrollsmoother',
+        'cm-gsap-sections',
+        'cm-threejs',
+        'cmg-faq-drawer',
+        'cmg-interactive-dashboard',
+    );
+    if ( ! is_admin() && in_array( $handle, $defer_handles, true ) && false === strpos( $tag, ' defer' ) && false === strpos( $tag, ' async' ) ) {
+        return str_replace( ' src=', ' defer src=', $tag );
+    }
+    return $tag;
+}, 10, 2 );
+
+/* Fallback hydrator for lazy <object data-cmg-src> if cm-gsap-sections is not loaded */
+add_action( 'wp_footer', function () {
+    ?>
+    <script>
+      (function () {
+        function fallbackHydrate() {
+          if (window.__cmLazyObjectsInit) return;
+          var objs = document.querySelectorAll('object[data-cmg-src]');
+          if (!objs.length) return;
+          window.__cmLazyObjectsInit = true;
+          function hydrate(obj) {
+            var src = obj.getAttribute('data-cmg-src');
+            if (!src || obj.getAttribute('data')) return;
+            obj.removeAttribute('data-cmg-src');
+            obj.setAttribute('data', src);
+          }
+          if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  io.unobserve(entry.target);
+                  hydrate(entry.target);
+                }
+              });
+            }, { rootMargin: '600px 0px' });
+            objs.forEach(function (obj) { io.observe(obj); });
+          } else {
+            objs.forEach(hydrate);
+          }
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', function () { requestAnimationFrame(fallbackHydrate); });
+        } else {
+          requestAnimationFrame(fallbackHydrate);
+        }
+      })();
+    </script>
+    <?php
+}, 99 );
 

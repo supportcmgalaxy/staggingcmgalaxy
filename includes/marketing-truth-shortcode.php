@@ -196,7 +196,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 					<div class="cmg-mt-obj-frame rounded-2xl">
 						<?php if ( $is_svg ) : ?>
 							<object type="image/svg+xml"
-									data="<?php echo esc_url( $image_url ); ?>"
+									data-cmg-src="<?php echo esc_url( $image_url ); ?>"
 									aria-label="<?php echo esc_attr( $atts['image_alt'] ); ?>"></object>
 						<?php else : ?>
 							<img src="<?php echo esc_url( $image_url ); ?>"

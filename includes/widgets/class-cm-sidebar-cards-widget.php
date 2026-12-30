@@ -225,21 +225,23 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 								<div class="cm-sc-right-card w-full max-w-[550px]">
 									<?php if ( preg_match( '/\.svg(\?.*)?$/i', $item['right_image_url'] ) ) : ?>
 										<object type="image/svg+xml"
-												data="<?php echo esc_url( $item['right_image_url'] ); ?>"
+												data-cmg-src="<?php echo esc_url( $item['right_image_url'] ); ?>"
 												aria-label="<?php echo esc_attr( $item['title'] ); ?>"
 												class="w-full rounded-2xl block"
 												style="width:100%;aspect-ratio:550/575;display:block;pointer-events:none;"></object>
 									<?php else : ?>
 										<img src="<?php echo esc_url( $item['right_image_url'] ); ?>"
 											 alt="<?php echo esc_attr( $item['title'] ); ?>"
-											 class="w-full h-auto rounded-2xl object-contain block">
+											 class="w-full h-auto rounded-2xl object-contain block"
+											 loading="lazy"
+											 decoding="async">
 									<?php endif; ?>
 								</div>
 							<?php elseif ( ! empty( $item['right_svg_code'] ) ) : ?>
 								<?php
 								$svg_markup = trim( (string) $item['right_svg_code'] );
 								if ( preg_match( '/<img[^>]+src=["\']([^"\']+\.svg(?:\?[^"\']*)?)["\'][^>]*>/i', $svg_markup, $m ) ) {
-									$svg_markup = '<object type="image/svg+xml" data="' . esc_url( $m[1] ) . '" class="w-full rounded-2xl block" style="width:100%;aspect-ratio:550/575;display:block;pointer-events:none;"></object>';
+									$svg_markup = '<object type="image/svg+xml" data-cmg-src="' . esc_url( $m[1] ) . '" class="w-full rounded-2xl block" style="width:100%;aspect-ratio:550/575;display:block;pointer-events:none;"></object>';
 								}
 								?>
 								<div class="cm-sc-right-card cm-sc-svg-wrap w-full max-w-[550px]">

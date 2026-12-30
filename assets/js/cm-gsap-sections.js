@@ -164,10 +164,63 @@ if (!window.__cmGsapSectionsLoaded) {
         }
 
         if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", initScrollSmoother);
+            document.addEventListener("DOMContentLoaded", function () {
+                initScrollSmoother();
+                initLazySvgObjects();
+            });
         } else {
             initScrollSmoother();
+            initLazySvgObjects();
         }
+
+        function initLazySvgObjects() {
+            if (window.__cmLazyObjectsInit) return;
+            window.__cmLazyObjectsInit = true;
+            var objs = document.querySelectorAll("object[data-cmg-src]");
+            if (!objs.length) return;
+
+            function hydrate(obj) {
+                var src = obj.getAttribute("data-cmg-src");
+                if (!src || obj.getAttribute("data")) return;
+                obj.removeAttribute("data-cmg-src");
+                obj.setAttribute("data", src);
+            }
+
+            if ("IntersectionObserver" in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            io.unobserve(entry.target);
+                            hydrate(entry.target);
+                        }
+                    });
+                }, { rootMargin: "600px 0px" });
+                objs.forEach(function (obj) { io.observe(obj); });
+            } else {
+                objs.forEach(hydrate);
+            }
+        }
+
+        window.__cmScheduleRefresh = (function () {
+            var rafId = 0;
+            var timerId = 0;
+            return function (delayMs) {
+                if (typeof ScrollTrigger === "undefined") return;
+                if (timerId) clearTimeout(timerId);
+                var wait = typeof delayMs === "number" ? delayMs : 60;
+                timerId = setTimeout(function () {
+                    timerId = 0;
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = requestAnimationFrame(function () {
+                        rafId = 0;
+                        if (typeof ScrollTrigger.sort === "function") {
+                            ScrollTrigger.sort();
+                        }
+                        ScrollTrigger.refresh();
+                    });
+                }, wait);
+            };
+        })();
 
         var smootherResizeTimer = null;
         var lastSmootherW = window.innerWidth;
@@ -179,8 +232,8 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (window.innerWidth > 767) {
                     initScrollSmoother();
                 }
-                if (typeof ScrollTrigger !== "undefined") {
-                    ScrollTrigger.refresh();
+                if (window.__cmScheduleRefresh) {
+                    window.__cmScheduleRefresh(0);
                 }
             }, 180);
         });
@@ -446,10 +499,14 @@ if (!window.__cmGsapSectionsLoaded) {
                 });
             });
 
-            if (typeof ScrollTrigger.sort === "function") {
-                ScrollTrigger.sort();
+            if (window.__cmScheduleRefresh) {
+                window.__cmScheduleRefresh(50);
+            } else {
+                if (typeof ScrollTrigger.sort === "function") {
+                    ScrollTrigger.sort();
+                }
+                ScrollTrigger.refresh();
             }
-            ScrollTrigger.refresh();
         }
 
         function scheduleReinit() {
@@ -583,8 +640,9 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (!animate) {
                     track.classList.add("is-instant");
                     track.style.transform = "translate3d(" + tx + "px, 0, 0)";
-                    void track.offsetHeight;
-                    track.classList.remove("is-instant");
+                    requestAnimationFrame(function () {
+                        track.classList.remove("is-instant");
+                    });
                 } else {
                     track.style.transform = "translate3d(" + tx + "px, 0, 0)";
                 }
@@ -841,8 +899,9 @@ if (!window.__cmGsapSectionsLoaded) {
                 });
 
                 window.addEventListener("load", function () {
-                    ScrollTrigger.sort();
-                    ScrollTrigger.refresh();
+                    if (window.__cmScheduleRefresh) {
+                        window.__cmScheduleRefresh(80);
+                    }
                 });
             } else {
                 startAutoplay();
@@ -938,11 +997,11 @@ if (!window.__cmGsapSectionsLoaded) {
             function measureAndApply(shouldRefresh) {
                 var nextMax = 0;
                 cards.forEach(function (card) {
-                    var prevH = card.style.height;
                     card.style.height = "auto";
                     card.style.backgroundColor = "#ffffff";
+                });
+                cards.forEach(function (card) {
                     var h = Math.max(card.scrollHeight || 0, card.offsetHeight || 0);
-                    card.style.height = prevH;
                     if (h > nextMax) nextMax = h;
                 });
 
@@ -950,7 +1009,12 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (nextMax < 120) return;
 
                 var changed = Math.abs(nextMax - measuredMaxH) > 2;
-                if (!changed && measuredMaxH > 0) return;
+                if (!changed && measuredMaxH > 0) {
+                    cards.forEach(function (card) {
+                        card.style.height = measuredMaxH + "px";
+                    });
+                    return;
+                }
 
                 measuredMaxH = nextMax;
                 entryOffset = Math.max(window.innerHeight, measuredMaxH + 120);
@@ -962,8 +1026,12 @@ if (!window.__cmGsapSectionsLoaded) {
                 });
 
                 if (shouldRefresh && typeof ScrollTrigger !== "undefined") {
-                    ScrollTrigger.sort();
-                    ScrollTrigger.refresh();
+                    if (window.__cmScheduleRefresh) {
+                        window.__cmScheduleRefresh(50);
+                    } else {
+                        ScrollTrigger.sort();
+                        ScrollTrigger.refresh();
+                    }
                 }
             }
 
@@ -1101,9 +1169,8 @@ if (!window.__cmGsapSectionsLoaded) {
 
     function initAll() {
         document.querySelectorAll(".cm-sc-wrapper").forEach(initSidebarCards);
-        if (typeof ScrollTrigger !== "undefined") {
-            ScrollTrigger.sort();
-            ScrollTrigger.refresh();
+        if (window.__cmScheduleRefresh) {
+            window.__cmScheduleRefresh(60);
         }
     }
 
@@ -1122,13 +1189,8 @@ window.addEventListener("load", function () {
     if (typeof window.__cmInitResultsCharts === "function") {
         window.__cmInitResultsCharts();
     }
-    if (typeof ScrollTrigger !== "undefined") {
-        ScrollTrigger.sort();
-        ScrollTrigger.refresh();
-        setTimeout(function () {
-            ScrollTrigger.sort();
-            ScrollTrigger.refresh();
-        }, 600);
+    if (window.__cmScheduleRefresh) {
+        window.__cmScheduleRefresh(120);
     }
 });
 
@@ -2068,6 +2130,10 @@ window.addEventListener("load", function () {
                 }
             });
             if (!isMobileOrbit && copy.classList.contains("cm-scroll-shrink")) {
+                var cachedOrbitH = section.offsetHeight || window.innerHeight;
+                ScrollTrigger.addEventListener("refreshInit", function () {
+                    cachedOrbitH = section.offsetHeight || window.innerHeight;
+                });
                 gsap.to(state, {
                     afterShrink: 1,
                     ease: "none",
@@ -2076,7 +2142,7 @@ window.addEventListener("load", function () {
                         start: function () { return pinTween.scrollTrigger ? pinTween.scrollTrigger.end : "bottom 45%"; },
                         end: function () {
                             var s = pinTween.scrollTrigger ? pinTween.scrollTrigger.end : 0;
-                            return s + Math.round((section.offsetHeight || window.innerHeight) * 0.7);
+                            return s + Math.round(cachedOrbitH * 0.7);
                         },
                         refreshPriority: -33,
                         scrub: 0.6,
@@ -2117,9 +2183,8 @@ window.addEventListener("load", function () {
 
     function initAllOrbitSections() {
         document.querySelectorAll(".orbit-section").forEach(initOrbitSection);
-        if (typeof ScrollTrigger !== "undefined") {
-            ScrollTrigger.sort();
-            ScrollTrigger.refresh();
+        if (window.__cmScheduleRefresh) {
+            window.__cmScheduleRefresh(60);
         }
     }
 

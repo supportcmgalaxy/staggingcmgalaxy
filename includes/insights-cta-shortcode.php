@@ -471,12 +471,13 @@ function cmg_insights_cta_shortcode( $atts ) {
 				<?php if ( $has_image ) : ?>
 					<div class="cmg-ic-cta-img-wrap">
 						<?php if ( preg_match( '/\.svg(\?.*)?$/i', $image_url ) ) : ?>
+							<?php $ic_obj_aspect = ( $image_url === $default_img ) ? 'aspect-ratio:1053/395;' : 'height:auto;'; ?>
 							<object type="image/svg+xml"
-									data="<?php echo esc_url( $image_url ); ?>"
+									data-cmg-src="<?php echo esc_url( $image_url ); ?>"
 									aria-label="<?php echo esc_attr( $atts['cta_heading'] ); ?>"
-									style="width:100%;height:auto;display:block;pointer-events:none;border-radius:16px 16px 0 0;"></object>
+									style="width:100%;<?php echo esc_attr( $ic_obj_aspect ); ?>display:block;pointer-events:none;border-radius:16px 16px 0 0;"></object>
 						<?php else : ?>
-							<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $atts['cta_heading'] ); ?>" />
+							<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $atts['cta_heading'] ); ?>" loading="lazy" decoding="async" />
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>
@@ -495,10 +496,21 @@ function cmg_insights_cta_shortcode( $atts ) {
 				var nextBtn = nav.querySelector('[data-cmg-ic-next]');
 				if (!prevBtn || !nextBtn) return;
 
+				var btnRaf = 0;
 				function updateBtns() {
+					btnRaf = 0;
+					var scrollLeft = track.scrollLeft;
 					var maxScroll = track.scrollWidth - track.clientWidth;
-					prevBtn.disabled = track.scrollLeft <= 4;
-					nextBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+					prevBtn.disabled = scrollLeft <= 4;
+					nextBtn.disabled = maxScroll <= 4 || scrollLeft >= maxScroll - 4;
+				}
+				function scheduleUpdateBtns() {
+					if (btnRaf) return;
+					if (window.requestAnimationFrame) {
+						btnRaf = window.requestAnimationFrame(updateBtns);
+					} else {
+						btnRaf = setTimeout(updateBtns, 16);
+					}
 				}
 				function stepAmount() {
 					var card = track.querySelector('.cmg-ic-card');
@@ -510,9 +522,9 @@ function cmg_insights_cta_shortcode( $atts ) {
 				nextBtn.addEventListener('click', function () {
 					track.scrollBy({ left: stepAmount(), behavior: 'smooth' });
 				});
-				track.addEventListener('scroll', updateBtns, { passive: true });
-				window.addEventListener('resize', updateBtns);
-				updateBtns();
+				track.addEventListener('scroll', scheduleUpdateBtns, { passive: true });
+				window.addEventListener('resize', scheduleUpdateBtns, { passive: true });
+				scheduleUpdateBtns();
 			});
 		})();
 	</script>
