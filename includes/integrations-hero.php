@@ -293,7 +293,6 @@ function cmg_ih_get_preset_svg( $preset ) {
 
         case 'dv360':
             return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17.5L13.5 4.5C14.3 3.3 15.9 3 17.1 3.8C18.3 4.6 18.6 6.2 17.8 7.4L9.3 20.4C8.5 21.6 6.9 21.9 5.7 21.1C4.5 20.3 4.2 18.7 5 17.5Z" fill="#81C995"/><path d="M5.7 13.5L14.2 20.4C15.3 21.3 16.9 21.1 17.8 20C18.7 18.9 18.5 17.3 17.4 16.4L8.9 9.5C7.8 8.6 6.2 8.8 5.3 9.9C4.4 11 4.6 12.6 5.7 13.5Z" fill="#34A853"/><circle cx="7.2" cy="18.8" r="2.6" fill="#1E8E3E"/></svg>';
-';
 
         case 'messenger':
             $grad_id = 'cmg-ih-msg-' . $uid;
