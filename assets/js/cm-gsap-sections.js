@@ -1318,10 +1318,43 @@ window.addEventListener("load", function () {
         gsap.registerPlugin(ScrollTrigger);
 
         var elements = Array.prototype.slice.call(document.querySelectorAll(SELECTOR));
-        if (!elements.length) return;
+        var mtElements = Array.prototype.slice.call(document.querySelectorAll(".cmg-mt-scroll-expand"));
+        if (!elements.length && !mtElements.length) return;
 
         var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (reducedMotion) return;
+
+        var hasSmoother = typeof ScrollSmoother !== "undefined" && typeof ScrollSmoother.get === "function" && Boolean(ScrollSmoother.get());
+
+        mtElements.forEach(function (el) {
+            if (el.dataset.cmgMtExpandInit === "1") return;
+            el.dataset.cmgMtExpandInit = "1";
+
+            var winW = window.innerWidth || document.documentElement.clientWidth;
+            var mtStartScale = winW <= 767 ? 0.9 : 0.82;
+
+            gsap.fromTo(
+                el,
+                {
+                    scale: mtStartScale,
+                    force3D: true,
+                    transformOrigin: "center center"
+                },
+                {
+                    scale: 1,
+                    force3D: true,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 90%",
+                        end: "center 52%",
+                        scrub: hasSmoother ? true : 0.35,
+                        refreshPriority: -35,
+                        invalidateOnRefresh: true
+                    }
+                }
+            );
+        });
 
         elements.forEach(function (el) {
             if (el.dataset.cmgExpandInit === "1") return;

@@ -56,6 +56,11 @@ function cmg_mt_avatar_svg( $bg_from, $bg_to, $skin, $hair, $shirt, $long_hair =
  * @return string
  */
 function cmg_marketing_truth_shortcode( $atts ) {
+	if ( function_exists( 'cmg_register_gsap_scripts' ) ) {
+		cmg_register_gsap_scripts();
+	}
+	wp_enqueue_script( 'cm-gsap-sections' );
+
 	$default_img = 'https://y9xt93xns6.onrocket.site/wp-content/uploads/2026/svg/dashboard.svg';
 
 	$atts = shortcode_atts(
@@ -141,6 +146,11 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			aspect-ratio: 1078 / 697;
 			pointer-events: none;
 		}
+		.cmg-mt-scroll-expand {
+			transform-origin: center center;
+			will-change: transform;
+			backface-visibility: hidden;
+		}
 	</style>
 
 	<section class="cmg-mt-section relative w-full overflow-x-clip py-14 sm:py-16 lg:py-24 text-white">
@@ -189,7 +199,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 
 			<!-- Dashboard Mockup (Interactive or Image from cmg_insights_cta) -->
 			<?php $is_interactive = in_array( strtolower( (string) $atts['interactive'] ), array( '1', 'true', 'yes' ), true ); ?>
-			<div class="relative mt-8 sm:mt-10 lg:mt-12 w-full">
+			<div class="cmg-mt-scroll-expand relative mt-8 sm:mt-10 lg:mt-12 w-full">
 				<?php if ( $is_interactive && function_exists( 'cmg_interactive_dashboard_shortcode' ) ) : ?>
 					<?php echo cmg_interactive_dashboard_shortcode( array( 'wrapped' => '1' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
