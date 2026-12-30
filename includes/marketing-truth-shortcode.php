@@ -77,6 +77,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			'avatar_left'      => '',
 			'avatar_top_right' => '',
 			'avatar_bot_right' => '',
+			'tour_url'         => '#',
 			'features_heading' => 'Simple to set up. Impossible to go back from.',
 			'feature_1_text'   => 'See the whole picture, not just the last click. Every touchpoint, from first click to final sale, unified into one clear customer journey.',
 			'feature_2_text'   => 'Know what to scale. Reach who matters. See exactly which creative earned the sale, and deliver the right message to the right customer.',
@@ -151,6 +152,87 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			will-change: transform;
 			backface-visibility: hidden;
 		}
+		.cmg-mt-tour-backdrop {
+			position: absolute;
+			inset: 0;
+			z-index: 20;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+			pointer-events: none;
+		}
+		.cmg-mt-tour-modal {
+			width: 100%;
+			max-width: 440px;
+			background: #ffffff;
+			border-radius: 24px;
+			padding: 20px 22px 24px;
+			box-shadow: 0 28px 64px -14px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(15, 23, 42, 0.06);
+			text-align: center;
+			color: #0f172a;
+			opacity: 0;
+			transform: translateY(18px) scale(0.94);
+			pointer-events: none;
+			will-change: transform, opacity;
+		}
+		.cmg-mt-tour-modal.is-visible {
+			pointer-events: auto;
+		}
+		.cmg-mt-tour-preview {
+			position: relative;
+			border-radius: 16px;
+			padding: 18px 20px 0;
+			overflow: hidden;
+			background:
+				radial-gradient(circle at 12% 24%, rgba(254, 240, 138, 0.45) 0%, transparent 48%),
+				radial-gradient(circle at 86% 20%, rgba(125, 211, 252, 0.72) 0%, transparent 55%),
+				radial-gradient(circle at 75% 88%, rgba(167, 243, 208, 0.52) 0%, transparent 55%),
+				linear-gradient(135deg, #f8fafc 0%, #e0f2fe 52%, #bae6fd 100%);
+		}
+		.cmg-mt-tour-mini {
+			background: #ffffff;
+			border-radius: 12px 12px 0 0;
+			padding: 14px 16px 0;
+			box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+			text-align: left;
+		}
+		.cmg-mt-tour-play {
+			position: absolute;
+			left: 50%;
+			top: 56%;
+			transform: translate(-50%, -50%);
+			width: 54px;
+			height: 54px;
+			border-radius: 9999px;
+			border: 0;
+			background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+			color: #ffffff;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 12px 26px rgba(59, 130, 246, 0.42);
+			cursor: pointer;
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+		}
+		.cmg-mt-tour-play:hover {
+			transform: translate(-50%, -50%) scale(1.06);
+			box-shadow: 0 14px 30px rgba(59, 130, 246, 0.52);
+		}
+		@media (max-width: 639px) {
+			.cmg-mt-tour-modal {
+				max-width: 92%;
+				padding: 14px 14px 18px;
+				border-radius: 18px;
+			}
+			.cmg-mt-tour-preview {
+				padding: 12px 12px 0;
+			}
+			.cmg-mt-tour-play {
+				width: 44px;
+				height: 44px;
+			}
+		}
 	</style>
 
 	<section class="cmg-mt-section relative w-full overflow-x-clip py-14 sm:py-16 lg:py-24 text-white">
@@ -215,6 +297,74 @@ function cmg_marketing_truth_shortcode( $atts ) {
 								 loading="lazy"
 								 decoding="async" />
 						<?php endif; ?>
+
+						<!-- Centered Product Tour Modal (revealed when dashboard reaches viewport center) -->
+						<div class="cmg-mt-tour-backdrop">
+							<div class="cmg-mt-tour-modal" role="dialog" aria-label="Product tour preview">
+								<div class="cmg-mt-tour-preview">
+									<div class="cmg-mt-tour-mini">
+										<div class="flex items-center justify-between mb-3">
+											<span class="text-[13px] font-medium text-slate-900">Funnel Analysis</span>
+											<span class="text-slate-400 text-xs tracking-widest leading-none">•••</span>
+										</div>
+										<div class="grid grid-cols-4 gap-2 text-[10px] mb-2">
+											<div>
+												<div class="text-slate-400">Reach</div>
+												<div class="font-semibold text-slate-900 text-[11px]">114k</div>
+											</div>
+											<div>
+												<div class="text-slate-400">Impressions</div>
+												<div class="font-semibold text-slate-900 text-[11px]">80k</div>
+											</div>
+											<div>
+												<div class="text-slate-400">Leads</div>
+												<div class="font-semibold text-slate-900 text-[11px]">1250</div>
+											</div>
+											<div>
+												<div class="text-slate-400">Conversions</div>
+												<div class="font-semibold text-slate-900 text-[11px]">330</div>
+											</div>
+										</div>
+										<svg viewBox="0 0 320 96" class="w-full h-auto block" aria-hidden="true">
+											<text x="8" y="64" fill="#64748b" font-size="8" font-family="Onest, sans-serif" transform="rotate(-90 8 64)">All Stages</text>
+											<line x1="22" y1="8" x2="22" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+											<line x1="96" y1="8" x2="96" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+											<line x1="170" y1="8" x2="170" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+											<line x1="244" y1="8" x2="244" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+											<path d="M22 14 L96 34 L96 92 L22 92 Z" fill="#2563eb"/>
+											<path d="M22 50 L96 62 L96 92 L22 92 Z" fill="#3b82f6" opacity="0.5"/>
+											<path d="M96 34 L170 46 L170 92 L96 92 Z" fill="#0ea5e9"/>
+											<path d="M96 62 L170 68 L170 92 L96 92 Z" fill="#38bdf8" opacity="0.55"/>
+											<path d="M170 46 L244 52 L244 92 L170 92 Z" fill="#22c55e"/>
+											<path d="M170 68 L244 72 L244 92 L170 92 Z" fill="#4ade80" opacity="0.6"/>
+											<path d="M244 52 L316 54 L316 92 L244 92 Z" fill="#4ade80"/>
+											<path d="M244 72 L316 74 L316 92 L244 92 Z" fill="#86efac" opacity="0.7"/>
+										</svg>
+									</div>
+									<button type="button" class="cmg-mt-tour-play" aria-label="Start a product tour">
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+											<path d="M8 5.5v13l10.5-6.5L8 5.5z"/>
+										</svg>
+									</button>
+								</div>
+
+								<h3 class="mt-4 sm:mt-5 text-[18px] sm:text-[21px] font-semibold leading-snug text-slate-900">
+									See what drives sales<br />and where to spend next
+								</h3>
+								<p class="mt-2.5 text-[12px] sm:text-[13px] leading-relaxed text-slate-600">
+									Compare performance across channels and trace sales from first click to purchase. See which campaigns and creatives contributed, then ask Lex AI what to scale, cut, or investigate.
+								</p>
+								<div class="mt-4">
+									<a href="<?php echo esc_url( $atts['tour_url'] ); ?>"
+									   class="cmg-mt-tour-cta inline-flex items-center justify-center rounded-full bg-black px-6 py-2.5 text-[13px] font-medium text-white no-underline hover:bg-slate-800 transition-colors">
+										Start a product tour
+									</a>
+								</div>
+								<p class="mt-3 mb-0 text-[11px] text-slate-400">
+									Explore with sample data. No account setup required.
+								</p>
+							</div>
+						</div>
 					</div>
 
 					<!-- Floating Avatar Left -->

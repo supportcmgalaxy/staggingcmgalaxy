@@ -1333,6 +1333,46 @@ window.addEventListener("load", function () {
             var winW = window.innerWidth || document.documentElement.clientWidth;
             var mtStartScale = winW <= 767 ? 0.9 : 0.82;
 
+            var modal = el.querySelector(".cmg-mt-tour-modal");
+            var modalShown = false;
+
+            function setModalVisible(show) {
+                if (!modal || show === modalShown) return;
+                modalShown = show;
+                modal.classList.toggle("is-visible", show);
+                gsap.to(modal, {
+                    opacity: show ? 1 : 0,
+                    y: show ? 0 : 18,
+                    scale: show ? 1 : 0.94,
+                    duration: show ? 0.38 : 0.24,
+                    ease: show ? "power3.out" : "power2.in",
+                    overwrite: "auto"
+                });
+            }
+
+            if (modal) {
+                var playBtn = modal.querySelector(".cmg-mt-tour-play");
+                var ctaLink = modal.querySelector(".cmg-mt-tour-cta");
+                if (playBtn && ctaLink) {
+                    playBtn.addEventListener("click", function () {
+                        var href = ctaLink.getAttribute("href");
+                        if (href && href !== "#") {
+                            ctaLink.click();
+                        } else {
+                            setModalVisible(false);
+                        }
+                    });
+                }
+                if (ctaLink) {
+                    ctaLink.addEventListener("click", function (e) {
+                        if (ctaLink.getAttribute("href") === "#") {
+                            e.preventDefault();
+                            setModalVisible(false);
+                        }
+                    });
+                }
+            }
+
             gsap.fromTo(
                 el,
                 {
@@ -1350,7 +1390,12 @@ window.addEventListener("load", function () {
                         end: "center 52%",
                         scrub: hasSmoother ? true : 0.35,
                         refreshPriority: -35,
-                        invalidateOnRefresh: true
+                        invalidateOnRefresh: true,
+                        onUpdate: function (self) {
+                            if (modal) {
+                                setModalVisible(self.progress >= 0.88);
+                            }
+                        }
                     }
                 }
             );
