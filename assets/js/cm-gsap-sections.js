@@ -180,6 +180,8 @@ if (!window.__cmGsapSectionsLoaded) {
             if (!objs.length) return;
 
             function setSvgPlaying(obj, playing) {
+                if (!obj) return;
+                obj.dataset.cmgSvgWantPlay = playing ? "1" : "0";
                 try {
                     var doc = obj.contentDocument;
                     if (!doc || !doc.documentElement) return;
@@ -201,37 +203,59 @@ if (!window.__cmGsapSectionsLoaded) {
                     }
                 } catch (e) { }
             }
+            window.__cmSetSvgPlaying = setSvgPlaying;
 
             var playObserver = ("IntersectionObserver" in window)
                 ? new IntersectionObserver(function (entries) {
                     entries.forEach(function (entry) {
+                        if (entry.target.dataset.cmgScManaged === "1") return;
                         setSvgPlaying(entry.target, entry.isIntersecting);
                     });
                 }, { rootMargin: "180px 0px" })
                 : null;
 
             function hydrate(obj) {
+                if (!obj) return;
                 var src = obj.getAttribute("data-cmg-src");
                 if (!src || obj.getAttribute("data")) return;
                 obj.removeAttribute("data-cmg-src");
                 obj.addEventListener("load", function () {
-                    if (playObserver) {
+                    if (obj.dataset.cmgScManaged === "1") {
+                        setSvgPlaying(obj, obj.dataset.cmgSvgWantPlay === "1");
+                    } else if (playObserver) {
                         playObserver.observe(obj);
                     }
                 }, { once: true });
                 obj.setAttribute("data", src);
             }
+            window.__cmHydrateSvgObject = hydrate;
 
             if ("IntersectionObserver" in window) {
                 var io = new IntersectionObserver(function (entries) {
                     entries.forEach(function (entry) {
                         if (entry.isIntersecting) {
                             io.unobserve(entry.target);
-                            hydrate(entry.target);
+                            if (entry.target.classList && entry.target.classList.contains("cm-sc-wrapper")) {
+                                entry.target.querySelectorAll("object[data-cmg-src]").forEach(hydrate);
+                            } else {
+                                hydrate(entry.target);
+                            }
                         }
                     });
-                }, { rootMargin: "600px 0px" });
-                objs.forEach(function (obj) { io.observe(obj); });
+                }, { rootMargin: "900px 0px" });
+
+                var scWrappers = document.querySelectorAll(".cm-sc-wrapper");
+                scWrappers.forEach(function (sc) {
+                    if (sc.querySelector("object[data-cmg-src]")) {
+                        io.observe(sc);
+                    }
+                });
+
+                objs.forEach(function (obj) {
+                    if (!obj.closest || !obj.closest(".cm-sc-wrapper")) {
+                        io.observe(obj);
+                    }
+                });
             } else {
                 objs.forEach(hydrate);
             }
@@ -1062,7 +1086,9 @@ if (!window.__cmGsapSectionsLoaded) {
                 }
 
                 measuredMaxH = nextMax;
-                entryOffset = Math.max(window.innerHeight, measuredMaxH + 120);
+                var vh = window.innerHeight || 900;
+                var stageTop = Math.max(0, (vh - (measuredMaxH + topBuffer)) * 0.5);
+                entryOffset = Math.max(measuredMaxH + 32, Math.ceil(vh - stageTop) + 24);
                 stage.style.height = (measuredMaxH + topBuffer) + "px";
 
                 cards.forEach(function (card) {
@@ -1080,6 +1106,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 }
             }
 
+            var cardObjects = [];
             cards.forEach(function (card, i) {
                 card.style.transition = "none";
                 card.style.position = "absolute";
@@ -1089,9 +1116,15 @@ if (!window.__cmGsapSectionsLoaded) {
                 card.style.overflow = "hidden";
                 card.style.contain = "layout style paint";
                 card.style.backfaceVisibility = "hidden";
-                card.style.willChange = "transform, opacity";
+                card.style.willChange = "transform";
                 card.style.zIndex = String(i + 1);
                 card.style.backgroundColor = "#ffffff";
+
+                var obj = card.querySelector("object");
+                if (obj) {
+                    obj.dataset.cmgScManaged = "1";
+                }
+                cardObjects.push(obj);
             });
 
             measureAndApply(false);
@@ -1100,13 +1133,28 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (i === 0) {
                     gsap.set(card, { y: 0, scale: 1, opacity: 1, force3D: true, visibility: "visible" });
                 } else {
-                    gsap.set(card, { y: entryOffset, scale: 1, opacity: 0, force3D: true, visibility: "visible" });
+                    gsap.set(card, { y: entryOffset, scale: 1, opacity: 1, force3D: true, visibility: "visible" });
                 }
             });
 
-            function syncActiveFromTimeline() {
-                var idx = Math.min(cards.length - 1, Math.max(0, Math.round(tl.time())));
+            var scWrapperVisible = false;
+            var lastSvgWindowKey = "";
+            function syncSvgPlayback(force) {
+                var t = typeof tl !== "undefined" ? tl.time() : 0;
+                var idx = Math.min(cards.length - 1, Math.max(0, Math.round(t)));
                 setActive(idx);
+
+                var key = (scWrapperVisible ? "1:" : "0:") + Math.floor(t * 20);
+                if (!force && key === lastSvgWindowKey) return;
+                lastSvgWindowKey = key;
+
+                cardObjects.forEach(function (obj, k) {
+                    if (!obj) return;
+                    var shouldPlay = scWrapperVisible && t >= (k - 0.96) && t < (k + 0.99);
+                    if (typeof window.__cmSetSvgPlaying === "function") {
+                        window.__cmSetSvgPlaying(obj, shouldPlay);
+                    }
+                });
             }
 
             var tl = gsap.timeline({
@@ -1131,34 +1179,58 @@ if (!window.__cmGsapSectionsLoaded) {
                 }
                 tl.fromTo(
                     cards[i],
-                    { y: function () { return entryOffset; }, scale: 1, opacity: 1, force3D: true },
-                    { y: 0, scale: 1, opacity: 1, force3D: true, duration: 1, ease: "none" },
+                    { y: function () { return entryOffset; }, scale: 1, force3D: true },
+                    { y: 0, scale: 1, force3D: true, duration: 1, ease: "none" },
                     stepStart
                 );
                 tl.addLabel("sc-" + i, i);
             }
-            tl.to({}, { duration: 0.25 });
 
-            var totalScroll = Math.max(450, (cards.length - 1) * 450);
+            var hasSmoother = typeof ScrollSmoother !== "undefined" && typeof ScrollSmoother.get === "function" && Boolean(ScrollSmoother.get());
+            var totalScroll = Math.max(520, (cards.length - 1) * 520);
             var st = ScrollTrigger.create({
                 trigger: wrapper,
                 start: "top top",
                 end: "+=" + totalScroll,
                 pin: true,
                 pinSpacing: true,
-                anticipatePin: 1,
+                anticipatePin: hasSmoother ? 0 : 1,
                 refreshPriority: 5,
-                scrub: 0.35,
+                scrub: hasSmoother ? true : 0.15,
                 animation: tl,
                 invalidateOnRefresh: true,
-                onUpdate: syncActiveFromTimeline,
+                onUpdate: function () {
+                    syncSvgPlayback(false);
+                },
                 onLeaveBack: function () {
                     setActive(0);
+                    syncSvgPlayback(true);
                 },
                 onLeave: function () {
                     setActive(cards.length - 1);
+                    syncSvgPlayback(true);
                 }
             });
+
+            if ("IntersectionObserver" in window) {
+                var scVisObs = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        scWrapperVisible = entry.isIntersecting;
+                        if (scWrapperVisible && typeof window.__cmHydrateSvgObject === "function") {
+                            cardObjects.forEach(function (obj) {
+                                if (obj && obj.hasAttribute("data-cmg-src")) {
+                                    window.__cmHydrateSvgObject(obj);
+                                }
+                            });
+                        }
+                        syncSvgPlayback(true);
+                    });
+                }, { rootMargin: "220px 0px" });
+                scVisObs.observe(wrapper);
+            } else {
+                scWrapperVisible = true;
+                syncSvgPlayback(true);
+            }
 
             var resizeTimer = null;
             function scheduleSizeCheck() {

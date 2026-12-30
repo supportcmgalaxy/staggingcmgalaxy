@@ -202,6 +202,14 @@ p, a, li, button, input, textarea, select {
     box-shadow: none;
     box-sizing: border-box;
     overflow: hidden;
+    contain: layout style paint;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.cm-sc-right-card object {
+    transform: translateZ(0);
+    backface-visibility: hidden;
 }
 
 @media (max-width: 767px) {
