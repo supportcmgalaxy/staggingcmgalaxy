@@ -160,7 +160,7 @@ class CMG_Card_Carousel_Widget extends Widget_Base {
                 'range'      => array(
                     '%' => array( 'min' => 25, 'max' => 75, 'step' => 1 ),
                 ),
-                'default'    => array( 'unit' => '%', 'size' => 52 ),
+                'default'    => array( 'unit' => '%', 'size' => 50 ),
             )
         );
 
@@ -246,7 +246,7 @@ class CMG_Card_Carousel_Widget extends Widget_Base {
                 'card_bg'      => ! empty( $settings['card_bg'] ) ? $settings['card_bg'] : '#ffffff',
                 'border_color' => ! empty( $settings['border_color'] ) ? $settings['border_color'] : '#e2e8f0',
                 'opacity'      => isset( $settings['inactive_opacity']['size'] ) ? $settings['inactive_opacity']['size'] : 0.42,
-                'left_width'   => isset( $settings['left_width']['size'] ) ? $settings['left_width']['size'] : 52,
+                'left_width'   => isset( $settings['left_width']['size'] ) ? $settings['left_width']['size'] : 50,
                 'autoplay'     => ( isset( $settings['autoplay'] ) && 'true' === $settings['autoplay'] ) ? 'true' : 'false',
                 'speed'        => ! empty( $settings['speed'] ) ? $settings['speed'] : 4500,
             )

@@ -25,7 +25,7 @@ function cmg_cc_get_defaults() {
         'card_bg'          => '#ffffff',
         'border_color'     => '#e2e8f0',
         'inactive_opacity' => '0.42',
-        'left_width'       => '52',
+        'left_width'       => '50',
         'autoplay'         => 'true',
         'speed'            => '4500',
         'bg_class'         => '',
@@ -252,9 +252,9 @@ function cmg_cc_render_carousel_markup( $config ) {
         $inactive_opacity = 0.42;
     }
 
-    $left_width = isset( $config['left_width'] ) ? floatval( $config['left_width'] ) : 52;
+    $left_width = isset( $config['left_width'] ) ? floatval( $config['left_width'] ) : 50;
     if ( $left_width < 25 || $left_width > 75 ) {
-        $left_width = 52;
+        $left_width = 50;
     }
 
     $autoplay_raw = isset( $config['autoplay'] ) ? (string) $config['autoplay'] : 'true';
@@ -482,9 +482,9 @@ function cmg_cc_render_admin_page() {
                 $opacity = 0.42;
             }
 
-            $left_width = isset( $_POST['left_width'] ) ? floatval( wp_unslash( $_POST['left_width'] ) ) : 52;
+            $left_width = isset( $_POST['left_width'] ) ? floatval( wp_unslash( $_POST['left_width'] ) ) : 50;
             if ( $left_width < 25 || $left_width > 75 ) {
-                $left_width = 52;
+                $left_width = 50;
             }
 
             $speed = isset( $_POST['speed'] ) ? absint( wp_unslash( $_POST['speed'] ) ) : 4500;
@@ -546,7 +546,7 @@ function cmg_cc_render_admin_page() {
             <p style="margin: 0 0 8px;"><strong>Shortcode Usage (CSS &amp; JS load ONLY on pages where this shortcode is added):</strong></p>
             <code>[cmg_card_carousel]</code>
             <p style="margin: 10px 0 4px;"><strong>Optional Overrides (or custom per-page cards):</strong></p>
-            <code>[cmg_card_carousel autoplay="true" speed="4500" opacity="0.42" left_width="52" card_bg="#ffffff"]</code>
+            <code>[cmg_card_carousel autoplay="true" speed="4500" opacity="0.42" left_width="50" card_bg="#ffffff"]</code>
         </div>
 
         <form method="post">
