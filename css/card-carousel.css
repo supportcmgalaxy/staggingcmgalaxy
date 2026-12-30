@@ -87,8 +87,8 @@
 
 /* Left Column: Text */
 .cm-cc-content {
-    flex: 0 0 var(--cm-cc-left-width, 50%);
-    max-width: var(--cm-cc-left-width, 50%);
+    flex: 0 0 50%;
+    max-width: 50%;
     min-width: 0;
     padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.4vw, 48px);
     display: flex;
@@ -175,8 +175,8 @@
 
 /* Right Column: Clean Image (no extra background wrapper) */
 .cm-cc-visual {
-    flex: 0 0 var(--cm-cc-right-width, 50%);
-    max-width: var(--cm-cc-right-width, 50%);
+    flex: 0 0 50%;
+    max-width: 50%;
     min-width: 0;
     padding: clamp(16px, 2vw, 24px);
     display: flex;
