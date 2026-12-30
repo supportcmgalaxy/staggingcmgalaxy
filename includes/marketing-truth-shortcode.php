@@ -56,7 +56,7 @@ function cmg_mt_avatar_svg( $bg_from, $bg_to, $skin, $hair, $shirt, $long_hair =
  * @return string
  */
 function cmg_marketing_truth_shortcode( $atts ) {
-	$default_img = 'https://y9xt93xns6.onrocket.site/wp-content/uploads/2026/svg/welcom-screen.svg';
+	$default_img = 'https://y9xt93xns6.onrocket.site/wp-content/uploads/2026/svg/dashboard.svg';
 
 	$atts = shortcode_atts(
 		array(
@@ -138,7 +138,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			display: block;
 		}
 		.cmg-mt-obj-frame object {
-			aspect-ratio: 1053 / 395;
+			aspect-ratio: 1078 / 697;
 			pointer-events: none;
 		}
 	</style>
@@ -193,7 +193,7 @@ function cmg_marketing_truth_shortcode( $atts ) {
 				<?php if ( $is_interactive && function_exists( 'cmg_interactive_dashboard_shortcode' ) ) : ?>
 					<?php echo cmg_interactive_dashboard_shortcode( array( 'wrapped' => '1' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php else : ?>
-					<div class="cmg-mt-obj-frame rounded-b-2xl">
+					<div class="cmg-mt-obj-frame rounded-2xl">
 						<?php if ( $is_svg ) : ?>
 							<object type="image/svg+xml"
 									data="<?php echo esc_url( $image_url ); ?>"
