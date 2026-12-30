@@ -160,7 +160,16 @@ function cmg_marketing_truth_shortcode( $atts ) {
 			align-items: center;
 			justify-content: center;
 			padding: 16px;
+			border-radius: inherit;
+			background: rgba(15, 23, 42, 0.24);
+			backdrop-filter: blur(2px);
+			-webkit-backdrop-filter: blur(2px);
+			opacity: 0;
 			pointer-events: none;
+			will-change: opacity;
+		}
+		.cmg-mt-tour-backdrop.is-visible {
+			pointer-events: auto;
 		}
 		.cmg-mt-tour-modal {
 			width: 100%;

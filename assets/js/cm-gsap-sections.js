@@ -1333,12 +1333,22 @@ window.addEventListener("load", function () {
             var winW = window.innerWidth || document.documentElement.clientWidth;
             var mtStartScale = winW <= 767 ? 0.9 : 0.82;
 
+            var backdrop = el.querySelector(".cmg-mt-tour-backdrop");
             var modal = el.querySelector(".cmg-mt-tour-modal");
             var modalShown = false;
 
             function setModalVisible(show) {
                 if (!modal || show === modalShown) return;
                 modalShown = show;
+                if (backdrop) {
+                    backdrop.classList.toggle("is-visible", show);
+                    gsap.to(backdrop, {
+                        opacity: show ? 1 : 0,
+                        duration: show ? 0.34 : 0.22,
+                        ease: show ? "power2.out" : "power2.in",
+                        overwrite: "auto"
+                    });
+                }
                 modal.classList.toggle("is-visible", show);
                 gsap.to(modal, {
                     opacity: show ? 1 : 0,
@@ -1347,6 +1357,14 @@ window.addEventListener("load", function () {
                     duration: show ? 0.38 : 0.24,
                     ease: show ? "power3.out" : "power2.in",
                     overwrite: "auto"
+                });
+            }
+
+            if (backdrop && modal) {
+                backdrop.addEventListener("click", function (e) {
+                    if (e.target === backdrop) {
+                        setModalVisible(false);
+                    }
                 });
             }
 
