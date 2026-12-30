@@ -55,6 +55,7 @@
 
 /* Individual Card */
 .cm-cc-card {
+    position: relative;
     flex: 0 0 var(--cm-cc-card-width);
     width: var(--cm-cc-card-width);
     max-width: var(--cm-cc-card-width);
@@ -71,6 +72,16 @@
     backface-visibility: hidden;
     transform: translateZ(0);
     cursor: pointer;
+}
+
+.cm-cc-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 1px solid #ECEFFF;
+    pointer-events: none;
 }
 
 .cm-cc-card.is-active {
@@ -320,6 +331,10 @@
     .cm-cc-card {
         padding: 0;
         border-radius: 20px;
+    }
+
+    .cm-cc-card::before {
+        display: none;
     }
 
     .cm-cc-card-inner {
