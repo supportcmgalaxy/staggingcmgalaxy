@@ -58,6 +58,7 @@
     flex: 0 0 var(--cm-cc-card-width);
     width: var(--cm-cc-card-width);
     max-width: var(--cm-cc-card-width);
+    padding: clamp(24px, 3.6vw, 48px);
     border-radius: 24px;
     background-color: #ffffff;
     border: 1px solid rgba(15, 23, 42, 0.08);
@@ -79,18 +80,20 @@
 
 .cm-cc-card-inner {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     justify-content: space-between;
+    gap: 67px;
+    width: 100%;
     height: 100%;
     box-sizing: border-box;
 }
 
 /* Left Column: Text */
 .cm-cc-content {
-    flex: 0 0 50%;
-    max-width: 50%;
+    flex: 1 1 0%;
+    max-width: none;
     min-width: 0;
-    padding: clamp(28px, 3.6vw, 52px) clamp(24px, 3.4vw, 48px);
+    padding: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -175,14 +178,13 @@
 
 /* Right Column: Clean Image (no extra background wrapper) */
 .cm-cc-visual {
-    flex: 0 0 50%;
-    max-width: 50%;
+    flex: 1 1 0%;
+    max-width: none;
     min-width: 0;
-    padding: clamp(16px, 2vw, 24px);
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-left: 1px solid rgba(15, 23, 42, 0.05);
     background: transparent !important;
     box-sizing: border-box;
 }
@@ -294,6 +296,14 @@
         --cm-cc-gap: 18px;
     }
 
+    .cm-cc-card {
+        padding: 28px;
+    }
+
+    .cm-cc-card-inner {
+        gap: 32px;
+    }
+
     .cm-cc-visual img {
         max-height: 300px;
     }
@@ -308,11 +318,13 @@
     }
 
     .cm-cc-card {
+        padding: 0;
         border-radius: 20px;
     }
 
     .cm-cc-card-inner {
         flex-direction: column;
+        gap: 0;
     }
 
     .cm-cc-content {
