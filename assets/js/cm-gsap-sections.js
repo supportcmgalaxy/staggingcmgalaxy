@@ -128,7 +128,7 @@ if (!window.__cmGsapSectionsLoaded) {
             ScrollSmoother.create({
                 wrapper: "#smooth-wrapper",
                 content: "#smooth-content",
-                smooth: 0.65,
+                smooth: 0.45,
                 effects: false,
                 smoothTouch: false,
                 ignoreMobileResize: true
@@ -179,10 +179,46 @@ if (!window.__cmGsapSectionsLoaded) {
             var objs = document.querySelectorAll("object[data-cmg-src]");
             if (!objs.length) return;
 
+            function setSvgPlaying(obj, playing) {
+                try {
+                    var doc = obj.contentDocument;
+                    if (!doc || !doc.documentElement) return;
+                    var root = doc.documentElement;
+                    if (playing) {
+                        if (typeof root.unpauseAnimations === "function") root.unpauseAnimations();
+                        var pausedStyle = doc.getElementById("cmg-svg-pause-style");
+                        if (pausedStyle) pausedStyle.disabled = true;
+                    } else {
+                        if (typeof root.pauseAnimations === "function") root.pauseAnimations();
+                        var styleEl = doc.getElementById("cmg-svg-pause-style");
+                        if (!styleEl) {
+                            styleEl = doc.createElementNS("http://www.w3.org/2000/svg", "style");
+                            styleEl.id = "cmg-svg-pause-style";
+                            styleEl.textContent = "*,*::before,*::after{animation-play-state:paused!important;}";
+                            root.appendChild(styleEl);
+                        }
+                        styleEl.disabled = false;
+                    }
+                } catch (e) { }
+            }
+
+            var playObserver = ("IntersectionObserver" in window)
+                ? new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        setSvgPlaying(entry.target, entry.isIntersecting);
+                    });
+                }, { rootMargin: "180px 0px" })
+                : null;
+
             function hydrate(obj) {
                 var src = obj.getAttribute("data-cmg-src");
                 if (!src || obj.getAttribute("data")) return;
                 obj.removeAttribute("data-cmg-src");
+                obj.addEventListener("load", function () {
+                    if (playObserver) {
+                        playObserver.observe(obj);
+                    }
+                }, { once: true });
                 obj.setAttribute("data", src);
             }
 
@@ -950,7 +986,10 @@ if (!window.__cmGsapSectionsLoaded) {
         var stage = wrapper.querySelector(".cm-sc-cards-stage") || (cards[0] ? cards[0].parentElement : null);
         if (!btns.length || !cards.length || !stage) return;
 
+        var activeCardIdx = -1;
         function setActive(index) {
+            if (index === activeCardIdx) return;
+            activeCardIdx = index;
             btns.forEach(function (btn, i) {
                 var active = i === index;
                 btn.classList.toggle("is-active", active);
@@ -994,7 +1033,13 @@ if (!window.__cmGsapSectionsLoaded) {
             var measuredMaxH = 0;
             var entryOffset = 720;
 
+            var measuredViewportW = 0;
             function measureAndApply(shouldRefresh) {
+                var vpW = window.innerWidth || 0;
+                if (measuredMaxH > 0 && Math.abs(vpW - measuredViewportW) < 4) {
+                    return;
+                }
+                measuredViewportW = vpW;
                 var nextMax = 0;
                 cards.forEach(function (card) {
                     card.style.height = "auto";
@@ -1042,6 +1087,9 @@ if (!window.__cmGsapSectionsLoaded) {
                 card.style.left = "0";
                 card.style.width = "100%";
                 card.style.overflow = "hidden";
+                card.style.contain = "layout style paint";
+                card.style.backfaceVisibility = "hidden";
+                card.style.willChange = "transform, opacity";
                 card.style.zIndex = String(i + 1);
                 card.style.backgroundColor = "#ffffff";
             });
@@ -1050,9 +1098,9 @@ if (!window.__cmGsapSectionsLoaded) {
 
             cards.forEach(function (card, i) {
                 if (i === 0) {
-                    gsap.set(card, { y: 0, scale: 1, opacity: 1, visibility: "visible" });
+                    gsap.set(card, { y: 0, scale: 1, opacity: 1, force3D: true, visibility: "visible" });
                 } else {
-                    gsap.set(card, { y: entryOffset, scale: 1, opacity: 0, visibility: "visible" });
+                    gsap.set(card, { y: entryOffset, scale: 1, opacity: 0, force3D: true, visibility: "visible" });
                 }
             });
 
@@ -1062,8 +1110,7 @@ if (!window.__cmGsapSectionsLoaded) {
             }
 
             var tl = gsap.timeline({
-                defaults: { ease: "none" },
-                onUpdate: syncActiveFromTimeline
+                defaults: { ease: "none" }
             });
             tl.addLabel("sc-0", 0);
             for (var i = 1; i < cards.length; i++) {
@@ -1075,6 +1122,7 @@ if (!window.__cmGsapSectionsLoaded) {
                         {
                             y: -(depth * 14),
                             scale: Math.max(0.92, 1 - depth * 0.03),
+                            force3D: true,
                             duration: 1,
                             ease: "none"
                         },
@@ -1083,8 +1131,8 @@ if (!window.__cmGsapSectionsLoaded) {
                 }
                 tl.fromTo(
                     cards[i],
-                    { y: function () { return entryOffset; }, scale: 1, opacity: 1 },
-                    { y: 0, scale: 1, opacity: 1, duration: 1, ease: "none" },
+                    { y: function () { return entryOffset; }, scale: 1, opacity: 1, force3D: true },
+                    { y: 0, scale: 1, opacity: 1, force3D: true, duration: 1, ease: "none" },
                     stepStart
                 );
                 tl.addLabel("sc-" + i, i);
@@ -1117,28 +1165,16 @@ if (!window.__cmGsapSectionsLoaded) {
                 if (resizeTimer) clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(function () {
                     measureAndApply(true);
-                }, 80);
-            }
-
-            wrapper.querySelectorAll("img").forEach(function (img) {
-                if (!img.complete) {
-                    img.addEventListener("load", scheduleSizeCheck, { once: true });
-                }
-            });
-
-            if (typeof ResizeObserver !== "undefined") {
-                var ro = new ResizeObserver(scheduleSizeCheck);
-                cards.forEach(function (card) {
-                    Array.prototype.forEach.call(card.children, function (child) {
-                        ro.observe(child);
-                    });
-                });
+                }, 120);
             }
 
             if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(scheduleSizeCheck);
+                document.fonts.ready.then(function () {
+                    measuredViewportW = 0;
+                    scheduleSizeCheck();
+                });
             }
-            window.addEventListener("load", scheduleSizeCheck);
+            window.addEventListener("resize", scheduleSizeCheck, { passive: true });
 
             btns.forEach(function (btn, idx) {
                 btn.addEventListener("click", function (e) {
@@ -1314,17 +1350,21 @@ window.addEventListener("load", function () {
         items.forEach(function (el) {
             if (el.classList.contains("orbit-copy") || el.dataset.cmShrinkInit === "1") return;
             el.dataset.cmShrinkInit = "1";
+            el.style.willChange = "transform, opacity";
+            el.style.backfaceVisibility = "hidden";
 
             gsap.fromTo(
                 el,
                 {
                     scale: 1,
                     opacity: 1,
+                    force3D: true,
                     transformOrigin: "center bottom"
                 },
                 {
                     scale: 0.85,
                     opacity: 0.5,
+                    force3D: true,
                     ease: "none",
                     scrollTrigger: {
                         trigger: el,

@@ -1001,8 +1001,8 @@ if (!function_exists('cmg_site_wide_analytics_head')) {
                     {
                       instanceName: "default",
                       autocapture: { elementInteractions: false },
-                      flushQueueSize: 1,
-                      flushIntervalMillis: 1000,
+                      flushQueueSize: 10,
+                      flushIntervalMillis: 4000,
                       defaultTracking: {
                         sessions: true,
                         pageViews: true,
@@ -1015,6 +1015,28 @@ if (!function_exists('cmg_site_wide_analytics_head')) {
               });
             }
 
+            var lastScrollTs = 0;
+            function markScrolling() {
+              lastScrollTs = performance.now();
+            }
+
+            function scheduleWhenScrollIdle(delayMs) {
+              if (booted) return;
+              if (fallbackTimer) clearTimeout(fallbackTimer);
+              fallbackTimer = setTimeout(function() {
+                if (booted) return;
+                if (performance.now() - lastScrollTs < 850) {
+                  scheduleWhenScrollIdle(900);
+                  return;
+                }
+                if ("requestIdleCallback" in window) {
+                  requestIdleCallback(bootTelemetry, { timeout: 2500 });
+                } else {
+                  bootTelemetry();
+                }
+              }, delayMs);
+            }
+
             function bootTelemetry() {
               if (booted) return;
               booted = true;
@@ -1022,26 +1044,29 @@ if (!function_exists('cmg_site_wide_analytics_head')) {
                 clearTimeout(fallbackTimer);
                 fallbackTimer = null;
               }
-              ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function(evt) {
-                window.removeEventListener(evt, bootTelemetry, true);
+              ["pointerdown", "touchstart"].forEach(function(evt) {
+                window.removeEventListener(evt, onPointerInteraction, true);
+              });
+              ["scroll", "wheel", "keydown"].forEach(function(evt) {
+                window.removeEventListener(evt, markScrolling, true);
               });
               initClarity();
               initAmplitude();
             }
 
-            ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function(evt) {
-              window.addEventListener(evt, bootTelemetry, { once: true, passive: true, capture: true });
+            function onPointerInteraction() {
+              scheduleWhenScrollIdle(400);
+            }
+
+            ["pointerdown", "touchstart"].forEach(function(evt) {
+              window.addEventListener(evt, onPointerInteraction, { passive: true, capture: true });
+            });
+            ["scroll", "wheel", "keydown"].forEach(function(evt) {
+              window.addEventListener(evt, markScrolling, { passive: true, capture: true });
             });
 
             window.addEventListener("load", function() {
-              if (booted) return;
-              if ("requestIdleCallback" in window) {
-                requestIdleCallback(function() {
-                  fallbackTimer = setTimeout(bootTelemetry, 3500);
-                }, { timeout: 5000 });
-              } else {
-                fallbackTimer = setTimeout(bootTelemetry, 4500);
-              }
+              scheduleWhenScrollIdle(3500);
             }, { once: true });
           })();
         </script>
