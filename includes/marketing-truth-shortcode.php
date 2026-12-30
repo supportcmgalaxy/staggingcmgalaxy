@@ -171,6 +171,13 @@ function cmg_marketing_truth_shortcode( $atts ) {
 		.cmg-mt-tour-backdrop.is-visible {
 			pointer-events: auto;
 		}
+		.cmg-mt-avatar-img {
+			width: 100% !important;
+			height: 100% !important;
+			object-fit: cover !important;
+			border-radius: 9999px !important;
+			display: block !important;
+		}
 		.cmg-mt-tour-modal {
 			width: 100%;
 			max-width: 440px;
@@ -377,9 +384,9 @@ function cmg_marketing_truth_shortcode( $atts ) {
 					</div>
 
 					<!-- Floating Avatar Left -->
-					<div class="hidden md:block absolute top-[28%] -left-8 lg:-left-11 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+					<div class="hidden md:block z-30 absolute top-[28%] -left-8 lg:-left-11 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
 						<?php if ( ! empty( $atts['avatar_left'] ) && filter_var( $atts['avatar_left'], FILTER_VALIDATE_URL ) ) : ?>
-							<img src="<?php echo esc_url( $atts['avatar_left'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+							<img src="<?php echo esc_url( $atts['avatar_left'] ); ?>" alt="" class="cmg-mt-avatar-img w-full h-full object-cover rounded-full" />
 						<?php else : ?>
 							<?php echo cmg_mt_avatar_svg( '#fde68a', '#f59e0b', '#e6b89c', '#5c3a21', '#1e3a8a', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php endif; ?>
@@ -389,9 +396,9 @@ function cmg_marketing_truth_shortcode( $atts ) {
 					</div>
 
 					<!-- Floating Avatar Top-Right -->
-					<div class="hidden md:block absolute top-2 -right-8 lg:-right-10 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+					<div class="hidden md:block z-30 absolute top-2 -right-8 lg:-right-10 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
 						<?php if ( ! empty( $atts['avatar_top_right'] ) && filter_var( $atts['avatar_top_right'], FILTER_VALIDATE_URL ) ) : ?>
-							<img src="<?php echo esc_url( $atts['avatar_top_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+							<img src="<?php echo esc_url( $atts['avatar_top_right'] ); ?>" alt="" class="cmg-mt-avatar-img w-full h-full object-cover rounded-full" />
 						<?php else : ?>
 							<?php echo cmg_mt_avatar_svg( '#c7d2fe', '#6366f1', '#8d5524', '#1f1b24', '#0f172a', false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php endif; ?>
@@ -401,9 +408,9 @@ function cmg_marketing_truth_shortcode( $atts ) {
 					</div>
 
 					<!-- Floating Avatar Bottom-Right -->
-					<div class="hidden md:block absolute -bottom-6 right-16 lg:right-28 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
+					<div class="hidden md:block z-30 absolute -bottom-6 right-16 lg:right-28 w-12 h-12 rounded-full shadow-lg ring-2 ring-white/25 bg-[#0f1f5c]" aria-hidden="true">
 						<?php if ( ! empty( $atts['avatar_bot_right'] ) && filter_var( $atts['avatar_bot_right'], FILTER_VALIDATE_URL ) ) : ?>
-							<img src="<?php echo esc_url( $atts['avatar_bot_right'] ); ?>" alt="" class="w-full h-full object-cover rounded-full" />
+							<img src="<?php echo esc_url( $atts['avatar_bot_right'] ); ?>" alt="" class="cmg-mt-avatar-img w-full h-full object-cover rounded-full" />
 						<?php else : ?>
 							<?php echo cmg_mt_avatar_svg( '#d1fae5', '#34d399', '#f1c27d', '#3e2723', '#1e293b', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php endif; ?>
