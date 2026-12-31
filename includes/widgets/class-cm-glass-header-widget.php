@@ -579,9 +579,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			#<?php echo esc_attr( $uid ); ?>.is-scrolled {
-				background: rgba(255, 255, 255, 0.84) !important;
-				backdrop-filter: blur(12px) saturate(140%);
-				-webkit-backdrop-filter: blur(12px) saturate(140%);
+				background: rgba(255, 255, 255, 0.90) !important;
 				box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
 			}
 			.is-scrolled #<?php echo esc_attr( $uid ); ?> .cm-gh-right-link,
@@ -629,8 +627,15 @@ class CM_Glass_Header_Widget extends Widget_Base {
 			#<?php echo esc_attr( $uid ); ?> .cm-gh-mega.is-open {
 				opacity: 1;
 				visibility: visible;
-				transform: translateY(0);
+				transform: none;
 				pointer-events: auto;
+			}
+			#<?php echo esc_attr( $uid ); ?> .cm-gh-mega .dg-glass-light {
+				background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+				backdrop-filter: blur(28px) saturate(180%) !important;
+				-webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+				border: 1px solid rgba(255, 255, 255, 0.88) !important;
+				box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
 			}
 		</style>
 
