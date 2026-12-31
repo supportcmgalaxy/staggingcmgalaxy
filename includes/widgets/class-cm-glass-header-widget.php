@@ -613,6 +613,12 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					top: 0;
 					background: #ffffff !important;
 				}
+				.ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>) .e-con:has(#<?php echo esc_attr( $uid ); ?>),
+				.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>) .e-con:has(#<?php echo esc_attr( $uid ); ?>),
+				[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) .e-con:has(#<?php echo esc_attr( $uid ); ?>) {
+					padding-left: 16px !important;
+					padding-right: 16px !important;
+				}
 				#<?php echo esc_attr( $uid ); ?> [data-cmgh-logo] img {
 					height: 32px !important;
 				}
