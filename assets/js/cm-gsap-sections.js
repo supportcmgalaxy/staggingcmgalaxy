@@ -35,6 +35,7 @@ if (!window.__cmGsapSectionsLoaded) {
                 el.id === "cmgalaxy-search-backdrop" ||
                 el.classList.contains("skip-link") ||
                 el.classList.contains("cm-navbar") ||
+                el.classList.contains("ekit-template-content-header") ||
                 el.classList.contains("elementor-location-header") ||
                 el.classList.contains("elementor-popup-modal") ||
                 tag === "HEADER"

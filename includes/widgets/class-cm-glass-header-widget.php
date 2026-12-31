@@ -545,6 +545,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				font-family: 'Onest', sans-serif;
 				transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 			}
+			body:not(.elementor-editor-active) .ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>),
 			body:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
 			body:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
 				position: fixed !important;
@@ -555,22 +556,26 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				z-index: 9999;
 				transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 			}
+			body.admin-bar:not(.elementor-editor-active) .ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>),
 			body.admin-bar:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
 			body.admin-bar:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
 				top: 32px;
 			}
 			@media (max-width: 782px) {
+				body.admin-bar:not(.elementor-editor-active) .ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>),
 				body.admin-bar:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
 				body.admin-bar:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
 					top: 46px;
 				}
 			}
+			.ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>).is-hidden,
 			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-hidden,
 			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-hidden,
 			#<?php echo esc_attr( $uid ); ?>.is-hidden {
 				transform: translateY(-120%);
 				pointer-events: none;
 			}
+			.ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			#<?php echo esc_attr( $uid ); ?>.is-scrolled {
@@ -910,7 +915,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					});
 				});
 
-				var stickyHost = root.closest('.elementor-location-header, [data-elementor-type="header"]') || root;
+				var stickyHost = root.closest('.ekit-template-content-header, .elementor-location-header, [data-elementor-type="header"]') || root;
 				var lastY = window.scrollY || window.pageYOffset || 0;
 				function onScroll() {
 					var y = window.scrollY || window.pageYOffset || 0;
