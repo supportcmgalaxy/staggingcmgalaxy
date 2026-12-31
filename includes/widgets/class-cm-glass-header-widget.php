@@ -606,6 +606,40 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				background: rgba(15, 23, 42, 0.04);
 			}
 			@media (max-width: 1023px) {
+				body:not(.elementor-editor-active) .ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>),
+				body:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
+				body:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
+					position: sticky !important;
+					top: 0;
+					background: #ffffff !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-logo] img {
+					height: 32px !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> .cm-gh-cta-btn {
+					color: #ffffff !important;
+					background: #11110D !important;
+					border-color: #11110D !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-toggle],
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-back],
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-sub-open] {
+					padding: 0 !important;
+					background: transparent !important;
+					border: 0 !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-toggle] svg,
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-back] svg {
+					width: 24px !important;
+					height: 24px !important;
+					min-width: 24px !important;
+					min-height: 24px !important;
+					display: block;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-icon-open].hidden,
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-icon-close].hidden {
+					display: none !important;
+				}
 				#<?php echo esc_attr( $uid ); ?>.is-mobile-open [data-cmgh-cta-bar],
 				.is-mobile-open #<?php echo esc_attr( $uid ); ?> [data-cmgh-cta-bar] {
 					display: none !important;
@@ -615,8 +649,9 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					left: 0;
 					right: 0;
 					top: var(--cmgh-bar-h, 64px);
-					height: calc(100dvh - var(--cmgh-bar-h, 64px) - 12px);
-					max-height: calc(100vh - var(--cmgh-bar-h, 64px) - 12px);
+					bottom: 0;
+					height: calc(100dvh - var(--cmgh-bar-h, 64px));
+					max-height: calc(100vh - var(--cmgh-bar-h, 64px));
 					background: #ffffff;
 					z-index: 9998;
 					box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
