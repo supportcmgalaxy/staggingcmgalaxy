@@ -421,7 +421,9 @@ class CM_Sticky_Deck_Widget extends Widget_Base {
                                                 }
                                                 ?>
                                                 <li>
-                                                    <span class="cm-sd-check-icon" style="color: <?php echo esc_attr( $check_col ); ?>; background-color: <?php echo esc_attr( $badge_bg ); ?>;">&#10003;</span>
+                                                    <span class="cm-sd-check-icon" style="color: <?php echo esc_attr( $check_col ); ?>; background-color: <?php echo esc_attr( $badge_bg ); ?>;">
+                                                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
+                                                    </span>
                                                     <span><?php echo esc_html( $clean_feat ); ?></span>
                                                 </li>
                                             <?php endforeach; ?>

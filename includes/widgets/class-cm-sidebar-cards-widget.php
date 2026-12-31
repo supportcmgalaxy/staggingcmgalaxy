@@ -186,7 +186,12 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 							<?php if ( ! empty( $item['badge_text'] ) ) : ?>
 								<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
 									  style="background-color: <?php echo esc_attr( $badge_bg ); ?>; color: <?php echo esc_attr( $badge_col ); ?>;">
-									<?php echo esc_html( $item['badge_text'] ); ?>
+									<?php if ( ! empty( $item['nav_icon']['value'] ) ) : ?>
+										<span class="inline-flex items-center justify-center shrink-0" style="width: 14px; height: 14px;">
+											<?php Icons_Manager::render_icon( $item['nav_icon'], [ 'aria-hidden' => 'true', 'class' => 'w-3.5 h-3.5 fill-current' ] ); ?>
+										</span>
+									<?php endif; ?>
+									<span><?php echo esc_html( $item['badge_text'] ); ?></span>
 								</span>
 							<?php endif; ?>
 
@@ -211,8 +216,10 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 										}
 										?>
 										<li class="flex items-start gap-2.5 text-sm text-slate-700">
-											<span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold"
-												  style="background-color: <?php echo esc_attr( $badge_bg ); ?>; color: <?php echo esc_attr( $badge_col ); ?>;">&#10003;</span>
+											<span class="w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 mt-0.5"
+												  style="background-color: <?php echo esc_attr( $badge_bg ); ?>; color: <?php echo esc_attr( $badge_col ); ?>;">
+												<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 6.5 5 9 9.5 3.5"/></svg>
+											</span>
 											<span><?php echo esc_html( $clean_feat ); ?></span>
 										</li>
 									<?php endforeach; ?>
