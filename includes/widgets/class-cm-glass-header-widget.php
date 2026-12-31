@@ -545,34 +545,45 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				font-family: 'Onest', sans-serif;
 				transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 			}
-			body:not(.elementor-editor-active) #<?php echo esc_attr( $uid ); ?> {
-				position: fixed;
+			body:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
+			body:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
+				position: fixed !important;
 				top: 0;
 				left: 0;
 				right: 0;
+				width: 100%;
 				z-index: 9999;
+				transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 			}
-			body.admin-bar:not(.elementor-editor-active) #<?php echo esc_attr( $uid ); ?> {
+			body.admin-bar:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
+			body.admin-bar:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
 				top: 32px;
 			}
 			@media (max-width: 782px) {
-				body.admin-bar:not(.elementor-editor-active) #<?php echo esc_attr( $uid ); ?> {
+				body.admin-bar:not(.elementor-editor-active) .elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>),
+				body.admin-bar:not(.elementor-editor-active) [data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>) {
 					top: 46px;
 				}
 			}
+			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-hidden,
+			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-hidden,
 			#<?php echo esc_attr( $uid ); ?>.is-hidden {
 				transform: translateY(-120%);
 				pointer-events: none;
 			}
+			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
+			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			#<?php echo esc_attr( $uid ); ?>.is-scrolled {
-				background: rgba(255, 255, 255, 0.84);
+				background: rgba(255, 255, 255, 0.84) !important;
 				backdrop-filter: blur(12px) saturate(140%);
 				-webkit-backdrop-filter: blur(12px) saturate(140%);
 				box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
 			}
+			.is-scrolled #<?php echo esc_attr( $uid ); ?> .cm-gh-right-link,
 			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-right-link {
 				color: #0f172a;
 			}
+			.is-scrolled #<?php echo esc_attr( $uid ); ?> .cm-gh-cta-btn,
 			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-cta-btn {
 				color: #0f172a;
 				border-color: rgba(15, 23, 42, 0.3);
@@ -899,6 +910,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					});
 				});
 
+				var stickyHost = root.closest('.elementor-location-header, [data-elementor-type="header"]') || root;
 				var lastY = window.scrollY || window.pageYOffset || 0;
 				function onScroll() {
 					var y = window.scrollY || window.pageYOffset || 0;
@@ -906,15 +918,15 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					var mobOpen = mobPanel && !mobPanel.classList.contains('hidden');
 
 					if (y <= 40) {
-						root.classList.remove('is-scrolled', 'is-hidden');
+						stickyHost.classList.remove('is-scrolled', 'is-hidden');
 					} else {
-						root.classList.add('is-scrolled');
+						stickyHost.classList.add('is-scrolled');
 						if (megaOpen || mobOpen) {
-							root.classList.remove('is-hidden');
+							stickyHost.classList.remove('is-hidden');
 						} else if (y > lastY + 4 && y > 80) {
-							root.classList.add('is-hidden');
+							stickyHost.classList.add('is-hidden');
 						} else if (y < lastY - 4) {
-							root.classList.remove('is-hidden');
+							stickyHost.classList.remove('is-hidden');
 						}
 					}
 					lastY = y <= 0 ? 0 : y;
