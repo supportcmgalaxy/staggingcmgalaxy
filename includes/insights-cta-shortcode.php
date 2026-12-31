@@ -318,8 +318,8 @@ function cmg_insights_cta_shortcode( $atts ) {
 		.cmg-ic-cta-img-wrap {
 			position: relative;
 			z-index: 2;
-			max-width: 920px;
-			margin: 0 auto;
+			max-width: none;
+			margin: 0 8%;
 		}
 		.cmg-ic-cta-img-wrap img {
 			width: 100%;

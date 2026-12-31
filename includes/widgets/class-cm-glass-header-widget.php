@@ -131,7 +131,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Logo Height (px)', 'hello-elementor' ),
 				'type'    => Controls_Manager::NUMBER,
-				'default' => 28,
+				'default' => 40,
 				'min'     => 16,
 				'max'     => 64,
 			]
@@ -532,7 +532,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 		$s       = $this->get_settings_for_display();
 		$uid     = 'cmgh-' . $this->get_id();
 		$logo    = ! empty( $s['logo_image']['url'] ) ? $s['logo_image']['url'] : '';
-		$logo_h  = ! empty( $s['logo_height'] ) ? absint( $s['logo_height'] ) : 28;
+		$logo_h  = ! empty( $s['logo_height'] ) ? absint( $s['logo_height'] ) : 40;
 		$logo_to = ! empty( $s['logo_url']['url'] ) ? $s['logo_url']['url'] : home_url( '/' );
 		$nav_col = ! empty( $s['nav_text_color'] ) ? $s['nav_text_color'] : '#334155';
 		$rhs_col = ! empty( $s['right_text_color'] ) ? $s['right_text_color'] : '#ffffff';
@@ -543,6 +543,40 @@ class CM_Glass_Header_Widget extends Widget_Base {
 		<style>
 			#<?php echo esc_attr( $uid ); ?> {
 				font-family: 'Onest', sans-serif;
+				transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+			}
+			body:not(.elementor-editor-active) #<?php echo esc_attr( $uid ); ?> {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 9999;
+			}
+			body.admin-bar:not(.elementor-editor-active) #<?php echo esc_attr( $uid ); ?> {
+				top: 32px;
+			}
+			@media (max-width: 782px) {
+				body.admin-bar:not(.elementor-editor-active) #<?php echo esc_attr( $uid ); ?> {
+					top: 46px;
+				}
+			}
+			#<?php echo esc_attr( $uid ); ?>.is-hidden {
+				transform: translateY(-120%);
+				pointer-events: none;
+			}
+			#<?php echo esc_attr( $uid ); ?>.is-scrolled {
+				background: rgba(255, 255, 255, 0.84);
+				backdrop-filter: blur(12px) saturate(140%);
+				-webkit-backdrop-filter: blur(12px) saturate(140%);
+				box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+			}
+			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-right-link {
+				color: #0f172a;
+			}
+			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-cta-btn {
+				color: #0f172a;
+				border-color: rgba(15, 23, 42, 0.3);
+				background: rgba(15, 23, 42, 0.04);
 			}
 			#<?php echo esc_attr( $uid ); ?> .cm-gh-col-heading {
 				font-size: 14px !important;
@@ -864,6 +898,29 @@ class CM_Glass_Header_Widget extends Widget_Base {
 						if (body) body.classList.toggle('hidden');
 					});
 				});
+
+				var lastY = window.scrollY || window.pageYOffset || 0;
+				function onScroll() {
+					var y = window.scrollY || window.pageYOffset || 0;
+					var megaOpen = mega && mega.classList.contains('is-open');
+					var mobOpen = mobPanel && !mobPanel.classList.contains('hidden');
+
+					if (y <= 40) {
+						root.classList.remove('is-scrolled', 'is-hidden');
+					} else {
+						root.classList.add('is-scrolled');
+						if (megaOpen || mobOpen) {
+							root.classList.remove('is-hidden');
+						} else if (y > lastY + 4 && y > 80) {
+							root.classList.add('is-hidden');
+						} else if (y < lastY - 4) {
+							root.classList.remove('is-hidden');
+						}
+					}
+					lastY = y <= 0 ? 0 : y;
+				}
+				window.addEventListener('scroll', onScroll, { passive: true });
+				onScroll();
 			})();
 		</script>
 		<?php
