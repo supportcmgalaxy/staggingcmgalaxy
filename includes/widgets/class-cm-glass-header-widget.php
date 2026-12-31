@@ -631,16 +631,16 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				pointer-events: auto;
 			}
 			#<?php echo esc_attr( $uid ); ?> .cm-gh-mega .dg-glass-light {
-				background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
-				backdrop-filter: blur(28px) saturate(180%) !important;
-				-webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-				border: 1px solid rgba(255, 255, 255, 0.88) !important;
-				box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+				background: linear-gradient(155deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.44) 100%) !important;
+				backdrop-filter: blur(32px) saturate(185%) !important;
+				-webkit-backdrop-filter: blur(32px) saturate(185%) !important;
+				border: 1px solid rgba(255, 255, 255, 0.78) !important;
+				box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
 			}
 		</style>
 
 		<header id="<?php echo esc_attr( $uid ); ?>" class="cm-gh-root relative w-full bg-transparent z-50">
-			<div class="w-full flex items-center justify-between gap-4 py-3.5">
+			<div class="w-full flex items-center justify-between gap-4 py-0">
 				<!-- Left: Brand + Desktop Nav -->
 				<div class="flex items-center gap-7 lg:gap-9 min-w-0">
 					<?php if ( ! empty( $logo ) ) : ?>
