@@ -699,6 +699,19 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-main].is-back-enter:not(.hidden) {
 					animation: cmghSlideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 				}
+				#<?php echo esc_attr( $uid ); ?> .cm-gh-mob-icon-wrap {
+					width: 32px !important;
+					height: 32px !important;
+					min-width: 32px !important;
+					min-height: 32px !important;
+					padding: 8px !important;
+					box-sizing: border-box !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> .cm-gh-mob-icon-wrap svg {
+					width: 16px !important;
+					height: 16px !important;
+					display: block !important;
+				}
 			}
 			#<?php echo esc_attr( $uid ); ?> .cm-gh-col-heading {
 				font-size: 14px !important;
@@ -819,7 +832,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					<?php if ( ! empty( $s['cta_text'] ) ) : ?>
 						<a href="<?php echo esc_url( ! empty( $s['cta_url']['url'] ) ? $s['cta_url']['url'] : '#' ); ?>"
 						   data-cmgh-cta-bar
-						   class="cm-gh-cta-btn inline-flex items-center justify-center rounded-2xl lg:rounded-full border border-solid px-3.5 py-2 lg:px-5 lg:py-2 text-[13px] lg:text-[14px] font-semibold lg:font-medium whitespace-nowrap no-underline bg-white/5 backdrop-blur-sm hover:bg-white/15 transition-colors">
+						   class="cm-gh-cta-btn inline-flex items-center justify-center rounded-full border border-solid px-3.5 py-2 lg:px-5 lg:py-2 text-[13px] lg:text-[14px] font-semibold lg:font-medium whitespace-nowrap no-underline bg-white/5 backdrop-blur-sm hover:bg-white/15 transition-colors">
 							<?php echo esc_html( $s['cta_text'] ); ?>
 						</a>
 					<?php endif; ?>
@@ -992,7 +1005,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 									<a href="<?php echo esc_url( $i_url ); ?>"
 									   class="flex items-start gap-4 p-3 rounded-2xl hover:bg-slate-50 no-underline transition-colors">
 										<?php if ( ! empty( $i_icon ) ) : ?>
-											<span class="w-11 h-11 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
+											<span class="cm-gh-mob-icon-wrap w-8 h-8 p-2 rounded-lg bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
 												<?php echo $i_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											</span>
 										<?php endif; ?>
@@ -1024,13 +1037,13 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				<div class="shrink-0 bg-white px-4 pt-3 pb-4 border-0 border-t border-solid border-slate-100 flex flex-col gap-2.5">
 					<?php if ( ! empty( $s['cta_text'] ) ) : ?>
 						<a href="<?php echo esc_url( ! empty( $s['cta_url']['url'] ) ? $s['cta_url']['url'] : '#' ); ?>"
-						   class="w-full h-[44px] rounded-2xl bg-[#11110D] text-white text-[15px] font-semibold flex items-center justify-center no-underline">
+						   class="w-full h-[44px] rounded-full bg-[#11110D] text-white text-[15px] font-semibold flex items-center justify-center no-underline">
 							<?php echo esc_html( $s['cta_text'] ); ?>
 						</a>
 					<?php endif; ?>
 					<?php if ( ! empty( $s['signin_text'] ) ) : ?>
 						<a href="<?php echo esc_url( ! empty( $s['signin_url']['url'] ) ? $s['signin_url']['url'] : '#' ); ?>"
-						   class="w-full h-[44px] rounded-2xl border border-solid border-slate-300 bg-transparent text-[#11110D] text-[15px] font-semibold flex items-center justify-center no-underline">
+						   class="w-full h-[44px] rounded-full border border-solid border-slate-300 bg-transparent text-[#11110D] text-[15px] font-semibold flex items-center justify-center no-underline">
 							<?php echo esc_html( $s['signin_text'] ); ?>
 						</a>
 					<?php endif; ?>
