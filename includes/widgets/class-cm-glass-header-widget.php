@@ -636,10 +636,10 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				}
 				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-toggle] svg,
 				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-back] svg {
-					width: 24px !important;
-					height: 24px !important;
-					min-width: 24px !important;
-					min-height: 24px !important;
+					width: 32px !important;
+					height: 32px !important;
+					min-width: 32px !important;
+					min-height: 32px !important;
 					display: block;
 				}
 				#<?php echo esc_attr( $uid ); ?> [data-cmgh-icon-open].hidden,
@@ -666,6 +666,38 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				@keyframes cmghMobileSlideIn {
 					from { opacity: 0; transform: translateY(-8px); }
 					to { opacity: 1; transform: translateY(0); }
+				}
+				@keyframes cmghSlideFromRight {
+					from { opacity: 0; transform: translateX(40px); }
+					to { opacity: 1; transform: translateX(0); }
+				}
+				@keyframes cmghSlideFromLeft {
+					from { opacity: 0; transform: translateX(-32px); }
+					to { opacity: 1; transform: translateX(0); }
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-main] {
+					display: flex;
+					flex-direction: column;
+					gap: 4px !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-main].hidden {
+					display: none !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-main] > a,
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-main] > button {
+					height: 48px !important;
+					min-height: 48px !important;
+					padding: 0 !important;
+					margin: 0 !important;
+					display: flex !important;
+					align-items: center !important;
+					line-height: 1.4 !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-sub]:not(.hidden) {
+					animation: cmghSlideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-main].is-back-enter:not(.hidden) {
+					animation: cmghSlideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 				}
 			}
 			#<?php echo esc_attr( $uid ); ?> .cm-gh-col-heading {
@@ -1065,9 +1097,10 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				var iconOpen = root.querySelector('[data-cmgh-icon-open]');
 				var iconClose = root.querySelector('[data-cmgh-icon-close]');
 
-				function setMobileSub(open, title) {
+				function setMobileSub(open, title, fromBack) {
 					if (!mobMain || !mobSub) return;
 					mobMain.classList.toggle('hidden', open);
+					mobMain.classList.toggle('is-back-enter', !open && !!fromBack);
 					mobSub.classList.toggle('hidden', !open);
 					if (mobBack) {
 						mobBack.classList.toggle('hidden', !open);
@@ -1109,7 +1142,7 @@ class CM_Glass_Header_Widget extends Widget_Base {
 
 				if (mobBack) {
 					mobBack.addEventListener('click', function () {
-						setMobileSub(false, '');
+						setMobileSub(false, '', true);
 					});
 				}
 
