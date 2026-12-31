@@ -7873,6 +7873,7 @@ require_once get_template_directory() . '/includes/insights-cta-shortcode.php';
 require_once get_template_directory() . '/includes/marketing-truth-shortcode.php';
 require_once get_template_directory() . '/includes/interactive-dashboard-shortcode.php';
 require_once get_template_directory() . '/includes/orbit-integrations-shortcode.php';
+require_once get_template_directory() . '/includes/glass-header.php';
 
 add_action( 'wp_enqueue_scripts', function () {
     $tw_path = get_template_directory() . '/assets/css/tailwind.css';
