@@ -578,19 +578,54 @@ class CM_Glass_Header_Widget extends Widget_Base {
 			.ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
 			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-scrolled,
-			#<?php echo esc_attr( $uid ); ?>.is-scrolled {
-				background: rgba(255, 255, 255, 0.90) !important;
+			#<?php echo esc_attr( $uid ); ?>.is-scrolled,
+			.ekit-template-content-header:has(#<?php echo esc_attr( $uid ); ?>).is-mobile-open,
+			.elementor-location-header:has(#<?php echo esc_attr( $uid ); ?>).is-mobile-open,
+			[data-elementor-type="header"]:has(#<?php echo esc_attr( $uid ); ?>).is-mobile-open,
+			#<?php echo esc_attr( $uid ); ?>.is-mobile-open {
+				background: #ffffff !important;
+				backdrop-filter: none !important;
+				-webkit-backdrop-filter: none !important;
 				box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
 			}
+			.is-mobile-open #<?php echo esc_attr( $uid ); ?> {
+				border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+			}
 			.is-scrolled #<?php echo esc_attr( $uid ); ?> .cm-gh-right-link,
-			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-right-link {
+			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-right-link,
+			.is-mobile-open #<?php echo esc_attr( $uid ); ?> .cm-gh-right-link,
+			#<?php echo esc_attr( $uid ); ?>.is-mobile-open .cm-gh-right-link {
 				color: #0f172a;
 			}
 			.is-scrolled #<?php echo esc_attr( $uid ); ?> .cm-gh-cta-btn,
-			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-cta-btn {
+			#<?php echo esc_attr( $uid ); ?>.is-scrolled .cm-gh-cta-btn,
+			.is-mobile-open #<?php echo esc_attr( $uid ); ?> .cm-gh-cta-btn,
+			#<?php echo esc_attr( $uid ); ?>.is-mobile-open .cm-gh-cta-btn {
 				color: #0f172a;
 				border-color: rgba(15, 23, 42, 0.3);
 				background: rgba(15, 23, 42, 0.04);
+			}
+			@media (max-width: 1023px) {
+				#<?php echo esc_attr( $uid ); ?>.is-mobile-open [data-cmgh-cta-bar],
+				.is-mobile-open #<?php echo esc_attr( $uid ); ?> [data-cmgh-cta-bar] {
+					display: none !important;
+				}
+				#<?php echo esc_attr( $uid ); ?> [data-cmgh-mobile-panel] {
+					position: fixed;
+					left: 0;
+					right: 0;
+					top: var(--cmgh-bar-h, 64px);
+					height: calc(100dvh - var(--cmgh-bar-h, 64px) - 12px);
+					max-height: calc(100vh - var(--cmgh-bar-h, 64px) - 12px);
+					background: #ffffff;
+					z-index: 9998;
+					box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+					animation: cmghMobileSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+				}
+				@keyframes cmghMobileSlideIn {
+					from { opacity: 0; transform: translateY(-8px); }
+					to { opacity: 1; transform: translateY(0); }
+				}
 			}
 			#<?php echo esc_attr( $uid ); ?> .cm-gh-col-heading {
 				font-size: 14px !important;
@@ -640,11 +675,20 @@ class CM_Glass_Header_Widget extends Widget_Base {
 		</style>
 
 		<header id="<?php echo esc_attr( $uid ); ?>" class="cm-gh-root relative w-full bg-transparent z-50">
-			<div class="w-full flex items-center justify-between gap-4 py-0">
-				<!-- Left: Brand + Desktop Nav -->
+			<div data-cmgh-topbar class="w-full flex items-center justify-between gap-3 py-3">
+				<!-- Left: Brand + Mobile Submenu Back + Desktop Nav -->
 				<div class="flex items-center gap-7 lg:gap-9 min-w-0">
+					<button type="button"
+							data-cmgh-mobile-back
+							aria-label="Back to menu"
+							class="hidden lg:hidden items-center justify-center w-9 h-9 -ml-1.5 bg-transparent border-0 text-[#11110D] cursor-pointer">
+						<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<polyline points="15 18 9 12 15 6"/>
+						</svg>
+					</button>
+
 					<?php if ( ! empty( $logo ) ) : ?>
-						<a href="<?php echo esc_url( $logo_to ); ?>" class="inline-flex items-center shrink-0 no-underline">
+						<a href="<?php echo esc_url( $logo_to ); ?>" data-cmgh-logo class="inline-flex items-center shrink-0 no-underline">
 							<img src="<?php echo esc_url( $logo ); ?>"
 								 alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
 								 style="height: <?php echo esc_attr( $logo_h ); ?>px; width: auto; display: block;" />
@@ -684,11 +728,14 @@ class CM_Glass_Header_Widget extends Widget_Base {
 					</nav>
 				</div>
 
+				<!-- Center (Mobile Submenu Title) -->
+				<span data-cmgh-mobile-subtitle class="hidden lg:hidden text-[17px] font-semibold text-[#11110D] truncate"></span>
+
 				<!-- Right: Sign In + Sign Up CTA + Mobile Hamburger -->
-				<div class="flex items-center gap-4 shrink-0">
+				<div class="flex items-center gap-3 lg:gap-4 shrink-0">
 					<?php if ( ! empty( $s['signin_text'] ) ) : ?>
 						<a href="<?php echo esc_url( ! empty( $s['signin_url']['url'] ) ? $s['signin_url']['url'] : '#' ); ?>"
-						   class="cm-gh-right-link hidden sm:inline-flex items-center gap-1.5 text-[14px] font-medium no-underline hover:opacity-85 transition-opacity">
+						   class="cm-gh-right-link hidden lg:inline-flex items-center gap-1.5 text-[14px] font-medium no-underline hover:opacity-85 transition-opacity">
 							<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 								<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
 							</svg>
@@ -698,7 +745,8 @@ class CM_Glass_Header_Widget extends Widget_Base {
 
 					<?php if ( ! empty( $s['cta_text'] ) ) : ?>
 						<a href="<?php echo esc_url( ! empty( $s['cta_url']['url'] ) ? $s['cta_url']['url'] : '#' ); ?>"
-						   class="cm-gh-cta-btn hidden sm:inline-flex items-center justify-center rounded-full border border-solid px-5 py-2 text-[14px] font-medium no-underline bg-white/5 backdrop-blur-sm hover:bg-white/15 transition-colors">
+						   data-cmgh-cta-bar
+						   class="cm-gh-cta-btn inline-flex items-center justify-center rounded-2xl lg:rounded-full border border-solid px-3.5 py-2 lg:px-5 lg:py-2 text-[13px] lg:text-[14px] font-semibold lg:font-medium whitespace-nowrap no-underline bg-white/5 backdrop-blur-sm hover:bg-white/15 transition-colors">
 							<?php echo esc_html( $s['cta_text'] ); ?>
 						</a>
 					<?php endif; ?>
@@ -707,16 +755,19 @@ class CM_Glass_Header_Widget extends Widget_Base {
 							data-cmgh-mobile-toggle
 							aria-expanded="false"
 							aria-label="Toggle Menu"
-							class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-300/60 bg-white/80 text-slate-900 backdrop-blur-sm cursor-pointer">
-						<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-							<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+							class="lg:hidden inline-flex items-center justify-center w-10 h-10 -mr-1.5 bg-transparent border-0 text-[#11110D] cursor-pointer">
+						<svg data-cmgh-icon-open class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+						</svg>
+						<svg data-cmgh-icon-close class="hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
 						</svg>
 					</button>
 				</div>
 			</div>
 
 			<!-- Desktop Full-Width Mega Dropdown (Deepgram Glassmorphism .dg-glass-light) -->
-			<div data-cmgh-mega class="cm-gh-mega hidden lg:block absolute left-0 right-0 top-full pt-2 z-50">
+			<div data-cmgh-mega class="cm-gh-mega hidden lg:block absolute left-0 right-0 top-full pt-0 z-50">
 				<div class="dg-glass-light w-full rounded-2xl shadow-2xl">
 					<div class="grid grid-cols-12">
 						<!-- Left 9 Cols: 3 Columns + Bottom Bar -->
@@ -800,54 +851,116 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				</div>
 			</div>
 
-			<!-- Mobile / Tablet Responsive Drawer -->
-			<div data-cmgh-mobile-panel class="hidden lg:hidden mt-2 w-full">
-				<div class="dg-glass-light w-full rounded-2xl p-5 shadow-xl max-h-[80vh] overflow-y-auto">
-					<div class="flex flex-col gap-2">
+			<!-- Mobile / Tablet Zendesk-Style Drill-Down Drawer -->
+			<div data-cmgh-mobile-panel class="hidden lg:hidden flex flex-col justify-between bg-white">
+				<div class="flex-1 overflow-y-auto px-4 pt-3 pb-6">
+					<!-- Level 1: Main Navigation List -->
+					<div data-cmgh-mobile-main class="flex flex-col">
 						<?php foreach ( $navs as $nav ) :
 							$label  = isset( $nav['label'] ) ? $nav['label'] : '';
 							$url    = ! empty( $nav['url']['url'] ) ? $nav['url']['url'] : '#';
 							$has_dd = ( isset( $nav['has_dropdown'] ) && 'yes' === $nav['has_dropdown'] );
+							$prefix = ! empty( $nav['prefix_icon'] ) ? $nav['prefix_icon'] : '';
 							?>
 							<?php if ( $has_dd ) : ?>
-								<div class="border-0 border-b border-solid border-slate-900/10 pb-2">
-									<button type="button"
-											data-cmgh-mobile-acc
-											class="w-full flex items-center justify-between py-2.5 bg-transparent border-0 text-left text-[16px] font-medium text-slate-900 cursor-pointer">
-										<span><?php echo esc_html( $label ); ?></span>
-										<span class="text-slate-500 text-lg leading-none">+</span>
-									</button>
-									<div data-cmgh-mobile-acc-body class="hidden pt-2 pb-3 flex flex-col gap-5">
-										<?php
-										$this->render_dropdown_column( $s['col1_heading'], $s['col1_items'] );
-										$this->render_dropdown_column( $s['col2_heading'], $s['col2_items'] );
-										$this->render_dropdown_column( $s['col3_heading'], $s['col3_items'] );
-										?>
-									</div>
-								</div>
+								<button type="button"
+										data-cmgh-mobile-sub-open
+										data-sub-title="<?php echo esc_attr( $label ); ?>"
+										class="w-full flex items-center gap-2 py-3 bg-transparent border-0 text-left text-[16px] font-semibold text-[#11110D] cursor-pointer">
+									<?php if ( ! empty( $prefix ) ) : ?>
+										<span class="inline-flex items-center shrink-0"><?php echo $prefix; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+									<?php endif; ?>
+									<span><?php echo esc_html( $label ); ?></span>
+									<svg class="w-4 h-4 text-[#11110D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<polyline points="9 18 15 12 9 6"/>
+									</svg>
+								</button>
 							<?php else : ?>
 								<a href="<?php echo esc_url( $url ); ?>"
-								   class="py-2.5 text-[16px] font-medium text-slate-900 no-underline border-0 border-b border-solid border-slate-900/10">
-									<?php echo esc_html( $label ); ?>
+								   class="inline-flex items-center gap-2 py-3 text-[16px] font-semibold text-[#11110D] no-underline">
+									<?php if ( ! empty( $prefix ) ) : ?>
+										<span class="inline-flex items-center shrink-0"><?php echo $prefix; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+									<?php endif; ?>
+									<span><?php echo esc_html( $label ); ?></span>
 								</a>
 							<?php endif; ?>
 						<?php endforeach; ?>
-					</div>
 
-					<div class="mt-4 flex flex-col sm:flex-row gap-2.5">
 						<?php if ( ! empty( $s['signin_text'] ) ) : ?>
 							<a href="<?php echo esc_url( ! empty( $s['signin_url']['url'] ) ? $s['signin_url']['url'] : '#' ); ?>"
-							   class="flex-1 text-center rounded-full border border-solid border-slate-300 px-4 py-2.5 text-[14px] font-medium text-slate-900 no-underline">
-								<?php echo esc_html( $s['signin_text'] ); ?>
-							</a>
-						<?php endif; ?>
-						<?php if ( ! empty( $s['cta_text'] ) ) : ?>
-							<a href="<?php echo esc_url( ! empty( $s['cta_url']['url'] ) ? $s['cta_url']['url'] : '#' ); ?>"
-							   class="flex-1 text-center rounded-full bg-slate-900 px-4 py-2.5 text-[14px] font-medium text-white no-underline">
-								<?php echo esc_html( $s['cta_text'] ); ?>
+							   class="inline-flex items-center gap-2.5 py-3 text-[16px] font-semibold text-[#11110D] no-underline">
+								<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+									<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+								</svg>
+								<span><?php echo esc_html( $s['signin_text'] ); ?></span>
 							</a>
 						<?php endif; ?>
 					</div>
+
+					<!-- Level 2: Sub-Menu Drill-Down List -->
+					<div data-cmgh-mobile-sub class="hidden flex flex-col gap-4 pt-1">
+						<?php
+						$col_groups = [ $s['col1_items'], $s['col2_items'], $s['col3_items'] ];
+						foreach ( $col_groups as $g_idx => $g_items ) :
+							if ( empty( $g_items ) || ! is_array( $g_items ) ) {
+								continue;
+							}
+							if ( $g_idx > 0 ) : ?>
+								<div class="border-0 border-t border-solid border-slate-200/80 my-1"></div>
+							<?php endif; ?>
+							<div class="flex flex-col gap-1">
+								<?php foreach ( $g_items as $item ) :
+									$i_title = isset( $item['title'] ) ? $item['title'] : '';
+									$i_desc  = isset( $item['description'] ) ? $item['description'] : '';
+									$i_badge = isset( $item['badge'] ) ? trim( $item['badge'] ) : '';
+									$i_url   = ! empty( $item['url']['url'] ) ? $item['url']['url'] : '#';
+									$i_icon  = ! empty( $item['icon_svg'] ) ? $item['icon_svg'] : '';
+									?>
+									<a href="<?php echo esc_url( $i_url ); ?>"
+									   class="flex items-start gap-4 p-3 rounded-2xl hover:bg-slate-50 no-underline transition-colors">
+										<?php if ( ! empty( $i_icon ) ) : ?>
+											<span class="w-11 h-11 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
+												<?php echo $i_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											</span>
+										<?php endif; ?>
+										<div class="min-w-0 flex-1">
+											<div class="flex items-center gap-2">
+												<span class="text-[15px] font-semibold text-[#11110D] leading-snug">
+													<?php echo esc_html( $i_title ); ?>
+												</span>
+												<?php if ( '' !== $i_badge ) : ?>
+													<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-900/5 text-slate-700 border border-slate-900/15 leading-none">
+														<?php echo esc_html( $i_badge ); ?>
+													</span>
+												<?php endif; ?>
+											</div>
+											<?php if ( '' !== $i_desc ) : ?>
+												<p class="m-0 mt-0.5 text-[13px] font-normal text-slate-600 leading-snug">
+													<?php echo esc_html( $i_desc ); ?>
+												</p>
+											<?php endif; ?>
+										</div>
+									</a>
+								<?php endforeach; ?>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+
+				<!-- Pinned Bottom CTA Stack -->
+				<div class="shrink-0 bg-white px-4 pt-3 pb-4 border-0 border-t border-solid border-slate-100 flex flex-col gap-2.5">
+					<?php if ( ! empty( $s['cta_text'] ) ) : ?>
+						<a href="<?php echo esc_url( ! empty( $s['cta_url']['url'] ) ? $s['cta_url']['url'] : '#' ); ?>"
+						   class="w-full h-[44px] rounded-2xl bg-[#11110D] text-white text-[15px] font-semibold flex items-center justify-center no-underline">
+							<?php echo esc_html( $s['cta_text'] ); ?>
+						</a>
+					<?php endif; ?>
+					<?php if ( ! empty( $s['signin_text'] ) ) : ?>
+						<a href="<?php echo esc_url( ! empty( $s['signin_url']['url'] ) ? $s['signin_url']['url'] : '#' ); ?>"
+						   class="w-full h-[44px] rounded-2xl border border-solid border-slate-300 bg-transparent text-[#11110D] text-[15px] font-semibold flex items-center justify-center no-underline">
+							<?php echo esc_html( $s['signin_text'] ); ?>
+						</a>
+					<?php endif; ?>
 				</div>
 			</div>
 		</header>
@@ -900,27 +1013,71 @@ class CM_Glass_Header_Widget extends Widget_Base {
 				document.addEventListener('click', function (e) {
 					if (!root.contains(e.target)) setMegaOpen(false);
 				});
-				document.addEventListener('keydown', function (e) {
-					if (e.key === 'Escape') setMegaOpen(false);
-				});
-
+				var stickyHost = root.closest('.ekit-template-content-header, .elementor-location-header, [data-elementor-type="header"]') || root;
 				var mobToggle = root.querySelector('[data-cmgh-mobile-toggle]');
 				var mobPanel = root.querySelector('[data-cmgh-mobile-panel]');
+				var mobMain = root.querySelector('[data-cmgh-mobile-main]');
+				var mobSub = root.querySelector('[data-cmgh-mobile-sub]');
+				var mobBack = root.querySelector('[data-cmgh-mobile-back]');
+				var mobSubtitle = root.querySelector('[data-cmgh-mobile-subtitle]');
+				var mobLogo = root.querySelector('[data-cmgh-logo]');
+				var iconOpen = root.querySelector('[data-cmgh-icon-open]');
+				var iconClose = root.querySelector('[data-cmgh-icon-close]');
+
+				function setMobileSub(open, title) {
+					if (!mobMain || !mobSub) return;
+					mobMain.classList.toggle('hidden', open);
+					mobSub.classList.toggle('hidden', !open);
+					if (mobBack) {
+						mobBack.classList.toggle('hidden', !open);
+						mobBack.classList.toggle('inline-flex', open);
+					}
+					if (mobLogo) mobLogo.classList.toggle('hidden', open);
+					if (mobSubtitle) {
+						mobSubtitle.textContent = open ? (title || '') : '';
+						mobSubtitle.classList.toggle('hidden', !open);
+					}
+				}
+
+				function setMobileOpen(open) {
+					if (!mobPanel) return;
+					if (open) {
+						var rect = root.getBoundingClientRect();
+						root.style.setProperty('--cmgh-bar-h', Math.round(rect.bottom) + 'px');
+					}
+					mobPanel.classList.toggle('hidden', !open);
+					stickyHost.classList.toggle('is-mobile-open', open);
+					if (mobToggle) mobToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+					if (iconOpen) iconOpen.classList.toggle('hidden', open);
+					if (iconClose) iconClose.classList.toggle('hidden', !open);
+					if (!open) setMobileSub(false, '');
+					onScroll();
+				}
+
 				if (mobToggle && mobPanel) {
 					mobToggle.addEventListener('click', function () {
-						var hidden = mobPanel.classList.toggle('hidden');
-						mobToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+						setMobileOpen(mobPanel.classList.contains('hidden'));
 					});
 				}
 
-				root.querySelectorAll('[data-cmgh-mobile-acc]').forEach(function (accBtn) {
-					accBtn.addEventListener('click', function () {
-						var body = accBtn.nextElementSibling;
-						if (body) body.classList.toggle('hidden');
+				root.querySelectorAll('[data-cmgh-mobile-sub-open]').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						setMobileSub(true, btn.getAttribute('data-sub-title') || '');
 					});
 				});
 
-				var stickyHost = root.closest('.ekit-template-content-header, .elementor-location-header, [data-elementor-type="header"]') || root;
+				if (mobBack) {
+					mobBack.addEventListener('click', function () {
+						setMobileSub(false, '');
+					});
+				}
+
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape') {
+						setMegaOpen(false);
+						setMobileOpen(false);
+					}
+				});
 				var lastY = window.scrollY || window.pageYOffset || 0;
 				function onScroll() {
 					var y = window.scrollY || window.pageYOffset || 0;
