@@ -182,7 +182,7 @@ class CM_Results_Chart_Widget extends Widget_Base {
 						<?php if ( ! empty( $s['metrics'] ) ) : ?>
 							<?php foreach ( $s['metrics'] as $m ) : ?>
 								<div class="cm-rc-metric" style="opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
-									<div class="text-slate-600 mb-1 text-xs sm:text-sm md:text-[16px] font-medium"><?php echo esc_html( $m['label'] ); ?></div>
+									<div class="text-slate-600 mb-5 text-xs sm:text-sm md:text-[16px] font-medium"><?php echo esc_html( $m['label'] ); ?></div>
 									<div class="text-slate-900 tracking-tight text-4xl sm:text-5xl md:text-[54px] font-normal leading-[1.1]"><?php echo esc_html( $m['value'] ); ?></div>
 								</div>
 							<?php endforeach; ?>

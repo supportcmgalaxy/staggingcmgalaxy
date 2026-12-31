@@ -187,8 +187,8 @@ class CM_Sidebar_Cards_Widget extends Widget_Base {
 								<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold mb-4"
 									  style="background-color: <?php echo esc_attr( $badge_bg ); ?>; color: <?php echo esc_attr( $badge_col ); ?>;">
 									<?php if ( ! empty( $item['nav_icon']['value'] ) ) : ?>
-										<span class="inline-flex items-center justify-center shrink-0" style="width: 14px; height: 14px;">
-											<?php Icons_Manager::render_icon( $item['nav_icon'], [ 'aria-hidden' => 'true', 'class' => 'w-3.5 h-3.5 fill-current' ] ); ?>
+										<span class="cm-sc-badge-icon inline-flex items-center justify-center shrink-0 text-white" style="width: 14px; height: 14px; color: #ffffff;">
+											<?php Icons_Manager::render_icon( $item['nav_icon'], [ 'aria-hidden' => 'true', 'class' => 'w-3.5 h-3.5 text-white', 'style' => 'color: #ffffff; fill: #ffffff;' ] ); ?>
 										</span>
 									<?php endif; ?>
 									<span><?php echo esc_html( $item['badge_text'] ); ?></span>
